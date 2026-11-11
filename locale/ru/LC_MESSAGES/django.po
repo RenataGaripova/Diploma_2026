@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SmartStock\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-02 16:40+0000\n"
+"POT-Creation-Date: 2026-11-10 12:41+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -19,15 +19,20 @@ msgstr ""
 "n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || "
 "(n%100>=11 && n%100<=14)? 2 : 3);\n"
 
-#: apps/abstracts/models.py:18
+#: apps/abstracts/models.py:43 apps/history/models.py:318
+msgid "Belongs to another company"
+msgstr "Принадлежит другой компании"
+
+#: apps/abstracts/models.py:51 apps/history/models.py:281
+#: apps/inventory/models.py:257
 msgid "Created at"
 msgstr "Дата создания"
 
-#: apps/abstracts/models.py:19
+#: apps/abstracts/models.py:52
 msgid "Updated at"
 msgstr "Дата обновления"
 
-#: apps/abstracts/models.py:67
+#: apps/abstracts/models.py:100
 msgid "Deleted at"
 msgstr "Дата удаления"
 
@@ -36,7 +41,7 @@ msgid "Companies"
 msgstr "Компании"
 
 #: apps/companies/models.py:22 apps/companies/models.py:60
-#: apps/products/models.py:36 apps/products/models.py:92
+#: apps/products/models.py:34 apps/products/models.py:90
 msgid "Name"
 msgstr "Название"
 
@@ -45,7 +50,10 @@ msgid "Is company active?"
 msgstr "Компания активна?"
 
 #: apps/companies/models.py:31 apps/companies/models.py:56
-#: apps/products/models.py:32 apps/products/models.py:80
+#: apps/history/models.py:215 apps/inventory/models.py:75
+#: apps/inventory/models.py:217 apps/notifications/models.py:64
+#: apps/products/models.py:30 apps/products/models.py:78
+#: apps/purchases/models.py:69 apps/reservations/models.py:131
 #: apps/users/models.py:175
 msgid "Company"
 msgstr "Компания"
@@ -62,7 +70,9 @@ msgstr "Адрес"
 msgid "Is warehouse active?"
 msgstr "Склад активен?"
 
-#: apps/companies/models.py:78 apps/users/models.py:183
+#: apps/companies/models.py:78 apps/history/models.py:239
+#: apps/inventory/models.py:87 apps/inventory/models.py:229
+#: apps/users/models.py:183
 msgid "Warehouse"
 msgstr "Склад"
 
@@ -70,15 +80,310 @@ msgstr "Склад"
 msgid "Warehouses"
 msgstr "Склады"
 
-#: apps/products/apps.py:7 apps/products/models.py:118
+#: apps/history/apps.py:7 apps/history/models.py:289
+msgid "History"
+msgstr "История"
+
+#: apps/history/models.py:33
+msgid "Company created"
+msgstr "Компания создана"
+
+#: apps/history/models.py:34
+msgid "Company activated"
+msgstr "Компания активирована"
+
+#: apps/history/models.py:35
+msgid "Company deactivated"
+msgstr "Компания отключена"
+
+#: apps/history/models.py:38
+msgid "Warehouse created"
+msgstr "Склад создан"
+
+#: apps/history/models.py:39
+msgid "Warehouse updated"
+msgstr "Склад изменён"
+
+#: apps/history/models.py:40
+msgid "Employee created"
+msgstr "Сотрудник создан"
+
+#: apps/history/models.py:41
+msgid "Employee data changed"
+msgstr "Данные сотрудника изменены"
+
+#: apps/history/models.py:42
+msgid "Role changed"
+msgstr "Роль изменена"
+
+#: apps/history/models.py:45
+msgid "Employee warehouse changed"
+msgstr "Склад сотрудника изменён"
+
+#: apps/history/models.py:47
+msgid "Employee deactivated"
+msgstr "Сотрудник отключён"
+
+#: apps/history/models.py:48
+msgid "Employee activated"
+msgstr "Сотрудник активирован"
+
+#: apps/history/models.py:49
+msgid "Password changed"
+msgstr "Пароль изменён"
+
+#: apps/history/models.py:52
+msgid "Product created"
+msgstr "Товар создан"
+
+#: apps/history/models.py:53
+msgid "Product updated"
+msgstr "Товар изменён"
+
+#: apps/history/models.py:58
+msgid "Reservation request created"
+msgstr "Создан запрос на резерв"
+
+#: apps/history/models.py:60 apps/notifications/models.py:37
+msgid "Reservation approved"
+msgstr "Резерв подтверждён"
+
+#: apps/history/models.py:61 apps/notifications/models.py:38
+msgid "Reservation rejected"
+msgstr "Резерв отклонён"
+
+#: apps/history/models.py:62
+msgid "Reserved product shipped"
+msgstr "Зарезервированный товар отправлен"
+
+#: apps/history/models.py:65 apps/notifications/models.py:45
+msgid "Reserved product delivered"
+msgstr "Зарезервированный товар доставлен"
+
+#: apps/history/models.py:67
+msgid "Reminder sent"
+msgstr "Отправлено напоминание"
+
+#: apps/history/models.py:70
+msgid "Seller confirmed the product is needed"
+msgstr "Продавец подтвердил, что товар нужен"
+
+#: apps/history/models.py:72 apps/notifications/models.py:41
+msgid "Reservation released"
+msgstr "Резерв снят"
+
+#: apps/history/models.py:75
+msgid "Reservation written off"
+msgstr "Резерв списан"
+
+#: apps/history/models.py:79
+msgid "Purchase request created"
+msgstr "Создан запрос на закуп"
+
+#: apps/history/models.py:80
+msgid "Purchase request approved"
+msgstr "Запрос на закуп одобрен"
+
+#: apps/history/models.py:81
+msgid "Purchase request rejected"
+msgstr "Запрос на закуп отклонён"
+
+#: apps/history/models.py:82
+msgid "Product ordered"
+msgstr "Товар заказан"
+
+#: apps/history/models.py:83
+msgid "Purchased product received"
+msgstr "Закупленный товар получен"
+
+#: apps/history/models.py:84
+msgid "Purchase request cancelled"
+msgstr "Запрос на закуп отменён"
+
+#: apps/history/models.py:220
+msgid "Event"
+msgstr "Событие"
+
+#: apps/history/models.py:229
+msgid "Performed by"
+msgstr "Исполнитель"
+
+#: apps/history/models.py:247
+msgid "Employee"
+msgstr "Сотрудник"
+
+#: apps/history/models.py:255 apps/inventory/models.py:81
+#: apps/inventory/models.py:223 apps/products/models.py:118
+#: apps/purchases/models.py:77 apps/reservations/models.py:137
+msgid "Product"
+msgstr "Товар"
+
+#: apps/history/models.py:263 apps/inventory/models.py:248
+#: apps/notifications/models.py:84 apps/reservations/models.py:243
+msgid "Reservation"
+msgstr "Резерв"
+
+#: apps/history/models.py:271 apps/notifications/models.py:92
+#: apps/purchases/models.py:127
+msgid "Purchase request"
+msgstr "Запрос на закуп"
+
+#: apps/history/models.py:274 apps/inventory/models.py:250
+#: apps/purchases/models.py:103 apps/reservations/models.py:170
+msgid "Comment"
+msgstr "Комментарий"
+
+#: apps/history/models.py:279
+msgid "Details"
+msgstr "Подробности"
+
+#: apps/history/models.py:288
+msgid "History record"
+msgstr "Запись истории"
+
+#: apps/history/models.py:300
+msgid "The event does not match the object it points to"
+msgstr "Событие не соответствует объекту, на который указывает"
+
+#: apps/inventory/admin.py:30
+msgid "Available"
+msgstr "Доступно"
+
+#: apps/inventory/apps.py:7
+msgid "Inventory"
+msgstr "Складской учёт"
+
+#: apps/inventory/models.py:94 apps/purchases/models.py:95
+#: apps/reservations/models.py:155
+msgid "Quantity"
+msgstr "Количество"
+
+#: apps/inventory/models.py:101
+msgid "Reserved quantity"
+msgstr "В резерве"
+
+#: apps/inventory/models.py:109
+msgid "Stock balance"
+msgstr "Остаток"
+
+#: apps/inventory/models.py:110
+msgid "Stock balances"
+msgstr "Остатки"
+
+#: apps/inventory/models.py:157
+msgid "Not enough stock in the warehouse"
+msgstr "Недостаточно товара на складе"
+
+#: apps/inventory/models.py:162
+msgid "Reserved quantity can not become negative"
+msgstr "Количество в резерве не может стать отрицательным"
+
+#: apps/inventory/models.py:167
+msgid "Not enough available stock"
+msgstr "Недостаточно доступного количества"
+
+#: apps/inventory/models.py:194
+msgid "Receipt"
+msgstr "Приход"
+
+#: apps/inventory/models.py:195
+msgid "Manual adjustment"
+msgstr "Ручная корректировка"
+
+#: apps/inventory/models.py:198
+msgid "Reservation write-off"
+msgstr "Списание резерва"
+
+#: apps/inventory/models.py:200
+msgid "Write-off (defect)"
+msgstr "Списание (брак)"
+
+#: apps/inventory/models.py:201
+msgid "Shipment"
+msgstr "Отправка"
+
+#: apps/inventory/models.py:202
+msgid "Receiving"
+msgstr "Получение"
+
+#: apps/inventory/models.py:234
+msgid "Operation type"
+msgstr "Тип операции"
+
+#: apps/inventory/models.py:240
+msgid "Quantity change"
+msgstr "Изменение количества"
+
+#: apps/inventory/models.py:255 apps/products/models.py:112
+#: apps/users/models.py:191
+msgid "Created by"
+msgstr "Кем создан"
+
+#: apps/inventory/models.py:262
+msgid "Stock movement"
+msgstr "Движение товара"
+
+#: apps/inventory/models.py:263
+msgid "Stock movements"
+msgstr "Движения товаров"
+
+#: apps/inventory/models.py:309
+msgid "Stock movements can not be changed"
+msgstr "Движения товаров нельзя изменять"
+
+#: apps/inventory/models.py:327
+msgid "Stock movements can not be deleted"
+msgstr "Движения товаров нельзя удалять"
+
+#: apps/notifications/apps.py:7 apps/notifications/models.py:101
+msgid "Notifications"
+msgstr "Уведомления"
+
+#: apps/notifications/models.py:35
+msgid "New reservation request"
+msgstr "Новый запрос на резерв"
+
+#: apps/notifications/models.py:49
+msgid "Is the reserved product still needed?"
+msgstr "Зарезервированный товар ещё нужен?"
+
+#: apps/notifications/models.py:52
+msgid "New purchase request"
+msgstr "Новый запрос на закуп"
+
+#: apps/notifications/models.py:54
+msgid "Purchase request status changed"
+msgstr "Статус запроса на закуп изменён"
+
+#: apps/notifications/models.py:71
+msgid "User"
+msgstr "Пользователь"
+
+#: apps/notifications/models.py:76
+msgid "Type"
+msgstr "Тип"
+
+#: apps/notifications/models.py:94
+msgid "Message"
+msgstr "Сообщение"
+
+#: apps/notifications/models.py:95
+msgid "Is read?"
+msgstr "Прочитано?"
+
+#: apps/notifications/models.py:100
+msgid "Notification"
+msgstr "Уведомление"
+
+#: apps/products/apps.py:7 apps/products/models.py:119
 msgid "Products"
 msgstr "Товары"
 
-#: apps/products/models.py:38
+#: apps/products/models.py:37
 msgid "Is category active?"
 msgstr "Категория активна?"
 
-#: apps/products/models.py:43 apps/products/models.py:88
+#: apps/products/models.py:43 apps/products/models.py:86
 msgid "Category"
 msgstr "Категория"
 
@@ -86,31 +391,31 @@ msgstr "Категория"
 msgid "Categories"
 msgstr "Категории"
 
-#: apps/products/models.py:66
+#: apps/products/models.py:64
 msgid "pcs"
 msgstr "шт"
 
-#: apps/products/models.py:67
+#: apps/products/models.py:65
 msgid "kg"
 msgstr "кг"
 
-#: apps/products/models.py:68
+#: apps/products/models.py:66
 msgid "l"
 msgstr "л"
 
-#: apps/products/models.py:69
+#: apps/products/models.py:67
 msgid "m"
 msgstr "м"
 
-#: apps/products/models.py:70
+#: apps/products/models.py:68
 msgid "pack"
 msgstr "уп"
 
-#: apps/products/models.py:96
+#: apps/products/models.py:95
 msgid "SKU"
 msgstr "Артикул"
 
-#: apps/products/models.py:102
+#: apps/products/models.py:101
 msgid "Unit"
 msgstr "Единица измерения"
 
@@ -118,21 +423,153 @@ msgstr "Единица измерения"
 msgid "Is product active?"
 msgstr "Товар активен?"
 
-#: apps/products/models.py:111 apps/users/models.py:191
-msgid "Created by"
-msgstr "Кем создан"
-
-#: apps/products/models.py:117
-msgid "Product"
-msgstr "Товар"
-
 #: apps/products/models.py:127
 msgid "Product with this SKU already exists in the company"
 msgstr "Товар с таким артикулом уже есть в компании"
 
-#: apps/products/models.py:151
+#: apps/products/models.py:150
 msgid "Category belongs to another company"
 msgstr "Категория принадлежит другой компании"
+
+#: apps/purchases/apps.py:7
+msgid "Purchases"
+msgstr "Закупки"
+
+#: apps/purchases/models.py:42
+msgid "Pending review"
+msgstr "Ожидает рассмотрения"
+
+#: apps/purchases/models.py:43
+msgid "Approved"
+msgstr "Одобрен"
+
+#: apps/purchases/models.py:44 apps/reservations/models.py:91
+msgid "Rejected"
+msgstr "Отклонён"
+
+#: apps/purchases/models.py:45
+msgid "Ordered"
+msgstr "Заказан"
+
+#: apps/purchases/models.py:46
+msgid "Received"
+msgstr "Получен"
+
+#: apps/purchases/models.py:47
+msgid "Cancelled"
+msgstr "Отменён"
+
+#: apps/purchases/models.py:83
+msgid "Product name"
+msgstr "Название товара"
+
+#: apps/purchases/models.py:90 apps/reservations/models.py:150
+msgid "Destination warehouse"
+msgstr "Склад назначения"
+
+#: apps/purchases/models.py:101 apps/reservations/models.py:161
+msgid "Status"
+msgstr "Статус"
+
+#: apps/purchases/models.py:108 apps/reservations/models.py:175
+msgid "Requested by"
+msgstr "Кем запрошен"
+
+#: apps/purchases/models.py:117 apps/reservations/models.py:185
+msgid "Reviewed by"
+msgstr "Кем рассмотрен"
+
+#: apps/purchases/models.py:120 apps/reservations/models.py:188
+msgid "Reviewed at"
+msgstr "Дата рассмотрения"
+
+#: apps/purchases/models.py:122 apps/reservations/models.py:191
+msgid "Review comment"
+msgstr "Комментарий к решению"
+
+#: apps/purchases/models.py:128
+msgid "Purchase requests"
+msgstr "Запросы на закуп"
+
+#: apps/purchases/models.py:144
+msgid "Choose a product from the catalog or enter its name"
+msgstr "Выберите товар из каталога или введите его название"
+
+#: apps/reservations/apps.py:7 apps/reservations/models.py:244
+msgid "Reservations"
+msgstr "Резервы"
+
+#: apps/reservations/models.py:89
+msgid "Pending approval"
+msgstr "Ожидает подтверждения"
+
+#: apps/reservations/models.py:90
+msgid "Confirmed"
+msgstr "Подтверждён"
+
+#: apps/reservations/models.py:92
+msgid "Released"
+msgstr "Снят с резерва"
+
+#: apps/reservations/models.py:93
+msgid "Written off"
+msgstr "Списан"
+
+#: apps/reservations/models.py:98
+msgid "Not needed"
+msgstr "Не требуется"
+
+#: apps/reservations/models.py:99
+msgid "Awaiting shipment"
+msgstr "Ожидает отправки"
+
+#: apps/reservations/models.py:100
+msgid "In transit"
+msgstr "В пути"
+
+#: apps/reservations/models.py:101
+msgid "Delivered"
+msgstr "Доставлен"
+
+#: apps/reservations/models.py:143
+msgid "Source warehouse"
+msgstr "Склад-источник"
+
+#: apps/reservations/models.py:167
+msgid "Delivery status"
+msgstr "Статус доставки"
+
+#: apps/reservations/models.py:200
+msgid "Shipped by"
+msgstr "Кем отправлен"
+
+#: apps/reservations/models.py:203
+msgid "Shipped at"
+msgstr "Дата отправки"
+
+#: apps/reservations/models.py:211
+msgid "Received by"
+msgstr "Кем получен"
+
+#: apps/reservations/models.py:214
+msgid "Delivered at"
+msgstr "Дата получения"
+
+#: apps/reservations/models.py:224
+msgid "Closed by"
+msgstr "Кем закрыт"
+
+#: apps/reservations/models.py:227
+msgid "Closed at"
+msgstr "Дата закрытия"
+
+#: apps/reservations/models.py:232
+msgid "Next reminder at"
+msgstr "Следующее напоминание"
+
+#: apps/reservations/models.py:235
+msgid "Last reminder at"
+msgstr "Последнее напоминание"
 
 #: apps/users/apps.py:7
 msgid "Users"
@@ -245,6 +682,3 @@ msgstr "Для этой роли обязателен склад"
 #: apps/users/models.py:267
 msgid "Warehouse belongs to another company"
 msgstr "Склад принадлежит другой компании"
-
-#~ msgid "Users must have an email address"
-#~ msgstr "У пользователя должен быть адрес электронной почты"

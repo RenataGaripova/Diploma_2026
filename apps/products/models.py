@@ -8,7 +8,6 @@ from django.db.models import (
     CharField,
     ForeignKey,
     Q,
-    TextChoices,
     UniqueConstraint,
 )
 from django.utils.translation import gettext_lazy as _
@@ -16,6 +15,7 @@ from django.utils.translation import gettext_lazy as _
 # Project modules
 from apps.abstracts.models import AbstractBaseModel, AbstractSoftDeleteModel
 from apps.companies.models import Company
+from apps.abstracts.choices import Unit
 
 
 class Category(AbstractBaseModel):
@@ -57,15 +57,6 @@ class Category(AbstractBaseModel):
 
 class Product(AbstractSoftDeleteModel):
     """Product database model."""
-
-    class Unit(TextChoices):
-        """Units of measurement."""
-
-        PIECE = "pcs", _("pcs")
-        KILOGRAM = "kg", _("kg")
-        LITER = "l", _("l")
-        METER = "m", _("m")
-        PACK = "pack", _("pack")
 
     MAX_NAME_LENGTH = 255
     MAX_SKU_LENGTH = 64

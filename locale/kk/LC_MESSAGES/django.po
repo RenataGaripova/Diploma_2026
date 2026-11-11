@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SmartStock\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-02 16:40+0000\n"
+"POT-Creation-Date: 2026-11-10 12:41+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,15 +17,20 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n!=1);\n"
 
-#: apps/abstracts/models.py:18
+#: apps/abstracts/models.py:43 apps/history/models.py:318
+msgid "Belongs to another company"
+msgstr "Басқа компанияға тиесілі"
+
+#: apps/abstracts/models.py:51 apps/history/models.py:281
+#: apps/inventory/models.py:257
 msgid "Created at"
 msgstr "Құрылған уақыты"
 
-#: apps/abstracts/models.py:19
+#: apps/abstracts/models.py:52
 msgid "Updated at"
 msgstr "Жаңартылған уақыты"
 
-#: apps/abstracts/models.py:67
+#: apps/abstracts/models.py:100
 msgid "Deleted at"
 msgstr "Жойылған уақыты"
 
@@ -34,7 +39,7 @@ msgid "Companies"
 msgstr "Компаниялар"
 
 #: apps/companies/models.py:22 apps/companies/models.py:60
-#: apps/products/models.py:36 apps/products/models.py:92
+#: apps/products/models.py:34 apps/products/models.py:90
 msgid "Name"
 msgstr "Атауы"
 
@@ -43,7 +48,10 @@ msgid "Is company active?"
 msgstr "Компания белсенді ме?"
 
 #: apps/companies/models.py:31 apps/companies/models.py:56
-#: apps/products/models.py:32 apps/products/models.py:80
+#: apps/history/models.py:215 apps/inventory/models.py:75
+#: apps/inventory/models.py:217 apps/notifications/models.py:64
+#: apps/products/models.py:30 apps/products/models.py:78
+#: apps/purchases/models.py:69 apps/reservations/models.py:131
 #: apps/users/models.py:175
 msgid "Company"
 msgstr "Компания"
@@ -60,7 +68,9 @@ msgstr "Мекенжай"
 msgid "Is warehouse active?"
 msgstr "Қойма белсенді ме?"
 
-#: apps/companies/models.py:78 apps/users/models.py:183
+#: apps/companies/models.py:78 apps/history/models.py:239
+#: apps/inventory/models.py:87 apps/inventory/models.py:229
+#: apps/users/models.py:183
 msgid "Warehouse"
 msgstr "Қойма"
 
@@ -68,15 +78,310 @@ msgstr "Қойма"
 msgid "Warehouses"
 msgstr "Қоймалар"
 
-#: apps/products/apps.py:7 apps/products/models.py:118
+#: apps/history/apps.py:7 apps/history/models.py:289
+msgid "History"
+msgstr "Тарих"
+
+#: apps/history/models.py:33
+msgid "Company created"
+msgstr "Компания құрылды"
+
+#: apps/history/models.py:34
+msgid "Company activated"
+msgstr "Компания белсендірілді"
+
+#: apps/history/models.py:35
+msgid "Company deactivated"
+msgstr "Компания өшірілді"
+
+#: apps/history/models.py:38
+msgid "Warehouse created"
+msgstr "Қойма құрылды"
+
+#: apps/history/models.py:39
+msgid "Warehouse updated"
+msgstr "Қойма өзгертілді"
+
+#: apps/history/models.py:40
+msgid "Employee created"
+msgstr "Қызметкер құрылды"
+
+#: apps/history/models.py:41
+msgid "Employee data changed"
+msgstr "Қызметкер деректері өзгертілді"
+
+#: apps/history/models.py:42
+msgid "Role changed"
+msgstr "Рөл өзгертілді"
+
+#: apps/history/models.py:45
+msgid "Employee warehouse changed"
+msgstr "Қызметкердің қоймасы өзгертілді"
+
+#: apps/history/models.py:47
+msgid "Employee deactivated"
+msgstr "Қызметкер өшірілді"
+
+#: apps/history/models.py:48
+msgid "Employee activated"
+msgstr "Қызметкер белсендірілді"
+
+#: apps/history/models.py:49
+msgid "Password changed"
+msgstr "Құпиясөз өзгертілді"
+
+#: apps/history/models.py:52
+msgid "Product created"
+msgstr "Тауар құрылды"
+
+#: apps/history/models.py:53
+msgid "Product updated"
+msgstr "Тауар өзгертілді"
+
+#: apps/history/models.py:58
+msgid "Reservation request created"
+msgstr "Резервке сұрау құрылды"
+
+#: apps/history/models.py:60 apps/notifications/models.py:37
+msgid "Reservation approved"
+msgstr "Резерв расталды"
+
+#: apps/history/models.py:61 apps/notifications/models.py:38
+msgid "Reservation rejected"
+msgstr "Резерв қабылданбады"
+
+#: apps/history/models.py:62
+msgid "Reserved product shipped"
+msgstr "Резервтегі тауар жөнелтілді"
+
+#: apps/history/models.py:65 apps/notifications/models.py:45
+msgid "Reserved product delivered"
+msgstr "Резервтегі тауар жеткізілді"
+
+#: apps/history/models.py:67
+msgid "Reminder sent"
+msgstr "Еске салу жіберілді"
+
+#: apps/history/models.py:70
+msgid "Seller confirmed the product is needed"
+msgstr "Сатушы тауардың керек екенін растады"
+
+#: apps/history/models.py:72 apps/notifications/models.py:41
+msgid "Reservation released"
+msgstr "Резерв алынды"
+
+#: apps/history/models.py:75
+msgid "Reservation written off"
+msgstr "Резерв есептен шығарылды"
+
+#: apps/history/models.py:79
+msgid "Purchase request created"
+msgstr "Сатып алу сұрауы құрылды"
+
+#: apps/history/models.py:80
+msgid "Purchase request approved"
+msgstr "Сатып алу сұрауы мақұлданды"
+
+#: apps/history/models.py:81
+msgid "Purchase request rejected"
+msgstr "Сатып алу сұрауы қабылданбады"
+
+#: apps/history/models.py:82
+msgid "Product ordered"
+msgstr "Тауарға тапсырыс берілді"
+
+#: apps/history/models.py:83
+msgid "Purchased product received"
+msgstr "Сатып алынған тауар алынды"
+
+#: apps/history/models.py:84
+msgid "Purchase request cancelled"
+msgstr "Сатып алу сұрауы болдырылмады"
+
+#: apps/history/models.py:220
+msgid "Event"
+msgstr "Оқиға"
+
+#: apps/history/models.py:229
+msgid "Performed by"
+msgstr "Орындаушы"
+
+#: apps/history/models.py:247
+msgid "Employee"
+msgstr "Қызметкер"
+
+#: apps/history/models.py:255 apps/inventory/models.py:81
+#: apps/inventory/models.py:223 apps/products/models.py:118
+#: apps/purchases/models.py:77 apps/reservations/models.py:137
+msgid "Product"
+msgstr "Тауар"
+
+#: apps/history/models.py:263 apps/inventory/models.py:248
+#: apps/notifications/models.py:84 apps/reservations/models.py:243
+msgid "Reservation"
+msgstr "Резерв"
+
+#: apps/history/models.py:271 apps/notifications/models.py:92
+#: apps/purchases/models.py:127
+msgid "Purchase request"
+msgstr "Сатып алу сұрауы"
+
+#: apps/history/models.py:274 apps/inventory/models.py:250
+#: apps/purchases/models.py:103 apps/reservations/models.py:170
+msgid "Comment"
+msgstr "Түсініктеме"
+
+#: apps/history/models.py:279
+msgid "Details"
+msgstr "Толығырақ"
+
+#: apps/history/models.py:288
+msgid "History record"
+msgstr "Тарих жазбасы"
+
+#: apps/history/models.py:300
+msgid "The event does not match the object it points to"
+msgstr "Оқиға ол сілтейтін нысанға сәйкес келмейді"
+
+#: apps/inventory/admin.py:30
+msgid "Available"
+msgstr "Қолжетімді"
+
+#: apps/inventory/apps.py:7
+msgid "Inventory"
+msgstr "Қойма есебі"
+
+#: apps/inventory/models.py:94 apps/purchases/models.py:95
+#: apps/reservations/models.py:155
+msgid "Quantity"
+msgstr "Саны"
+
+#: apps/inventory/models.py:101
+msgid "Reserved quantity"
+msgstr "Резервте"
+
+#: apps/inventory/models.py:109
+msgid "Stock balance"
+msgstr "Қалдық"
+
+#: apps/inventory/models.py:110
+msgid "Stock balances"
+msgstr "Қалдықтар"
+
+#: apps/inventory/models.py:157
+msgid "Not enough stock in the warehouse"
+msgstr "Қоймада тауар жеткіліксіз"
+
+#: apps/inventory/models.py:162
+msgid "Reserved quantity can not become negative"
+msgstr "Резервтегі саны теріс бола алмайды"
+
+#: apps/inventory/models.py:167
+msgid "Not enough available stock"
+msgstr "Қолжетімді саны жеткіліксіз"
+
+#: apps/inventory/models.py:194
+msgid "Receipt"
+msgstr "Кіріс"
+
+#: apps/inventory/models.py:195
+msgid "Manual adjustment"
+msgstr "Қолмен түзету"
+
+#: apps/inventory/models.py:198
+msgid "Reservation write-off"
+msgstr "Резервті есептен шығару"
+
+#: apps/inventory/models.py:200
+msgid "Write-off (defect)"
+msgstr "Есептен шығару (ақау)"
+
+#: apps/inventory/models.py:201
+msgid "Shipment"
+msgstr "Жөнелту"
+
+#: apps/inventory/models.py:202
+msgid "Receiving"
+msgstr "Қабылдау"
+
+#: apps/inventory/models.py:234
+msgid "Operation type"
+msgstr "Операция түрі"
+
+#: apps/inventory/models.py:240
+msgid "Quantity change"
+msgstr "Санның өзгерісі"
+
+#: apps/inventory/models.py:255 apps/products/models.py:112
+#: apps/users/models.py:191
+msgid "Created by"
+msgstr "Кім құрды"
+
+#: apps/inventory/models.py:262
+msgid "Stock movement"
+msgstr "Тауар қозғалысы"
+
+#: apps/inventory/models.py:263
+msgid "Stock movements"
+msgstr "Тауар қозғалыстары"
+
+#: apps/inventory/models.py:309
+msgid "Stock movements can not be changed"
+msgstr "Тауар қозғалыстарын өзгертуге болмайды"
+
+#: apps/inventory/models.py:327
+msgid "Stock movements can not be deleted"
+msgstr "Тауар қозғалыстарын жоюға болмайды"
+
+#: apps/notifications/apps.py:7 apps/notifications/models.py:101
+msgid "Notifications"
+msgstr "Хабарландырулар"
+
+#: apps/notifications/models.py:35
+msgid "New reservation request"
+msgstr "Резервке жаңа сұрау"
+
+#: apps/notifications/models.py:49
+msgid "Is the reserved product still needed?"
+msgstr "Резервтегі тауар әлі керек пе?"
+
+#: apps/notifications/models.py:52
+msgid "New purchase request"
+msgstr "Сатып алуға жаңа сұрау"
+
+#: apps/notifications/models.py:54
+msgid "Purchase request status changed"
+msgstr "Сатып алу сұрауының мәртебесі өзгерді"
+
+#: apps/notifications/models.py:71
+msgid "User"
+msgstr "Пайдаланушы"
+
+#: apps/notifications/models.py:76
+msgid "Type"
+msgstr "Түрі"
+
+#: apps/notifications/models.py:94
+msgid "Message"
+msgstr "Хабарлама"
+
+#: apps/notifications/models.py:95
+msgid "Is read?"
+msgstr "Оқылды ма?"
+
+#: apps/notifications/models.py:100
+msgid "Notification"
+msgstr "Хабарландыру"
+
+#: apps/products/apps.py:7 apps/products/models.py:119
 msgid "Products"
 msgstr "Тауарлар"
 
-#: apps/products/models.py:38
+#: apps/products/models.py:37
 msgid "Is category active?"
 msgstr "Санат белсенді ме?"
 
-#: apps/products/models.py:43 apps/products/models.py:88
+#: apps/products/models.py:43 apps/products/models.py:86
 msgid "Category"
 msgstr "Санат"
 
@@ -84,31 +389,31 @@ msgstr "Санат"
 msgid "Categories"
 msgstr "Санаттар"
 
-#: apps/products/models.py:66
+#: apps/products/models.py:64
 msgid "pcs"
 msgstr "дана"
 
-#: apps/products/models.py:67
+#: apps/products/models.py:65
 msgid "kg"
 msgstr "кг"
 
-#: apps/products/models.py:68
+#: apps/products/models.py:66
 msgid "l"
 msgstr "л"
 
-#: apps/products/models.py:69
+#: apps/products/models.py:67
 msgid "m"
 msgstr "м"
 
-#: apps/products/models.py:70
+#: apps/products/models.py:68
 msgid "pack"
 msgstr "қап"
 
-#: apps/products/models.py:96
+#: apps/products/models.py:95
 msgid "SKU"
 msgstr "Артикул"
 
-#: apps/products/models.py:102
+#: apps/products/models.py:101
 msgid "Unit"
 msgstr "Өлшем бірлігі"
 
@@ -116,21 +421,153 @@ msgstr "Өлшем бірлігі"
 msgid "Is product active?"
 msgstr "Тауар белсенді ме?"
 
-#: apps/products/models.py:111 apps/users/models.py:191
-msgid "Created by"
-msgstr "Кім құрды"
-
-#: apps/products/models.py:117
-msgid "Product"
-msgstr "Тауар"
-
 #: apps/products/models.py:127
 msgid "Product with this SKU already exists in the company"
 msgstr "Компанияда мұндай артикулы бар тауар бұрыннан бар"
 
-#: apps/products/models.py:151
+#: apps/products/models.py:150
 msgid "Category belongs to another company"
 msgstr "Санат басқа компанияға тиесілі"
+
+#: apps/purchases/apps.py:7
+msgid "Purchases"
+msgstr "Сатып алулар"
+
+#: apps/purchases/models.py:42
+msgid "Pending review"
+msgstr "Қарауды күтуде"
+
+#: apps/purchases/models.py:43
+msgid "Approved"
+msgstr "Мақұлданды"
+
+#: apps/purchases/models.py:44 apps/reservations/models.py:91
+msgid "Rejected"
+msgstr "Қабылданбады"
+
+#: apps/purchases/models.py:45
+msgid "Ordered"
+msgstr "Тапсырыс берілді"
+
+#: apps/purchases/models.py:46
+msgid "Received"
+msgstr "Алынды"
+
+#: apps/purchases/models.py:47
+msgid "Cancelled"
+msgstr "Болдырылмады"
+
+#: apps/purchases/models.py:83
+msgid "Product name"
+msgstr "Тауар атауы"
+
+#: apps/purchases/models.py:90 apps/reservations/models.py:150
+msgid "Destination warehouse"
+msgstr "Межелі қойма"
+
+#: apps/purchases/models.py:101 apps/reservations/models.py:161
+msgid "Status"
+msgstr "Мәртебе"
+
+#: apps/purchases/models.py:108 apps/reservations/models.py:175
+msgid "Requested by"
+msgstr "Кім сұрады"
+
+#: apps/purchases/models.py:117 apps/reservations/models.py:185
+msgid "Reviewed by"
+msgstr "Кім қарады"
+
+#: apps/purchases/models.py:120 apps/reservations/models.py:188
+msgid "Reviewed at"
+msgstr "Қаралған уақыты"
+
+#: apps/purchases/models.py:122 apps/reservations/models.py:191
+msgid "Review comment"
+msgstr "Шешімге түсініктеме"
+
+#: apps/purchases/models.py:128
+msgid "Purchase requests"
+msgstr "Сатып алу сұраулары"
+
+#: apps/purchases/models.py:144
+msgid "Choose a product from the catalog or enter its name"
+msgstr "Каталогтан тауар таңдаңыз немесе оның атауын енгізіңіз"
+
+#: apps/reservations/apps.py:7 apps/reservations/models.py:244
+msgid "Reservations"
+msgstr "Резервтер"
+
+#: apps/reservations/models.py:89
+msgid "Pending approval"
+msgstr "Растауды күтуде"
+
+#: apps/reservations/models.py:90
+msgid "Confirmed"
+msgstr "Расталды"
+
+#: apps/reservations/models.py:92
+msgid "Released"
+msgstr "Резервтен алынды"
+
+#: apps/reservations/models.py:93
+msgid "Written off"
+msgstr "Есептен шығарылды"
+
+#: apps/reservations/models.py:98
+msgid "Not needed"
+msgstr "Қажет емес"
+
+#: apps/reservations/models.py:99
+msgid "Awaiting shipment"
+msgstr "Жөнелтуді күтуде"
+
+#: apps/reservations/models.py:100
+msgid "In transit"
+msgstr "Жолда"
+
+#: apps/reservations/models.py:101
+msgid "Delivered"
+msgstr "Жеткізілді"
+
+#: apps/reservations/models.py:143
+msgid "Source warehouse"
+msgstr "Бастапқы қойма"
+
+#: apps/reservations/models.py:167
+msgid "Delivery status"
+msgstr "Жеткізу мәртебесі"
+
+#: apps/reservations/models.py:200
+msgid "Shipped by"
+msgstr "Кім жөнелтті"
+
+#: apps/reservations/models.py:203
+msgid "Shipped at"
+msgstr "Жөнелтілген уақыты"
+
+#: apps/reservations/models.py:211
+msgid "Received by"
+msgstr "Кім қабылдады"
+
+#: apps/reservations/models.py:214
+msgid "Delivered at"
+msgstr "Жеткізілген уақыты"
+
+#: apps/reservations/models.py:224
+msgid "Closed by"
+msgstr "Кім жапты"
+
+#: apps/reservations/models.py:227
+msgid "Closed at"
+msgstr "Жабылған уақыты"
+
+#: apps/reservations/models.py:232
+msgid "Next reminder at"
+msgstr "Келесі еске салу"
+
+#: apps/reservations/models.py:235
+msgid "Last reminder at"
+msgstr "Соңғы еске салу"
 
 #: apps/users/apps.py:7
 msgid "Users"
@@ -243,6 +680,3 @@ msgstr "Бұл рөл үшін қойма міндетті"
 #: apps/users/models.py:267
 msgid "Warehouse belongs to another company"
 msgstr "Қойма басқа компанияға тиесілі"
-
-#~ msgid "Users must have an email address"
-#~ msgstr "Пайдаланушының электрондық пошта мекенжайы болуы керек"

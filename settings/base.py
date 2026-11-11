@@ -33,6 +33,11 @@ PROJECT_APPS = [
     "apps.companies.apps.CompaniesConfig",
     "apps.users.apps.UsersConfig",
     "apps.products.apps.ProductsConfig",
+    "apps.inventory.apps.InventoryConfig",
+    "apps.reservations.apps.ReservationsConfig",
+    "apps.purchases.apps.PurchasesConfig",
+    "apps.notifications.apps.NotificationsConfig",
+    "apps.history.apps.HistoryConfig",
 ]
 INSTALLED_APPS = DJANGO_AND_THIRD_PARTY_APPS + PROJECT_APPS
 AUTH_USER_MODEL = "users.CustomUser"

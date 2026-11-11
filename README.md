@@ -74,8 +74,15 @@ python manage.py compilemessages --ignore=venv
 
 ```
 apps/
-  abstracts/   общая абстрактная модель (created_at, updated_at)
-  users/       кастомная модель пользователя (вход по email)
+  abstracts/      общие абстрактные модели, проверка принадлежности компании
+  companies/      компании и склады
+  users/          кастомная модель пользователя (вход по телефону)
+  products/       категории и товары
+  inventory/      остатки по складам и журнал движений
+  reservations/   запросы на резерв и межскладские перемещения
+  purchases/      запросы на закуп
+  notifications/  уведомления пользователей
+  history/        единая история действий персонала
 settings/
   conf.py      переменные окружения, DRF, JWT, OpenAPI
   base.py      общие настройки Django

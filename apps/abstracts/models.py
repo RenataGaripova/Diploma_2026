@@ -2,6 +2,7 @@
 from typing import Any
 
 # Django modules
+from django.core.exceptions import ValidationError
 from django.db.models import (
     Model,
     Manager,
@@ -10,6 +11,31 @@ from django.db.models import (
 )
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
+
+# Quantities keep 3 decimal places to support kg, l and m units
+QUANTITY_MAX_DIGITS = 14
+QUANTITY_DECIMAL_PLACES = 3
+
+
+class CompanyScopedMixin:
+    """Mixin for models that belong to a company (tenant)."""
+
+    COMPANY_SCOPED_FIELDS: tuple[str, ...] = ()
+
+    def clean(self) -> None:
+        """Validates that related objects belong to the same company."""
+        super().clean()
+        if not self.company_id:
+            return
+
+        errors: dict[str, str] = {}
+        for field_name in self.COMPANY_SCOPED_FIELDS:
+            if getattr(self, f"{field_name}_id") is None:
+                continue
+            if getattr(self, field_name).company_id != self.company_id:
+                errors[field_name] = _("Belongs to another company")
+        if errors:
+            raise ValidationError(errors)
 
 
 class AbstractBaseModel(Model):
