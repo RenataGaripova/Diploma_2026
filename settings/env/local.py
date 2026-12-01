@@ -9,6 +9,9 @@ INTERNAL_IPS = [
     "127.0.0.1",
 ]
 ALLOWED_HOSTS = ["*"]
+FRONTEND_URL = "http://localhost:4200"
+
+REFRESH_COOKIE_SECURE = False
 
 # ----------------------------------------------
 # Database configuration

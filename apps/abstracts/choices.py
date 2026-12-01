@@ -96,6 +96,14 @@ class Unit(TextChoices):
     PACK = "pack", _("pack")
 
 
+class InvitationStatus(TextChoices):
+    """Statuses of an employee invitation."""
+
+    PENDING = "pending", _("Pending")
+    ACCEPTED = "accepted", _("Accepted")
+    CANCELLED = "cancelled", _("Cancelled")
+
+
 class HistoryEvent(TextChoices):
     """Staff actions recorded in the history."""
 

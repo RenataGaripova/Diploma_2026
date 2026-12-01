@@ -1,5 +1,8 @@
 # Python modules
+import hashlib
 import re
+import secrets
+from datetime import timedelta
 from typing import Any
 
 # Django modules
@@ -16,16 +19,27 @@ from django.db.models import (
     BooleanField,
     CharField,
     CheckConstraint,
+    DateTimeField,
     EmailField,
     ForeignKey,
     Index,
     Q,
+    QuerySet,
     TextChoices,
+    UniqueConstraint,
 )
+from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
 # Project modules
-from apps.abstracts.models import AbstractBaseModel
+from apps.abstracts.choices import InvitationStatus
+from apps.abstracts.models import AbstractBaseModel, CompanyScopedMixin
+
+# Phone is stored normalized: "+" and 10-15 digits
+PHONE_VALIDATOR = RegexValidator(
+    regex=r"^\+\d{10,15}$",
+    message=_("Phone number must be in format +7XXXXXXXXXX"),
+)
 
 
 class CustomUserManager(BaseUserManager):
@@ -133,12 +147,7 @@ class CustomUser(AbstractBaseUser, PermissionsMixin, AbstractBaseModel):
     phone = CharField(
         max_length=MAX_PHONE_LENGTH,
         unique=True,
-        validators=[
-            RegexValidator(
-                regex=r"^\+\d{10,15}$",
-                message=_("Phone number must be in format +7XXXXXXXXXX"),
-            )
-        ],
+        validators=[PHONE_VALIDATOR],
         verbose_name=_("Phone"),
     )
     email = EmailField(
@@ -250,13 +259,20 @@ class CustomUser(AbstractBaseUser, PermissionsMixin, AbstractBaseModel):
         errors: dict[str, str] = {}
         if self.role in self.ROLES_WITHOUT_COMPANY:
             if self.company_id:
-                errors["company"] = _("Platform admin can not belong to a company")
+                errors["company"] = _(
+                    "Platform admin can not belong to a company"
+                )
             if self.warehouse_id:
-                errors["warehouse"] = _("Platform admin can not have a warehouse")
+                errors["warehouse"] = _(
+                    "Platform admin can not have a warehouse"
+                )
         elif not self.company_id:
             errors["company"] = _("Company is required for this role")
 
-        if self.role not in self.ROLES_WITHOUT_WAREHOUSE and not self.warehouse_id:
+        if (
+            self.role not in self.ROLES_WITHOUT_WAREHOUSE
+            and not self.warehouse_id
+        ):
             errors["warehouse"] = _("Warehouse is required for this role")
         # Django has no composite foreign keys, so check tenant isolation here
         if (
@@ -265,6 +281,215 @@ class CustomUser(AbstractBaseUser, PermissionsMixin, AbstractBaseModel):
             and self.warehouse.company_id != self.company_id
         ):
             errors["warehouse"] = _("Warehouse belongs to another company")
+
+        if errors:
+            raise ValidationError(errors)
+
+
+class InvitationQuerySet(QuerySet):
+    """QuerySet with lookups for invitation links."""
+
+    def usable(self) -> "InvitationQuerySet":
+        """Returns pending invitations that have not expired yet."""
+        return self.filter(
+            status=InvitationStatus.PENDING,
+            expires_at__gt=timezone.now(),
+        )
+
+    def by_token(self, raw_token: str) -> "InvitationQuerySet":
+        """Returns the invitation whose stored hash matches the link token."""
+        return self.filter(token_hash=Invitation.hash_token(raw_token))
+
+
+class Invitation(CompanyScopedMixin, AbstractBaseModel):
+    """
+    Invitation of a new employee to a company.
+
+    The employee registers by a one-time link with a random token.
+    Only the SHA-256 hash of the token is stored, so a database leak
+    does not give working links. Company, role and warehouse of the new
+    user are taken from the invitation, never from the registration form.
+    """
+
+    TTL = timedelta(days=3)
+    TOKEN_BYTES = 32
+    TOKEN_HASH_LENGTH = 64
+    MAX_STATUS_LENGTH = 16
+
+    COMPANY_SCOPED_FIELDS = ("warehouse",)
+
+    company = ForeignKey(
+        "companies.Company",
+        on_delete=PROTECT,
+        related_name="invitations",
+        verbose_name=_("Company"),
+    )
+    phone = CharField(
+        max_length=CustomUser.MAX_PHONE_LENGTH,
+        validators=[PHONE_VALIDATOR],
+        verbose_name=_("Phone"),
+    )
+    role = CharField(
+        max_length=CustomUser.MAX_ROLE_LENGTH,
+        choices=CustomUser.Role.choices,
+        verbose_name=_("Role"),
+    )
+    warehouse = ForeignKey(
+        "companies.Warehouse",
+        on_delete=PROTECT,
+        null=True,
+        blank=True,
+        related_name="invitations",
+        verbose_name=_("Warehouse"),
+    )
+    token_hash = CharField(
+        max_length=TOKEN_HASH_LENGTH,
+        unique=True,
+        editable=False,
+        verbose_name=_("Token hash"),
+    )
+    status = CharField(
+        max_length=MAX_STATUS_LENGTH,
+        choices=InvitationStatus.choices,
+        default=InvitationStatus.PENDING,
+        verbose_name=_("Status"),
+    )
+    expires_at = DateTimeField(verbose_name=_("Expires at"))
+    created_by = ForeignKey(
+        CustomUser,
+        on_delete=PROTECT,
+        related_name="sent_invitations",
+        verbose_name=_("Created by"),
+    )
+    # the account registered by this invitation
+    accepted_user = ForeignKey(
+        CustomUser,
+        on_delete=PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("Accepted by"),
+    )
+    accepted_at = DateTimeField(
+        null=True, blank=True, verbose_name=_("Accepted at")
+    )
+
+    objects = InvitationQuerySet.as_manager()
+
+    class Meta:
+        """Meta options for Invitation model."""
+
+        verbose_name = _("Invitation")
+        verbose_name_plural = _("Invitations")
+        ordering = ["-created_at"]
+        indexes = [
+            Index(fields=["company", "status"]),
+        ]
+        constraints = [
+            # platform admins are created with createsuperuser only
+            CheckConstraint(
+                condition=~Q(role="platform_admin"),
+                name="chk_invitation_role",
+                violation_error_message=_("Platform admin can not be invited"),
+            ),
+            # same rule as chk_user_warehouse
+            CheckConstraint(
+                condition=Q(role="admin") | Q(warehouse__isnull=False),
+                name="chk_invitation_warehouse",
+                violation_error_message=_(
+                    "Warehouse is required for this role"
+                ),
+            ),
+            # call issue_token() before saving
+            CheckConstraint(
+                condition=~Q(token_hash=""),
+                name="chk_invitation_token",
+            ),
+            # accepted <=> the registered user is known
+            CheckConstraint(
+                condition=(
+                    Q(
+                        status=InvitationStatus.ACCEPTED,
+                        accepted_user__isnull=False,
+                        accepted_at__isnull=False,
+                    )
+                    | (
+                        ~Q(status=InvitationStatus.ACCEPTED)
+                        & Q(
+                            accepted_user__isnull=True,
+                            accepted_at__isnull=True,
+                        )
+                    )
+                ),
+                name="chk_invitation_accepted",
+            ),
+            # one active link per phone; to send again, call issue_token()
+            UniqueConstraint(
+                fields=["phone"],
+                condition=Q(status=InvitationStatus.PENDING),
+                name="uq_invitation_pending_phone",
+                violation_error_message=_(
+                    "This phone already has a pending invitation"
+                ),
+            ),
+        ]
+
+    def __str__(self):
+        """Returns string representation of an object"""
+        return f"{self.phone} ({self.get_role_display()})"
+
+    @staticmethod
+    def hash_token(raw_token: str) -> str:
+        """Returns SHA-256 hash of the link token."""
+        return hashlib.sha256(raw_token.encode()).hexdigest()
+
+    def issue_token(self) -> str:
+        """
+        Generates a new link token and restarts the expiry period.
+        """
+        raw_token = secrets.token_urlsafe(self.TOKEN_BYTES)
+        self.token_hash = self.hash_token(raw_token)
+        self.expires_at = timezone.now() + self.TTL
+        return raw_token
+
+    @property
+    def is_usable(self) -> bool:
+        """Returns True if the link can still be used for registration."""
+        return (
+            self.status == InvitationStatus.PENDING
+            and self.expires_at is not None
+            and self.expires_at > timezone.now()
+        )
+
+    def clean_fields(self, exclude: Any = None) -> None:
+        """Normalizes phone before field validators run."""
+        self.phone = CustomUser.objects.normalize_phone(self.phone)
+        super().clean_fields(exclude=exclude)
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        """Normalizes phone even if full_clean() was not called."""
+        self.phone = CustomUser.objects.normalize_phone(self.phone)
+        super().save(*args, **kwargs)
+
+    def clean(self) -> None:
+        """Validates role, warehouse and that the phone is still free."""
+        super().clean()
+
+        errors: dict[str, str] = {}
+        if self.role == CustomUser.Role.PLATFORM_ADMIN:
+            errors["role"] = _("Platform admin can not be invited")
+        elif (
+            self.role not in CustomUser.ROLES_WITHOUT_WAREHOUSE
+            and not self.warehouse_id
+        ):
+            errors["warehouse"] = _("Warehouse is required for this role")
+
+        if (
+            self.status == InvitationStatus.PENDING
+            and self.phone
+            and CustomUser.objects.filter(phone=self.phone).exists()
+        ):
+            errors["phone"] = _("A user with this phone is already registered")
 
         if errors:
             raise ValidationError(errors)

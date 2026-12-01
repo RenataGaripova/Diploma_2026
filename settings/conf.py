@@ -19,14 +19,20 @@ ENV_ID = config("SMARTSTOCK_ENV_ID", cast=str)
 #
 SECRET_KEY = config("SMARTSTOCK_SECRET_KEY", cast=str)
 ADMIN_SITE_URL = config("SMARTSTOCK_ADMIN_SITE_URL", cast=str)
+# Address of the Angular app for invitation links, e.g. https://smartstock.kz.
+# Empty: links use the host of the request (frontend and API on one origin).
+FRONTEND_URL = config("SMARTSTOCK_FRONTEND_URL", default="", cast=str)
 
 # ----------------------------------------------
 # Django Rest Framework Configuration
 #
 REST_FRAMEWORK = {
-    "DEFAULT_PERMISSION_CLASSES": ("rest_framework.permissions.IsAuthenticated",),
+    "DEFAULT_PERMISSION_CLASSES": (
+        "rest_framework.permissions.IsAuthenticated",
+    ),
     "DEFAULT_AUTHENTICATION_CLASSES": (
-        "rest_framework_simplejwt.authentication.JWTAuthentication",
+        # JWT + blocks inactive users and users of deactivated companies
+        "apps.users.authentication.ActiveUserJWTAuthentication",
     ),
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
 }
@@ -36,8 +42,24 @@ REST_FRAMEWORK = {
 #
 SPECTACULAR_SETTINGS = {
     "TITLE": "SmartStock System API",
-    "DESCRIPTION": "SmartStock System API.",
+    "DESCRIPTION": (
+        "API of SmartStock, a smart warehouse inventory system.\n\n"
+        "**Authentication.** Send a short-lived JWT access token in the "
+        "`Authorization: Bearer <token>` header. The refresh token is never "
+        "returned in a response body: it is kept in an HttpOnly cookie that is "
+        "only sent to the authentication endpoints.\n\n"
+        "**Language.** Messages are returned in the language from the "
+        "`Accept-Language` header: `en` (default), `ru` or `kk`."
+    ),
     "VERSION": "1.0.0",
+    "SERVE_INCLUDE_SCHEMA": False,
+    "COMPONENT_SPLIT_REQUEST": True,
+    "SCHEMA_PATH_PREFIX": r"/api/(v[0-9]+/)?",
+    "SWAGGER_UI_SETTINGS": {
+        "deepLinking": True,
+        "displayRequestDuration": True,
+        "filter": True,
+    },
 }
 
 # ----------------------------------------------
@@ -56,7 +78,8 @@ SIMPLE_JWT = {
     "UPDATE_LAST_LOGIN": True,
     "USER_ID_FIELD": "id",
     "USER_ID_CLAIM": "user_id",
-    "USER_AUTHENTICATION_RULE": "rest_framework_simplejwt.authentication.default_user_authentication_rule",
+    "USER_AUTHENTICATION_RULE": "apps.users.authentication.is_user_allowed",
+    "CHECK_REVOKE_TOKEN": True,
     "AUTH_TOKEN_CLASSES": ("rest_framework_simplejwt.tokens.AccessToken",),
     "TOKEN_TYPE_CLAIM": "token_type",
     "TOKEN_USER_CLASS": "rest_framework_simplejwt.models.TokenUser",
@@ -66,3 +89,14 @@ SIMPLE_JWT = {
     "TOKEN_VERIFY_SERIALIZER": "rest_framework_simplejwt.serializers.TokenVerifySerializer",
     "TOKEN_BLACKLIST_SERIALIZER": "rest_framework_simplejwt.serializers.TokenBlacklistSerializer",
 }
+
+# ----------------------------------------------
+# Refresh token cookie
+#
+# Refresh token lives in an HttpOnly cookie (JavaScript can not read it),
+# access token is kept only in frontend memory.
+REFRESH_COOKIE_NAME = "refresh_token"
+# Browser sends the cookie only to the authentication endpoints
+REFRESH_COOKIE_PATH = "/api/v1/auth/"
+REFRESH_COOKIE_SAMESITE = "Strict"
+REFRESH_COOKIE_SECURE = True
