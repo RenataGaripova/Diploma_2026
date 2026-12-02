@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SmartStock\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 13:51+0000\n"
+"POT-Creation-Date: 2026-12-02 11:16+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -493,6 +493,47 @@ msgstr "Компанияда мұндай артикулы бар тауар б�
 msgid "Category belongs to another company"
 msgstr "Санат басқа компанияға тиесілі"
 
+#: apps/products/serializers.py:67
+msgid ""
+"Required for the platform admin. Other roles see only their own company."
+msgstr ""
+
+#: apps/products/serializers.py:74
+#, fuzzy
+#| msgid "Not enough stock in the warehouse"
+msgid "Only products that are in stock in this warehouse."
+msgstr "Қоймада тауар жеткіліксіз"
+
+#: apps/products/serializers.py:81
+msgid ""
+"true: products with reserved stock, false: without. Counted in the chosen "
+"warehouse or in all of them."
+msgstr ""
+
+#: apps/products/serializers.py:89
+msgid "Part of the SKU or the name."
+msgstr ""
+
+#: apps/products/serializers.py:100
+msgid ""
+"Full name or its part of the employee who requested an active reservation, "
+"e.g. \"Ivanov Ivan\"."
+msgstr ""
+
+#: apps/products/serializers.py:117
+msgid "This field is required."
+msgstr ""
+
+#: apps/products/serializers.py:124 apps/users/models.py:283
+msgid "Warehouse belongs to another company"
+msgstr "Қойма басқа компанияға тиесілі"
+
+#: apps/products/views.py:58
+#, fuzzy
+#| msgid "No active account found."
+msgid "Product was not found."
+msgstr "Белсенді аккаунт табылмады."
+
 #: apps/purchases/apps.py:7
 msgid "Purchases"
 msgstr "Сатып алулар"
@@ -706,10 +747,6 @@ msgstr "Бұл рөл үшін компания міндетті"
 msgid "Warehouse is required for this role"
 msgstr "Бұл рөл үшін қойма міндетті"
 
-#: apps/users/models.py:283
-msgid "Warehouse belongs to another company"
-msgstr "Қойма басқа компанияға тиесілі"
-
 #: apps/users/models.py:349
 msgid "Token hash"
 msgstr "Токен хеші"
@@ -746,19 +783,19 @@ msgstr "Бұл нөмірге шақыру жіберіліп қойған"
 msgid "A user with this phone is already registered"
 msgstr "Бұл нөмірмен пайдаланушы тіркелген"
 
-#: apps/users/serializers.py:47
+#: apps/users/serializers.py:50
 msgid "Invalid phone number or password."
 msgstr "Телефон нөмірі немесе құпиясөз қате."
 
-#: apps/users/serializers.py:70 apps/users/serializers.py:90
+#: apps/users/serializers.py:73 apps/users/serializers.py:93
 msgid "Token is invalid or expired."
 msgstr "Токен жарамсыз немесе мерзімі өткен."
 
-#: apps/users/serializers.py:83
+#: apps/users/serializers.py:86
 msgid "No active account found."
 msgstr "Белсенді аккаунт табылмады."
 
-#: apps/users/serializers.py:238
+#: apps/users/serializers.py:241
 msgid "Passwords do not match."
 msgstr "Құпиясөздер сәйкес келмейді."
 

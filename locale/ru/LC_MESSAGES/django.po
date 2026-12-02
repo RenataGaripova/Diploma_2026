@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SmartStock\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 13:51+0000\n"
+"POT-Creation-Date: 2026-12-02 11:16+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -495,6 +495,47 @@ msgstr "Товар с таким артикулом уже есть в комп�
 msgid "Category belongs to another company"
 msgstr "Категория принадлежит другой компании"
 
+#: apps/products/serializers.py:67
+msgid ""
+"Required for the platform admin. Other roles see only their own company."
+msgstr ""
+
+#: apps/products/serializers.py:74
+#, fuzzy
+#| msgid "Not enough stock in the warehouse"
+msgid "Only products that are in stock in this warehouse."
+msgstr "Недостаточно товара на складе"
+
+#: apps/products/serializers.py:81
+msgid ""
+"true: products with reserved stock, false: without. Counted in the chosen "
+"warehouse or in all of them."
+msgstr ""
+
+#: apps/products/serializers.py:89
+msgid "Part of the SKU or the name."
+msgstr ""
+
+#: apps/products/serializers.py:100
+msgid ""
+"Full name or its part of the employee who requested an active reservation, "
+"e.g. \"Ivanov Ivan\"."
+msgstr ""
+
+#: apps/products/serializers.py:117
+msgid "This field is required."
+msgstr ""
+
+#: apps/products/serializers.py:124 apps/users/models.py:283
+msgid "Warehouse belongs to another company"
+msgstr "Склад принадлежит другой компании"
+
+#: apps/products/views.py:58
+#, fuzzy
+#| msgid "No active account found."
+msgid "Product was not found."
+msgstr "Активный аккаунт не найден."
+
 #: apps/purchases/apps.py:7
 msgid "Purchases"
 msgstr "Закупки"
@@ -708,10 +749,6 @@ msgstr "Для этой роли обязательна компания"
 msgid "Warehouse is required for this role"
 msgstr "Для этой роли обязателен склад"
 
-#: apps/users/models.py:283
-msgid "Warehouse belongs to another company"
-msgstr "Склад принадлежит другой компании"
-
 #: apps/users/models.py:349
 msgid "Token hash"
 msgstr "Хеш токена"
@@ -748,19 +785,19 @@ msgstr "На этот номер уже отправлено приглашен�
 msgid "A user with this phone is already registered"
 msgstr "Пользователь с этим номером уже зарегистрирован"
 
-#: apps/users/serializers.py:47
+#: apps/users/serializers.py:50
 msgid "Invalid phone number or password."
 msgstr "Неверный номер телефона или пароль."
 
-#: apps/users/serializers.py:70 apps/users/serializers.py:90
+#: apps/users/serializers.py:73 apps/users/serializers.py:93
 msgid "Token is invalid or expired."
 msgstr "Токен недействителен или истёк."
 
-#: apps/users/serializers.py:83
+#: apps/users/serializers.py:86
 msgid "No active account found."
 msgstr "Активный аккаунт не найден."
 
-#: apps/users/serializers.py:238
+#: apps/users/serializers.py:241
 msgid "Passwords do not match."
 msgstr "Пароли не совпадают."
 

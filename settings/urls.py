@@ -15,6 +15,7 @@ from settings.conf import ADMIN_SITE_URL
 urlpatterns = [
     path(ADMIN_SITE_URL, admin.site.urls),
     path("api/v1/", include("apps.users.urls")),
+    path("api/v1/", include("apps.products.urls")),
     path("api/v1/schema/", SpectacularAPIView.as_view(), name="schema"),
     path(
         "api/v1/docs/swagger/",

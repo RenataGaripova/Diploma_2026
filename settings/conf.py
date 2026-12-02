@@ -60,6 +60,10 @@ SPECTACULAR_SETTINGS = {
         "displayRequestDuration": True,
         "filter": True,
     },
+    "ENUM_NAME_OVERRIDES": {
+        "InvitationStatusEnum": "apps.abstracts.choices.InvitationStatus",
+        "ReservationStatusEnum": "apps.abstracts.choices.ReservationStatus",
+    },
 }
 
 # ----------------------------------------------

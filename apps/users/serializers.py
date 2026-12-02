@@ -14,7 +14,10 @@ from rest_framework.serializers import (
     PrimaryKeyRelatedField,
     ChoiceField,
 )
-from rest_framework_simplejwt.exceptions import AuthenticationFailed, TokenError
+from rest_framework_simplejwt.exceptions import (
+    AuthenticationFailed,
+    TokenError,
+)
 from rest_framework_simplejwt.serializers import TokenRefreshSerializer
 from rest_framework_simplejwt.settings import api_settings
 from rest_framework_simplejwt.tokens import RefreshToken
@@ -245,3 +248,14 @@ class InvitationAcceptSerializer(InvitationTokenSerializer):
         except DjangoValidationError as error:
             raise ValidationError({"password": list(error.messages)})
         return attrs
+
+
+class EmployeeShortSerializer(ModelSerializer):
+    """Employee shown by full name."""
+
+    full_name = CharField(read_only=True)
+
+    class Meta:
+        model = CustomUser
+        fields = ("id", "full_name")
+        read_only_fields = fields
