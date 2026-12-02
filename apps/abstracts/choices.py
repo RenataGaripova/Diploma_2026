@@ -130,6 +130,9 @@ class HistoryEvent(TextChoices):
     PRODUCT_CREATED = "product_created", _("Product created")
     PRODUCT_UPDATED = "product_updated", _("Product updated")
 
+    # Stock
+    STOCK_RECEIVED = "stock_received", _("Product received to warehouse")
+
     # Reservations and transfers
     RESERVATION_CREATED = (
         "reservation_created",
@@ -187,6 +190,7 @@ EVENT_TARGETS: dict[str | None, tuple[HistoryEvent, ...]] = {
     "product": (
         HistoryEvent.PRODUCT_CREATED,
         HistoryEvent.PRODUCT_UPDATED,
+        HistoryEvent.STOCK_RECEIVED,
     ),
     "reservation": (
         HistoryEvent.RESERVATION_CREATED,

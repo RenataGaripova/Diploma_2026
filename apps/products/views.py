@@ -7,6 +7,7 @@ from django.db.models import (
     OuterRef,
     Q,
 )
+from django.db import IntegrityError, transaction
 from drf_spectacular.utils import (
     OpenApiParameter,
     OpenApiResponse,
@@ -14,17 +15,24 @@ from drf_spectacular.utils import (
 )
 from django.utils.translation import gettext_lazy as _
 from rest_framework.exceptions import NotFound
+from rest_framework.decorators import action
 from rest_framework.request import Request as DRFRequest
 from rest_framework.response import Response as DRFResponse
-from rest_framework.status import HTTP_404_NOT_FOUND
+from rest_framework.status import (
+    HTTP_404_NOT_FOUND,
+    HTTP_400_BAD_REQUEST,
+    HTTP_201_CREATED,
+)
 from rest_framework.viewsets import ViewSet
 
 # Project modules
+from apps.abstracts.choices import HistoryEvent
 from apps.abstracts.decorators import find_object, validate_serializer_data
 from apps.abstracts.helpers import error_response
 from apps.abstracts.pagination import ProductPagination
 from apps.companies.models import Warehouse
-from apps.inventory.models import Stock
+from apps.history.models import History
+from apps.inventory.models import Stock, StockMovement
 from apps.products.helpers import (
     active_reservations,
     visible_products,
@@ -33,20 +41,34 @@ from apps.products.helpers import (
 )
 from apps.products.models import Product
 from apps.products.serializers import (
+    ProductCreateSerializer,
     ProductListQuerySerializer,
     ProductPageSerializer,
     ProductSerializer,
+    ProductStockSerializer,
+    StockReceiptSerializer,
 )
+from apps.users.permissions import IsCompanyAdmin, IsWarehouseStaff
 
 
 class ProductViewSet(ViewSet):
     """ViewSet handling requests to Product's table."""
 
     PRODUCT_NOT_FOUND_MSG = _("Product not found.")
+    SKU_TAKEN_MSG = _("Product with this SKU already exists in the company")
 
-    # numeric ids only; queryset tells drf-spectacular that {id} is int
-    lookup_value_regex = r"\d+"
+    lookup_value_regex = r"\d+"  # only numeric
     queryset = Product.objects.none()
+
+    def get_permissions(self):
+        """
+        Returns permission for method.
+        GET for everyone;
+        POST a product only for the admin;
+        """
+        if self.action == "create":
+            return [IsCompanyAdmin()]
+        return super().get_permissions()
 
     @extend_schema(
         summary="List products",
@@ -154,3 +176,94 @@ class ProductViewSet(ViewSet):
     ) -> DRFResponse:
         """One product with its stock and reservations."""
         return DRFResponse(ProductSerializer(object).data)
+
+    @extend_schema(
+        summary="Create product",
+        description="Creates a product card without stock. "
+        "Stock is added with POST /products/{id}/stock/.",
+        request=ProductCreateSerializer,
+        responses={
+            201: ProductSerializer,
+            400: OpenApiResponse(description="Validation errors by field."),
+        },
+    )
+    @validate_serializer_data(ProductCreateSerializer)
+    def create(
+        self,
+        request: DRFRequest,
+        validated_data: dict[str, Any],
+        **kwargs: Any,
+    ) -> DRFResponse:
+        """Creates a product and writes it to the history."""
+        product: Product = validated_data["product"]
+        try:
+            with transaction.atomic():
+                product.save()
+                History.objects.log(
+                    HistoryEvent.PRODUCT_CREATED,
+                    request.user,
+                    product,
+                )
+        except IntegrityError:
+            return DRFResponse(
+                {"sku": [self.SKU_TAKEN_MSG]},
+                status=HTTP_400_BAD_REQUEST,
+            )
+
+        product = with_stock(Product.objects.filter(pk=product.pk)).get()
+        return DRFResponse(
+            ProductSerializer(product).data,
+            status=HTTP_201_CREATED,
+        )
+
+    @extend_schema(
+        summary="Receive product to a warehouse",
+        description="Adds quantity to the stock (creates the stock row "
+        "if the product was not in this warehouse) and writes a receipt "
+        "movement.",
+        request=StockReceiptSerializer,
+        responses={
+            201: ProductStockSerializer,
+            400: OpenApiResponse(description="Validation errors by field."),
+            404: OpenApiResponse(description="Product not found."),
+        },
+    )
+    @action(
+        detail=True,
+        methods=["post"],
+        url_path="stock",
+        permission_classes=(IsWarehouseStaff,),
+    )
+    @find_object(visible_products, PRODUCT_NOT_FOUND_MSG)
+    @validate_serializer_data(StockReceiptSerializer)
+    def add_stock(
+        self,
+        request: DRFRequest,
+        object: Product,
+        validated_data: dict[str, Any],
+        **kwargs: Any,
+    ) -> DRFResponse:
+        """Receipt: movement, stock and history change together."""
+        movement: StockMovement = validated_data["movement"]
+
+        with transaction.atomic():
+            movement.save()
+            History.objects.log(
+                HistoryEvent.STOCK_RECEIVED,
+                request.user,
+                object,
+                comment=movement.comment,
+                details={
+                    "movement_id": movement.id,
+                    "warehouse_id": movement.warehouse_id,
+                    "warehouse_name": movement.warehouse.name,
+                    "quantity": movement.quantity,
+                },
+            )
+
+        stock = Stock.objects.select_related("warehouse").get(
+            product=object, warehouse=movement.warehouse
+        )
+        return DRFResponse(
+            ProductStockSerializer(stock).data, status=HTTP_201_CREATED
+        )

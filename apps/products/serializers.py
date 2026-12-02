@@ -1,8 +1,10 @@
 # Python modules
 from typing import Any
+from decimal import Decimal
 
 # Django + DRF modules
 from django.db.models import QuerySet
+from django.core.exceptions import ValidationError as DjangoValidationError
 from django.utils.translation import gettext_lazy as _
 from rest_framework.serializers import (
     BooleanField,
@@ -14,12 +16,15 @@ from rest_framework.serializers import (
     Serializer,
     URLField,
     ValidationError,
+    ChoiceField,
 )
 
 # Project modules
+from apps.abstracts.choices import StockMovementType, Unit
+from apps.abstracts.helpers import to_drf_errors
 from apps.abstracts.models import QUANTITY_DECIMAL_PLACES, QUANTITY_MAX_DIGITS
 from apps.companies.models import Company, Warehouse
-from apps.inventory.models import Stock
+from apps.inventory.models import Stock, StockMovement
 from apps.products.models import Category, Product
 from apps.reservations.models import Reservation
 from apps.users.models import CustomUser
@@ -227,3 +232,80 @@ class ProductPageSerializer(Serializer):
     next = URLField(read_only=True, allow_null=True)
     previous = URLField(read_only=True, allow_null=True)
     results = ProductSerializer(many=True, read_only=True)
+
+
+# Create
+
+
+class CompanyCategoryField(PrimaryKeyRelatedField):
+    """Categories of user's company."""
+
+    def get_queryset(self) -> QuerySet[Category]:
+        user: CustomUser = self.context["request"].user
+        return Category.objects.filter(
+            company_id=user.company_id, is_active=True
+        )
+
+
+class ProductCreateSerializer(Serializer):
+    """Serializer handling product POST requests."""
+
+    sku = CharField(max_length=Product.MAX_SKU_LENGTH)
+    name = CharField(max_length=Product.MAX_NAME_LENGTH)
+    unit = ChoiceField(choices=Unit.choices, default=Unit.PIECE)
+    category = CompanyCategoryField(
+        queryset=Category.objects.all(), required=False, allow_null=True
+    )
+
+    def validate(self, attrs: dict[str, Any]) -> dict[str, Any]:
+        """Builds the product and runs model validation and constraints."""
+        user: CustomUser = self.context["request"].user
+        product = Product(company_id=user.company_id, created_by=user, **attrs)
+        try:
+            product.full_clean()
+        except DjangoValidationError as error:
+            raise ValidationError(to_drf_errors(error))
+        return {"product": product}
+
+
+class StockReceiptSerializer(Serializer):
+    """Serializer of a product's receipt to a warehouse."""
+
+    warehouse = WarehouseQueryField(queryset=Warehouse.objects.all())
+    quantity = DecimalField(
+        max_digits=QUANTITY_MAX_DIGITS,
+        decimal_places=QUANTITY_DECIMAL_PLACES,
+        min_value=Decimal("0.001"),
+    )
+    comment = CharField(required=False, allow_blank=True, default="")
+
+    def validate(self, attrs: dict[str, Any]) -> dict[str, Any]:
+        """Builds a receipt movement for the product from the URL."""
+        user: CustomUser = self.context["request"].user
+        product: Product = self.context["object"]
+        warehouse: Warehouse = attrs["warehouse"]
+
+        if not product.is_active:
+            raise ValidationError(_("Product is deactivated"))
+        if (
+            user.role == CustomUser.Role.WAREHOUSE_MANAGER
+            and warehouse.id != user.warehouse_id
+        ):
+            raise ValidationError({
+                "warehouse": [
+                    _("You can manage products only to your warehouse")
+                ]
+            })
+
+        movement: StockMovement = StockMovement(
+            company_id=product.company_id,
+            product=product,
+            type=StockMovementType.RECEIPT,
+            created_by=user,
+            **attrs,
+        )
+        try:
+            movement.full_clean()
+        except DjangoValidationError as error:
+            raise ValidationError(to_drf_errors(error))
+        return {"movement": movement}
