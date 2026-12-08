@@ -86,6 +86,15 @@ class Stock(CompanyScopedMixin, AbstractBaseModel):
         verbose_name=_("Reserved quantity"),
     )
 
+    # low-stock level set by the manager; empty: no level
+    min_quantity = DecimalField(
+        max_digits=QUANTITY_MAX_DIGITS,
+        decimal_places=QUANTITY_DECIMAL_PLACES,
+        null=True,
+        blank=True,
+        verbose_name=_("Minimum quantity"),
+    )
+
     objects = StockManager()
 
     class Meta:
@@ -111,6 +120,11 @@ class Stock(CompanyScopedMixin, AbstractBaseModel):
                 condition=Q(reserved_quantity__lte=F("quantity")),
                 name="chk_stock_reserved_le_quantity",
             ),
+            CheckConstraint(
+                condition=Q(min_quantity__isnull=True)
+                | Q(min_quantity__gte=0),
+                name="chk_stock_min_quantity_non_negative",
+            ),
         ]
 
     def __str__(self):
@@ -128,7 +142,15 @@ class Stock(CompanyScopedMixin, AbstractBaseModel):
         quantity_delta: Decimal = Decimal("0"),
         reserved_delta: Decimal = Decimal("0"),
     ) -> None:
-        """Changes the balance and saves it."""
+        """
+        Changes the balance and saves it.
+
+        Values are written absolutely, so the row must be locked in the
+        current transaction (StockManager.get_locked), or a parallel change
+        would be lost.
+        """
+        if not transaction.get_connection().in_atomic_block:
+            raise RuntimeError("Stock.change() must run inside a transaction")
         quantity = self.quantity + quantity_delta
         reserved = self.reserved_quantity + reserved_delta
         if quantity < 0:

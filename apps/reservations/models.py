@@ -16,6 +16,7 @@ from django.db.models import (
     Q,
     QuerySet,
     TextField,
+    UniqueConstraint,
 )
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
@@ -36,17 +37,21 @@ class ReservationQuerySet(QuerySet):
     def due_for_reminder(
         self, now: datetime | None = None
     ) -> "ReservationQuerySet":
-        """Approved reservations whose seller must be asked "still needed?"."""
+        """
+        Approved reservations whose seller must be asked "still needed?".
+        Goods on the way are skipped: the countdown restarts on delivery.
+        """
         return self.filter(
             status=ReservationStatus.APPROVED,
             next_reminder_at__lte=now or timezone.now(),
-        )
+        ).exclude(delivery_status=DeliveryStatus.IN_TRANSIT)
 
     def awaiting_answer(self) -> "ReservationQuerySet":
         """Reservations whose seller got a reminder and has not answered."""
         return self.filter(
+            Q(still_needed_at__isnull=True)
+            | Q(still_needed_at__lt=F("last_reminder_at")),
             status=ReservationStatus.APPROVED,
-            next_reminder_at__isnull=True,
             last_reminder_at__isnull=False,
         )
 
@@ -82,7 +87,10 @@ class Reservation(CompanyScopedMixin, AbstractBaseModel):
         DeliveryStatus.PENDING: DeliveryStatus.IN_TRANSIT,
         DeliveryStatus.IN_TRANSIT: DeliveryStatus.DELIVERED,
     }
+    # "Is the product still needed?" 7 days after approval or after the
+    # last "yes"; repeated every 24 hours while the seller does not answer
     REMINDER_INTERVAL = timedelta(days=7)
+    REMINDER_REPEAT_INTERVAL = timedelta(hours=24)
 
     MAX_STATUS_LENGTH = 16
 
@@ -200,12 +208,16 @@ class Reservation(CompanyScopedMixin, AbstractBaseModel):
         null=True, blank=True, verbose_name=_("Closed at")
     )
 
-    # Reminders "is the product still needed?" (see class docstring)
+    # Reminders "is the product still needed?" (see REMINDER_INTERVAL)
     next_reminder_at = DateTimeField(
         null=True, blank=True, verbose_name=_("Next reminder at")
     )
     last_reminder_at = DateTimeField(
         null=True, blank=True, verbose_name=_("Last reminder at")
+    )
+    # last time the seller answered "yes, still needed"
+    still_needed_at = DateTimeField(
+        null=True, blank=True, verbose_name=_("Still needed confirmed at")
     )
 
     objects = ReservationQuerySet.as_manager()
@@ -259,6 +271,11 @@ class Reservation(CompanyScopedMixin, AbstractBaseModel):
                 ),
                 name="chk_reservation_delivery_status",
             ),
+            # target of composite foreign keys (reservation_id, company_id)
+            UniqueConstraint(
+                fields=["id", "company"],
+                name="uq_reservation_id_company",
+            ),
         ]
 
     def __str__(self):
@@ -285,7 +302,10 @@ class Reservation(CompanyScopedMixin, AbstractBaseModel):
         return (
             self.status == ReservationStatus.APPROVED
             and self.last_reminder_at is not None
-            and self.next_reminder_at is None
+            and (
+                self.still_needed_at is None
+                or self.still_needed_at < self.last_reminder_at
+            )
         )
 
     def can_change_status_to(self, status: str) -> bool:

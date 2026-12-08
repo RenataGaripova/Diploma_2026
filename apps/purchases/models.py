@@ -13,6 +13,7 @@ from django.db.models import (
     Index,
     Q,
     TextField,
+    UniqueConstraint,
 )
 from django.utils.translation import gettext_lazy as _
 
@@ -138,6 +139,11 @@ class PurchaseRequest(CompanyScopedMixin, AbstractBaseModel):
                 violation_error_message=_(
                     "Choose a product from the catalog or enter its name"
                 ),
+            ),
+            # target of composite foreign keys (purchase_request_id, company_id)
+            UniqueConstraint(
+                fields=["id", "company"],
+                name="uq_purchase_id_company",
             ),
         ]
 

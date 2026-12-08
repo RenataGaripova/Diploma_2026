@@ -13,6 +13,7 @@ from rest_framework.serializers import (
     ValidationError,
     PrimaryKeyRelatedField,
     ChoiceField,
+    SerializerMethodField,
 )
 from rest_framework_simplejwt.exceptions import (
     AuthenticationFailed,
@@ -94,8 +95,28 @@ class CookieTokenRefreshSerializer(TokenRefreshSerializer):
             )
 
 
+class UserWarehouseSerializer(ModelSerializer):
+    """Warehouse (city) of the logged-in user."""
+
+    class Meta:
+        model = Warehouse
+        fields = ("id", "name", "city")
+        read_only_fields = fields
+
+
 class CurrentUserSerializer(ModelSerializer):
-    """Serializer for logged-in user's data."""
+    """
+    Serializer for logged-in user's data.
+
+    The interface shows the company name and hides cities, transfers and
+    delivery when the company has only one active warehouse.
+    """
+
+    company_name = SerializerMethodField()
+    warehouse_detail = UserWarehouseSerializer(
+        source="warehouse", read_only=True
+    )
+    has_multiple_warehouses = SerializerMethodField()
 
     class Meta:
         model = CustomUser
@@ -108,19 +129,20 @@ class CurrentUserSerializer(ModelSerializer):
             "job_title",
             "role",
             "company",
+            "company_name",
             "warehouse",
+            "warehouse_detail",
+            "has_multiple_warehouses",
         )
-        read_only_fields = (
-            "id",
-            "phone",
-            "email",
-            "first_name",
-            "last_name",
-            "job_title",
-            "role",
-            "company",
-            "warehouse",
-        )
+        read_only_fields = fields
+
+    def get_company_name(self, user: CustomUser) -> str | None:
+        """Name of the user's company (None for the platform admin)."""
+        return user.company.name if user.company_id else None
+
+    def get_has_multiple_warehouses(self, user: CustomUser) -> bool:
+        """True if the company has more than one active warehouse."""
+        return bool(user.company_id) and user.company.has_multiple_warehouses
 
 
 class DetailSerializer(Serializer):

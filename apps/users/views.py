@@ -33,6 +33,7 @@ from apps.abstracts.helpers import error_response
 from apps.history.models import History
 from apps.users.models import CustomUser, Invitation
 from apps.users.permissions import IsCompanyAdmin
+from apps.users.throttles import InvitationThrottle, LoginThrottle
 from apps.users.serializers import (
     AccessTokenSerializer,
     CookieTokenRefreshSerializer,
@@ -105,6 +106,7 @@ class AuthViewSet(ViewSet):
         detail=False,
         permission_classes=(AllowAny,),
         authentication_classes=(),
+        throttle_classes=(LoginThrottle,),
     )
     def login(
         self, request: DRFRequest, *args: Any, **kwargs: Any
@@ -231,7 +233,9 @@ class InvitationViewSet(ViewSet):
         """
         queryset = Invitation.objects.usable().by_token(token)
         if for_update:
-            queryset = queryset.select_for_update()
+            # lock only the invitation: PostgreSQL can not lock the nullable
+            # side of the outer join to the warehouse
+            queryset = queryset.select_for_update(of=("self",))
         return (
             queryset
             .select_related("company", "warehouse")
@@ -427,6 +431,7 @@ class InvitationViewSet(ViewSet):
         detail=False,
         permission_classes=(AllowAny,),
         authentication_classes=(),
+        throttle_classes=(InvitationThrottle,),
     )
     def check(self, request: DRFRequest) -> DRFResponse:
         """Returns invitation details by the link token."""
@@ -460,6 +465,7 @@ class InvitationViewSet(ViewSet):
         detail=False,
         permission_classes=(AllowAny,),
         authentication_classes=(),
+        throttle_classes=(InvitationThrottle,),
     )
     def accept(self, request: DRFRequest) -> DRFResponse:
         """Creates the employee from the invitation and logs them in."""

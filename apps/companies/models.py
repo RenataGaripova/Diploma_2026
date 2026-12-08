@@ -83,6 +83,11 @@ class Warehouse(AbstractBaseModel):
                 fields=["company", "name"],
                 name="uq_warehouse_company_name",
             ),
+            # target of composite foreign keys (warehouse_id, company_id)
+            UniqueConstraint(
+                fields=["id", "company"],
+                name="uq_warehouse_id_company",
+            ),
         ]
 
     def __str__(self):

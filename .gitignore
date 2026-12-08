@@ -26,3 +26,5 @@ Icon?
 .idea/
 
 *.mo
+# Project-only PostgreSQL for development and tests (scripts/dev-db.sh)
+.pgdata/

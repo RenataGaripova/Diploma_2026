@@ -73,6 +73,11 @@ class NotificationType(TextChoices):
         "reservation_delivered",
         _("Reserved product delivered"),
     )
+    # to the destination warehouse manager
+    RESERVATION_SHIPPED = (
+        "reservation_shipped",
+        _("Reserved product shipped to your warehouse"),
+    )
     RESERVATION_REMINDER = (
         "reservation_reminder",
         _("Is the reserved product still needed?"),
@@ -132,6 +137,9 @@ class HistoryEvent(TextChoices):
 
     # Stock
     STOCK_RECEIVED = "stock_received", _("Product received to warehouse")
+    STOCK_ADJUSTED = "stock_adjusted", _("Stock corrected")
+    STOCK_WRITTEN_OFF = "stock_written_off", _("Stock written off (defect)")
+    STOCK_MIN_CHANGED = "stock_min_changed", _("Minimum quantity changed")
 
     # Reservations and transfers
     RESERVATION_CREATED = (
@@ -191,6 +199,9 @@ EVENT_TARGETS: dict[str | None, tuple[HistoryEvent, ...]] = {
         HistoryEvent.PRODUCT_CREATED,
         HistoryEvent.PRODUCT_UPDATED,
         HistoryEvent.STOCK_RECEIVED,
+        HistoryEvent.STOCK_ADJUSTED,
+        HistoryEvent.STOCK_WRITTEN_OFF,
+        HistoryEvent.STOCK_MIN_CHANGED,
     ),
     "reservation": (
         HistoryEvent.RESERVATION_CREATED,

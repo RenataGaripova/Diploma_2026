@@ -37,3 +37,27 @@ class IsWarehouseStaff(HasRole):
     """Is warehouse staff?"""
 
     allowed_roles = (Role.ADMIN, Role.WAREHOUSE_MANAGER)
+
+
+class IsWarehouseManager(HasRole):
+    """Is warehouse manager?"""
+
+    allowed_roles = (Role.WAREHOUSE_MANAGER,)
+
+
+class IsSeller(HasRole):
+    """Is seller?"""
+
+    allowed_roles = (Role.SELLER,)
+
+
+class IsCompanyEmployee(HasRole):
+    """Any employee of a company: admin, warehouse manager or seller."""
+
+    allowed_roles = (Role.ADMIN, Role.WAREHOUSE_MANAGER, Role.SELLER)
+
+
+class IsAdminOrManager(HasRole):
+    """Company admin or warehouse manager (same set as IsWarehouseStaff)."""
+
+    allowed_roles = (Role.ADMIN, Role.WAREHOUSE_MANAGER)

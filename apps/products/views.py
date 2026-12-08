@@ -48,7 +48,7 @@ from apps.products.serializers import (
     ProductStockSerializer,
     StockReceiptSerializer,
 )
-from apps.users.permissions import IsCompanyAdmin, IsWarehouseStaff
+from apps.users.permissions import IsAdminOrManager, IsWarehouseManager
 
 
 class ProductViewSet(ViewSet):
@@ -64,10 +64,11 @@ class ProductViewSet(ViewSet):
         """
         Returns permission for method.
         GET for everyone;
-        POST a product only for the admin;
+        POST a product for the admin and warehouse managers (SPEC: the
+        manager "adds new products").
         """
         if self.action == "create":
-            return [IsCompanyAdmin()]
+            return [IsAdminOrManager()]
         return super().get_permissions()
 
     @extend_schema(
@@ -232,7 +233,8 @@ class ProductViewSet(ViewSet):
         detail=True,
         methods=["post"],
         url_path="stock",
-        permission_classes=(IsWarehouseStaff,),
+        # SPEC: receipts are made by the warehouse manager
+        permission_classes=(IsWarehouseManager,),
     )
     @find_object(visible_products, PRODUCT_NOT_FOUND_MSG)
     @validate_serializer_data(StockReceiptSerializer)

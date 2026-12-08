@@ -234,6 +234,12 @@ class CustomUser(AbstractBaseUser, PermissionsMixin, AbstractBaseModel):
                 ),
                 name="chk_user_warehouse",
             ),
+            # target of composite foreign keys (user_id, company_id);
+            # company is NULL only for the platform admin
+            UniqueConstraint(
+                fields=["id", "company"],
+                name="uq_user_id_company",
+            ),
         ]
 
     def __str__(self):

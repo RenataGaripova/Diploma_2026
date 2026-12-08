@@ -35,6 +35,11 @@ REST_FRAMEWORK = {
         "apps.users.authentication.ActiveUserJWTAuthentication",
     ),
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
+    # used only by the public endpoints (apps/users/throttles.py)
+    "DEFAULT_THROTTLE_RATES": {
+        "login": "10/min",
+        "invitation": "20/min",
+    },
 }
 
 # ----------------------------------------------

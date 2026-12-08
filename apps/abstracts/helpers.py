@@ -21,3 +21,17 @@ def to_drf_errors(error: DjangoValidationError) -> dict[str, Any]:
         else key: value
         for key, value in error.message_dict.items()
     }
+
+
+class BusinessRuleError(Exception):
+    """
+    A business rule forbids the operation, e.g. not enough stock.
+
+    Raised by services; views turn it into {"detail": message} with the
+    given status (400 by default, 409 when the object changed meanwhile).
+    """
+
+    def __init__(self, message: str, status: int = 400) -> None:
+        super().__init__(message)
+        self.message = message
+        self.status = status

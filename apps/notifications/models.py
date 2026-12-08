@@ -83,6 +83,7 @@ class Notification(CompanyScopedMixin, AbstractBaseModel):
                             "reservation_rejected",
                             "reservation_cancelled",
                             "reservation_delivered",
+                            "reservation_shipped",
                             "reservation_reminder",
                         ],
                         reservation__isnull=False,

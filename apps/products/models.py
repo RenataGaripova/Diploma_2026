@@ -48,6 +48,11 @@ class Category(AbstractBaseModel):
                 fields=["company", "name"],
                 name="uq_category_company_name",
             ),
+            # target of composite foreign keys (category_id, company_id)
+            UniqueConstraint(
+                fields=["id", "company"],
+                name="uq_category_id_company",
+            ),
         ]
 
     def __str__(self):
@@ -117,6 +122,11 @@ class Product(AbstractSoftDeleteModel):
                 violation_error_message=_(
                     "Product with this SKU already exists in the company"
                 ),
+            ),
+            # target of composite foreign keys (product_id, company_id)
+            UniqueConstraint(
+                fields=["id", "company"],
+                name="uq_product_id_company",
             ),
         ]
 
