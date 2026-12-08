@@ -1,0 +1,52 @@
+<main class="login">
+  <svg class="login__bg" viewBox="0 0 1608 912" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="1608" height="912" fill="#1e40af" />
+    <path fill="#2563eb"
+      d="M528 0C600 112 700 186 836 178C950 171 1040 160 1112 162C1290 166 1372 250 1356 344
+         C1342 444 1296 516 1252 578C1178 680 1170 784 1294 848C1384 894 1478 906 1548 912L1608 912L1608 0Z" />
+    <circle cx="0" cy="912" r="460" fill="#2563eb" />
+    <circle cx="0" cy="912" r="365" fill="#1d4ed8" />
+    <circle cx="0" cy="912" r="281" fill="#60a5fa" />
+  </svg>
+
+  <form class="login__form" (submit)="submit($event)" novalidate>
+    <svg class="login__logo" viewBox="0 0 165 140" role="img" aria-label="Logo">
+      <g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M7 8h22l28 98h72l14-51h14" />
+        <circle cx="79" cy="125" r="7" />
+        <circle cx="113" cy="125" r="7" />
+        <path d="M95 77V35M81 49l14-14 14 14" />
+      </g>
+    </svg>
+
+    <label class="field">
+      <app-icon name="user" [size]="22" [stroke]="1.4" />
+      <span class="visually-hidden">Username</span>
+      <input type="text" name="username" placeholder="Username" autocomplete="username"
+             autocapitalize="off" spellcheck="false"
+             [value]="username()" (input)="onInput('username', $event)"
+             [attr.aria-invalid]="error() ? true : null" aria-describedby="login-error" />
+    </label>
+
+    <label class="field">
+      <app-icon name="lock" [size]="22" [stroke]="1.4" />
+      <span class="visually-hidden">Password</span>
+      <input type="password" name="password" placeholder="password" autocomplete="current-password"
+             [value]="password()" (input)="onInput('password', $event)"
+             [attr.aria-invalid]="error() ? true : null" aria-describedby="login-error" />
+    </label>
+
+    <button class="submit" type="submit" [disabled]="!canSubmit()" [attr.aria-busy]="submitting()">
+      {{ submitting() ? 'LOGGING IN…' : 'LOGIN' }}
+    </button>
+
+    <div class="below">
+      <button type="button" class="forgot" (click)="forgotPassword()">Forgot password?</button>
+    </div>
+    <!-- Вынесено из потока: появление сообщения не сдвигает форму -->
+    <div class="messages">
+      <p id="login-error" class="message message--error" role="alert">{{ error() }}</p>
+      <p class="message" role="status">{{ hint() }}</p>
+    </div>
+  </form>
+</main>

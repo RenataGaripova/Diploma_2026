@@ -1,0 +1,173 @@
+:host {
+  display: block;
+  font-family: 'Montserrat', system-ui, sans-serif;
+}
+
+.login {
+  position: relative;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #1e40af;
+  color: #fff;
+  padding: 24px;
+}
+
+.login__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.login__form {
+  position: relative;
+  width: min(376px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.login__logo {
+  width: 165px;
+  height: 140px;
+  align-self: center;
+  margin: 0 0 89px 6px; // optical centre: cart handle sticks out to the left
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 57px;
+  padding: 0 16px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 4px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+
+  & + & {
+    margin-top: 22px;
+  }
+
+  &:focus-within {
+    border-color: #fff;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35);
+  }
+
+  app-icon {
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #fff;
+    font: inherit;
+    font-size: 19px;
+    letter-spacing: 0.01em;
+
+    &::placeholder {
+      color: #fff;
+      opacity: 1;
+    }
+  }
+}
+
+.submit {
+  margin-top: 43px;
+  height: 56px;
+  border: 0;
+  border-radius: 4px;
+  background: #fff;
+  color: #1e40af;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+
+  &:hover:not(:disabled) {
+    background: #eff4ff;
+  }
+
+  &:disabled {
+    color: #dadde6;
+    cursor: default;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+  }
+}
+
+.below {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 17px;
+}
+
+.forgot {
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  font: inherit;
+  font-size: 20px;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+.messages {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+}
+
+// Пустые сообщения не занимают места
+.message {
+  margin: 12px 0 0;
+  font-size: 15px;
+  line-height: 1.4;
+  color: #fff;
+  text-align: right;
+
+  &:empty {
+    display: none;
+  }
+
+  &--error {
+    color: #fecaca;
+    font-weight: 500;
+  }
+}
+
+@media (max-width: 480px) {
+  .login__logo {
+    width: 120px;
+    height: 102px;
+    margin-bottom: 56px;
+  }
+
+  .field input,
+  .forgot {
+    font-size: 16px;
+  }
+}

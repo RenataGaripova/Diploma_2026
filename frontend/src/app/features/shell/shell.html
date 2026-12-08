@@ -1,0 +1,90 @@
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+
+<aside class="sidebar" [class.sidebar--open]="navOpen()" aria-label="Главное меню">
+  <div class="brand">
+    <span class="brand__mark" aria-hidden="true">S</span>
+    <span class="brand__name">XNAME</span>
+    <button type="button" class="icon-btn sidebar__close" (click)="navOpen.set(false)" aria-label="Закрыть меню">
+      <app-icon name="close" />
+    </button>
+  </div>
+
+  <nav>
+    @for (group of nav; track $index) {
+      @if (group.title) {
+        <p class="nav__title">{{ group.title }}</p>
+      }
+      <ul class="nav__list">
+        @for (item of group.items; track item.link) {
+          <li>
+            <a class="nav__item" [routerLink]="item.link" routerLinkActive="nav__item--active"
+               ariaCurrentWhenActive="page">
+              <app-icon [name]="item.icon" />
+              <span class="nav__label">{{ item.label }}</span>
+              @if (item.badge && item.badge() > 0) {
+                <span class="nav__badge" [attr.aria-label]="item.badge() + ' ждут действия'">{{ item.badge() }}</span>
+              }
+            </a>
+          </li>
+        }
+      </ul>
+    }
+  </nav>
+</aside>
+
+@if (navOpen()) {
+  <div class="scrim" (click)="navOpen.set(false)" aria-hidden="true"></div>
+}
+
+<div class="main">
+  <header class="topbar">
+    <button type="button" class="icon-btn topbar__menu" (click)="navOpen.set(true)" aria-label="Открыть меню">
+      <app-icon name="menu" />
+    </button>
+
+    <form class="search" role="search" (submit)="search($event, q)">
+      <app-icon name="search" [size]="15" />
+      <input #q type="search" placeholder="Поиск товара по названию или артикулу"
+             aria-label="Поиск товара по названию или артикулу" />
+    </form>
+
+    <div class="topbar__right">
+      <div class="org">
+        <span class="org__name">{{ user()?.companyName }}</span>
+        @if (user()?.warehouse; as w) {
+          <span class="org__wh">Склад «{{ w.name }}», {{ w.city }}</span>
+        }
+      </div>
+
+      <button type="button" class="bell"
+              [attr.aria-label]="store.unreadNotifications() ? 'Уведомления: ' + store.unreadNotifications() + ' новых' : 'Уведомления'">
+        <app-icon name="bell" [size]="15" />
+        @if (store.unreadNotifications() > 0) {
+          <span class="bell__dot"></span>
+        }
+      </button>
+
+      <div class="profile">
+        <button type="button" class="profile__btn" (click)="menuOpen.set(!menuOpen())"
+                [attr.aria-expanded]="menuOpen()" aria-haspopup="menu" aria-controls="profile-menu">
+          <span class="avatar" aria-hidden="true">{{ initials() }}</span>
+          <span class="profile__text">
+            <span class="profile__name">{{ fullName() }}</span>
+            <span class="profile__role">{{ roleLabel() }}</span>
+          </span>
+        </button>
+        @if (menuOpen()) {
+          <div id="profile-menu" class="profile__menu" role="menu">
+            <button type="button" role="menuitem" (click)="logout()">
+              <app-icon name="logout" [size]="15" /> Выйти
+            </button>
+          </div>
+        }
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="content" tabindex="-1">
+    <router-outlet />
+  </main>
+</div>
