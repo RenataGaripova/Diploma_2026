@@ -3,7 +3,6 @@ from decimal import Decimal
 from typing import Any
 
 # Django + DRF modules
-from django.db.models import QuerySet
 from django.utils.translation import gettext_lazy as _
 from rest_framework.serializers import (
     BooleanField,
@@ -12,7 +11,6 @@ from rest_framework.serializers import (
     DecimalField,
     ListField,
     ModelSerializer,
-    PrimaryKeyRelatedField,
     Serializer,
     SerializerMethodField,
 )
@@ -21,6 +19,8 @@ from rest_framework.serializers import (
 from apps.abstracts.choices import DeliveryStatus, ReservationStatus
 from apps.abstracts.models import QUANTITY_DECIMAL_PLACES, QUANTITY_MAX_DIGITS
 from apps.abstracts.serializers import (
+    CompanyActiveWarehouseField,
+    CompanyProductField,
     ProductBriefSerializer,
     WarehouseBriefSerializer,
 )
@@ -28,7 +28,6 @@ from apps.companies.models import Warehouse
 from apps.products.models import Product
 from apps.reservations.helpers import allowed_actions
 from apps.reservations.models import Reservation
-from apps.users.models import CustomUser
 from apps.users.serializers import EmployeeShortSerializer
 
 QUANTITY = {
@@ -36,24 +35,6 @@ QUANTITY = {
     "decimal_places": QUANTITY_DECIMAL_PLACES,
 }
 MAX_COMMENT_LENGTH = 1000
-
-
-class CompanyProductField(PrimaryKeyRelatedField):
-    """Active product of the user's company."""
-
-    def get_queryset(self) -> QuerySet[Product]:
-        user: CustomUser = self.context["request"].user
-        return Product.objects.filter(company_id=user.company_id)
-
-
-class CompanyActiveWarehouseField(PrimaryKeyRelatedField):
-    """Active warehouse of the user's company."""
-
-    def get_queryset(self) -> QuerySet[Warehouse]:
-        user: CustomUser = self.context["request"].user
-        return Warehouse.objects.filter(
-            company_id=user.company_id, is_active=True
-        )
 
 
 class ReservationSerializer(ModelSerializer):

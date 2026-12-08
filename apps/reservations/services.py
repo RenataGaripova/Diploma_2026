@@ -20,6 +20,8 @@ from decimal import Decimal
 from typing import Optional
 
 # Django modules
+from django.conf import settings
+from django.core.cache import cache
 from django.db import transaction
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
@@ -518,3 +520,16 @@ def process_due_reminders(
             )
             sent += 1
     return sent
+
+
+def process_reminders_on_activity(company_id: int | None) -> None:
+    """
+    Reminders are in-app notifications, so they are also processed when an
+    employee of the company opens the app (at most every few minutes).
+    The hourly job then only matters for the moment the seller logs in.
+    """
+    if not company_id:
+        return
+    key = f"reminders:company:{company_id}"
+    if cache.add(key, True, timeout=settings.REMINDERS_ON_ACTIVITY_SECONDS):
+        process_due_reminders(company_id=company_id)

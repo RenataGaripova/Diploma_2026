@@ -1,8 +1,10 @@
-# DRF modules
+# Django + DRF modules
+from django.db.models import QuerySet
 from rest_framework.serializers import (
     CharField,
     IntegerField,
     ModelSerializer,
+    PrimaryKeyRelatedField,
     Serializer,
     URLField,
 )
@@ -44,3 +46,22 @@ def page_serializer(name: str, item: type[Serializer]) -> type[Serializer]:
             "results": item(many=True, read_only=True),
         },
     )
+
+
+class CompanyProductField(PrimaryKeyRelatedField):
+    """Product of the user's company (the company comes from the account)."""
+
+    def get_queryset(self) -> QuerySet[Product]:
+        return Product.objects.filter(
+            company_id=self.context["request"].user.company_id
+        )
+
+
+class CompanyActiveWarehouseField(PrimaryKeyRelatedField):
+    """Active warehouse of the user's company."""
+
+    def get_queryset(self) -> QuerySet[Warehouse]:
+        return Warehouse.objects.filter(
+            company_id=self.context["request"].user.company_id,
+            is_active=True,
+        )

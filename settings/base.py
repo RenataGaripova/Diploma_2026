@@ -38,6 +38,7 @@ PROJECT_APPS = [
     "apps.purchases.apps.PurchasesConfig",
     "apps.notifications.apps.NotificationsConfig",
     "apps.history.apps.HistoryConfig",
+    "apps.assistant.apps.AssistantConfig",
 ]
 INSTALLED_APPS = DJANGO_AND_THIRD_PARTY_APPS + PROJECT_APPS
 AUTH_USER_MODEL = "users.CustomUser"

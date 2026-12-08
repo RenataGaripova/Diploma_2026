@@ -22,6 +22,17 @@ ADMIN_SITE_URL = config("SMARTSTOCK_ADMIN_SITE_URL", cast=str)
 # Address of the Angular app for invitation links, e.g. https://smartstock.kz.
 # Empty: links use the host of the request (frontend and API on one origin).
 FRONTEND_URL = config("SMARTSTOCK_FRONTEND_URL", default="", cast=str)
+# Secret for the hourly job endpoint POST /api/v1/jobs/reminders/
+# (header X-Job-Token). Empty: the endpoint is switched off (404).
+JOB_TOKEN = config("SMARTSTOCK_JOB_TOKEN", default="", cast=str)
+# Optional AI for the assistant's chat (Google AI Studio). Empty: rules only.
+GEMINI_API_KEY = config("SMARTSTOCK_GEMINI_API_KEY", default="", cast=str)
+GEMINI_MODEL = config(
+    "SMARTSTOCK_GEMINI_MODEL", default="gemini-2.5-flash-lite", cast=str
+)
+# Due reminders are also processed when employees open the app,
+# at most once per this many seconds per company.
+REMINDERS_ON_ACTIVITY_SECONDS = 300
 
 # ----------------------------------------------
 # Django Rest Framework Configuration
@@ -39,6 +50,7 @@ REST_FRAMEWORK = {
     "DEFAULT_THROTTLE_RATES": {
         "login": "10/min",
         "invitation": "20/min",
+        "assistant": "20/min",
     },
 }
 
