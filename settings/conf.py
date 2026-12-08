@@ -80,6 +80,8 @@ SPECTACULAR_SETTINGS = {
     "ENUM_NAME_OVERRIDES": {
         "InvitationStatusEnum": "apps.abstracts.choices.InvitationStatus",
         "ReservationStatusEnum": "apps.abstracts.choices.ReservationStatus",
+        "UserRoleEnum": "apps.users.models.CustomUser.Role",
+        "CompanyRoleEnum": "apps.users.employees.COMPANY_ROLES",
     },
 }
 

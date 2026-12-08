@@ -38,16 +38,16 @@ const EVENTS: Record<string, string> = {
       <section class="panel" [attr.aria-busy]="loading()">
         @if (error(); as e) { <div class="load-error" role="alert"><span>{{ e }}</span></div> }
         <div class="table-wrap">
-          <table class="table">
+          <table class="table table--stack">
             <thead><tr><th>Когда</th><th>Действие</th><th>Объект</th><th>Кто</th><th>Комментарий</th></tr></thead>
             <tbody>
               @for (h of items(); track h.id) {
                 <tr>
-                  <td>{{ h.created_at | date: 'dd.MM.yy, HH:mm' }}</td>
-                  <td>{{ events[h.event] ?? h.event_display }}</td>
-                  <td>{{ h.target?.name ?? '—' }}</td>
-                  <td>{{ h.user?.full_name ?? 'Система' }}</td>
-                  <td>{{ h.comment || '—' }}</td>
+                  <td data-label="Когда">{{ h.created_at | date: 'dd.MM.yy, HH:mm' }}</td>
+                  <td data-label="Действие">{{ events[h.event] ?? h.event_display }}</td>
+                  <td class="wide" data-label="Объект">{{ h.target?.name ?? '—' }}</td>
+                  <td data-label="Кто">{{ h.user?.full_name ?? 'Система' }}</td>
+                  <td data-label="Комментарий">{{ h.comment || '—' }}</td>
                 </tr>
               } @empty {
                 <tr><td colspan="5" class="table__empty">{{ loading() ? 'Загружаем…' : 'Записей нет' }}</td></tr>

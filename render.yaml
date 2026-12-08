@@ -1,0 +1,30 @@
+# Render Blueprint: one free web service (Docker). The database is Neon
+# (Render's free PostgreSQL is deleted after 30 days). Secrets are typed in
+# the Render dashboard, never here.
+services:
+  - type: web
+    name: smartstock
+    runtime: docker
+    plan: free
+    region: frankfurt
+    envVars:
+      - key: SMARTSTOCK_ENV_ID
+        value: prod
+      - key: SMARTSTOCK_SECRET_KEY
+        generateValue: true
+      - key: SMARTSTOCK_JOB_TOKEN
+        generateValue: true
+      - key: SMARTSTOCK_ADMIN_SITE_URL
+        sync: false
+      - key: SMARTSTOCK_DATABASE_URL
+        sync: false
+      - key: SMARTSTOCK_OWNER_PHONE
+        sync: false
+      - key: SMARTSTOCK_OWNER_PASSWORD
+        sync: false
+      - key: SMARTSTOCK_DEMO_SEED
+        value: "1"
+      - key: SMARTSTOCK_DEMO_PASSWORD
+        sync: false
+      - key: SMARTSTOCK_GEMINI_API_KEY
+        sync: false

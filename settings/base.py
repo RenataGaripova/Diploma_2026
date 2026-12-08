@@ -129,4 +129,6 @@ SCREENSHOTS_ROOT = BASE_DIR / "screenshots"
 ATTACHMENTS_URL = "/attachments/"
 ATTACHMENTS_ROOT = BASE_DIR / "attachments"
 OWNER_REGISTRATION_URL = "new_owner"
+# Built Angular app (frontend/ `npm run build`), served by Django in prod
+FRONTEND_DIST = BASE_DIR / "frontend" / "dist" / "sklad-ui" / "browser"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
