@@ -1,0 +1,135 @@
+<div class="page">
+  <div class="page__head">
+    <div>
+      <h1 class="page__title">{{ isSeller() ? 'Наличие товаров' : isManager() ? 'Остатки склада' : 'Остатки' }}</h1>
+      <p class="page__sub">
+        @if (isSeller()) {
+          {{ single() ? 'Сколько товара на складе и сколько можно зарезервировать' : 'Остатки на всех складах компании. Товар из другого города привезут к вам после подтверждения' }}
+        } @else if (isManager()) {
+          Склад «{{ myWarehouse()?.name }}». Порог «мало» — помощник предупредит, когда доступного станет столько или меньше
+        } @else {
+          Все склады компании
+        }
+      </p>
+    </div>
+    @if (isManager()) {
+      <div class="page__actions">
+        <a class="btn btn--outline" routerLink="/products/new">Добавить товар</a>
+        <a class="btn btn--primary" routerLink="/receipts">Оформить приход</a>
+      </div>
+    }
+  </div>
+
+  <form class="filters" (submit)="$event.preventDefault(); reload(1)">
+    <label class="label">Товар
+      <input class="input" type="search" placeholder="Название или артикул" [value]="search()"
+             (input)="search.set($any($event.target).value)" (search)="reload(1)" />
+    </label>
+    @if (!single()) {
+      <label class="label">Склад
+        <select class="select" (change)="warehouse.set($any($event.target).value); reload(1)">
+          <option value="">Все склады</option>
+          @for (w of warehouses(); track w.id) {
+            <option [value]="w.id" [selected]="warehouse() === '' + w.id">{{ w.city }} · {{ w.name }}</option>
+          }
+        </select>
+      </label>
+    }
+    @if (!isSeller()) {
+      <label class="label">
+        <span><input type="checkbox" [checked]="lowOnly()" (change)="lowOnly.set($any($event.target).checked); reload(1)" /> Только «мало»</span>
+      </label>
+    }
+    <button type="submit" class="btn btn--outline">Найти</button>
+  </form>
+
+  <section class="panel" [attr.aria-busy]="loading()">
+    @if (error(); as e) {
+      <div class="load-error" role="alert">
+        <span>{{ e }}</span>
+        <button type="button" class="btn btn--outline btn--sm" (click)="reload()">Повторить</button>
+      </div>
+    } @else {
+      <div class="table-wrap">
+        <table class="table table--stack">
+          <thead>
+            <tr>
+              <th scope="col">Товар</th>
+              @if (!single()) { <th scope="col">Город, склад</th> }
+              <th scope="col" class="num">На складе</th>
+              <th scope="col" class="num">В резерве</th>
+              <th scope="col" class="num">Доступно</th>
+              @if (!isSeller()) { <th scope="col" class="num">Порог «мало»</th> }
+              @if (isSeller()) { <th scope="col" class="actions"><span class="visually-hidden">Действие</span></th> }
+            </tr>
+          </thead>
+          <tbody>
+            @for (r of rows(); track r.product.id + '-' + r.warehouse.id) {
+              <tr>
+                <td class="wrap wide"><strong>{{ r.product.name }}</strong><br /><span class="muted">{{ r.product.sku }}</span></td>
+                @if (!single()) { <td class="wide" data-label="Город, склад">{{ r.warehouse.city }} · {{ r.warehouse.name }}</td> }
+                <td class="num" data-label="На складе">{{ q3(r.quantity) }} {{ u(r.product.unit) }}</td>
+                <td class="num" data-label="В резерве">{{ q3(r.reserved_quantity) }}</td>
+                <td class="num" data-label="Доступно" [class.low]="r.is_low">{{ q3(r.available_quantity) }}</td>
+                @if (!isSeller()) {
+                  <td class="num" data-label="Порог «мало»">
+                    @if (isMine(r)) {
+                      <label class="visually-hidden" [for]="'min-' + r.product.id">Порог для {{ r.product.name }}</label>
+                      <input class="input min-input" [id]="'min-' + r.product.id" inputmode="decimal"
+                             [value]="r.min_quantity === null ? '' : q3(r.min_quantity)" placeholder="—"
+                             (change)="saveMin(r, $event)" />
+                    } @else {
+                      {{ r.min_quantity === null ? '—' : q3(r.min_quantity) }}
+                    }
+                  </td>
+                }
+                @if (isSeller()) {
+                  <td class="actions">
+                    <button type="button" class="btn btn--primary btn--sm" [disabled]="+r.available_quantity <= 0"
+                            (click)="openReserve(r)">Зарезервировать</button>
+                  </td>
+                }
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="7" class="table__empty">
+                  {{ loading() ? 'Загружаем остатки…' : search() ? 'Ничего не найдено' : isManager() ? 'На складе пока нет товаров. Оформите первый приход' : 'Товаров пока нет' }}
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <app-pager [page]="page()" [count]="count()" (go)="reload($event)" />
+    }
+  </section>
+</div>
+
+<app-dialog title="Запрос на резерв" [open]="reserving() !== null" (closed)="reserving.set(null)">
+  @if (reserving(); as r) {
+    <form class="form" (submit)="reserve($event)" novalidate>
+      <p class="muted">
+        <strong>{{ r.product.name }}</strong> ({{ r.product.sku }})
+        @if (!single()) { — склад {{ r.warehouse.city }}}.
+        Доступно {{ q3(r.available_quantity) }} {{ u(r.product.unit) }}.
+      </p>
+      @if (!single() && isOtherCity(r)) {
+        <p class="note">Товар в другом городе: после подтверждения его отправят в {{ myWarehouse()?.city }}.</p>
+      }
+      <label class="label">Количество, {{ u(r.product.unit) }}
+        <input class="input" inputmode="decimal" autocomplete="off" [value]="reserveQty()"
+               (input)="reserveQty.set($any($event.target).value); reserveError.set(null)"
+               [attr.aria-invalid]="!!reserveError() || null" />
+      </label>
+      <label class="label">Комментарий <span class="hint">например, для какого клиента</span>
+        <textarea class="textarea" maxlength="1000" [value]="reserveComment()"
+                  (input)="reserveComment.set($any($event.target).value)"></textarea>
+      </label>
+      @if (reserveError(); as e) { <p class="field-error" role="alert">{{ e }}</p> }
+      <div class="form-actions">
+        <button type="submit" class="btn btn--primary" [disabled]="saving()" [attr.aria-busy]="saving()">Отправить запрос</button>
+        <button type="button" class="btn btn--outline" (click)="reserving.set(null)">Отмена</button>
+      </div>
+    </form>
+  }
+</app-dialog>

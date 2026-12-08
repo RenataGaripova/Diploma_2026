@@ -1,0 +1,59 @@
+<main class="inv">
+  <section class="inv__card" aria-labelledby="inv-title">
+    <p class="inv__brand">SmartStock</p>
+    @switch (state()) {
+      @case ('loading') {
+        <p class="muted" role="status">Проверяем ссылку…</p>
+      }
+      @case ('invalid') {
+        <h1 id="inv-title" class="inv__title">Ссылка недействительна</h1>
+        <p class="muted">
+          Ссылка неверная, устарела (действует 3 дня) или уже использована.
+          Попросите администратора компании отправить новое приглашение.
+        </p>
+        <a class="btn btn--outline" href="/login">Перейти ко входу</a>
+      }
+      @case ('ready') {
+        @if (preview(); as p) {
+          <h1 id="inv-title" class="inv__title">Приглашение в «{{ p.company }}»</h1>
+          <dl class="inv__facts">
+            <div><dt>Роль</dt><dd>{{ roles[p.role] }}</dd></div>
+            @if (p.warehouse) {
+              <div><dt>Склад</dt><dd>{{ p.warehouse }}</dd></div>
+            }
+            <div><dt>Телефон (логин)</dt><dd>{{ phone(p.phone) }}</dd></div>
+          </dl>
+
+          <form class="form" (submit)="submit($event)" novalidate>
+            <div class="form-row">
+              <label class="label">Имя
+                <input class="input" autocomplete="given-name" (input)="set('first_name', $event)"
+                       [attr.aria-invalid]="!!fields()['first_name'] || null" />
+                @if (fields()['first_name']; as m) { <span class="field-error">{{ m }}</span> }
+              </label>
+              <label class="label">Фамилия
+                <input class="input" autocomplete="family-name" (input)="set('last_name', $event)"
+                       [attr.aria-invalid]="!!fields()['last_name'] || null" />
+                @if (fields()['last_name']; as m) { <span class="field-error">{{ m }}</span> }
+              </label>
+            </div>
+            <label class="label">Пароль <span class="hint">не короче 8 символов, не только цифры</span>
+              <input class="input" type="password" autocomplete="new-password" (input)="set('password', $event)"
+                     [attr.aria-invalid]="!!fields()['password'] || null" />
+              @if (fields()['password']; as m) { <span class="field-error">{{ m }}</span> }
+            </label>
+            <label class="label">Пароль ещё раз
+              <input class="input" type="password" autocomplete="new-password" (input)="set('password_confirm', $event)"
+                     [attr.aria-invalid]="!!fields()['password_confirm'] || null" />
+              @if (fields()['password_confirm']; as m) { <span class="field-error">{{ m }}</span> }
+            </label>
+            @if (error(); as e) { <p class="field-error" role="alert">{{ e }}</p> }
+            <button class="btn btn--primary" type="submit" [disabled]="submitting()" [attr.aria-busy]="submitting()">
+              {{ submitting() ? 'Регистрируем…' : 'Зарегистрироваться и войти' }}
+            </button>
+          </form>
+        }
+      }
+    }
+  </section>
+</main>

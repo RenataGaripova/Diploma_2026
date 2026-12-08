@@ -10,7 +10,7 @@
   </svg>
 
   <form class="login__form" (submit)="submit($event)" novalidate>
-    <svg class="login__logo" viewBox="0 0 165 140" role="img" aria-label="Logo">
+    <svg class="login__logo" viewBox="0 0 165 140" role="img" aria-label="SmartStock">
       <g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
         <path d="M7 8h22l28 98h72l14-51h14" />
         <circle cx="79" cy="125" r="7" />
@@ -21,27 +21,27 @@
 
     <label class="field">
       <app-icon name="user" [size]="22" [stroke]="1.4" />
-      <span class="visually-hidden">Username</span>
-      <input type="text" name="username" placeholder="Username" autocomplete="username"
-             autocapitalize="off" spellcheck="false"
-             [value]="username()" (input)="onInput('username', $event)"
+      <span class="visually-hidden">Номер телефона</span>
+      <input type="tel" name="phone" placeholder="Телефон: +7 701 123 45 67" autocomplete="tel"
+             inputmode="tel" spellcheck="false"
+             [value]="phone()" (input)="onInput('phone', $event)"
              [attr.aria-invalid]="error() ? true : null" aria-describedby="login-error" />
     </label>
 
     <label class="field">
       <app-icon name="lock" [size]="22" [stroke]="1.4" />
-      <span class="visually-hidden">Password</span>
-      <input type="password" name="password" placeholder="password" autocomplete="current-password"
+      <span class="visually-hidden">Пароль</span>
+      <input type="password" name="password" placeholder="Пароль" autocomplete="current-password"
              [value]="password()" (input)="onInput('password', $event)"
              [attr.aria-invalid]="error() ? true : null" aria-describedby="login-error" />
     </label>
 
     <button class="submit" type="submit" [disabled]="!canSubmit()" [attr.aria-busy]="submitting()">
-      {{ submitting() ? 'LOGGING IN…' : 'LOGIN' }}
+      {{ submitting() ? 'ВХОДИМ…' : 'ВОЙТИ' }}
     </button>
 
     <div class="below">
-      <button type="button" class="forgot" (click)="forgotPassword()">Forgot password?</button>
+      <button type="button" class="forgot" (click)="forgotPassword()">Забыли пароль?</button>
     </div>
     <!-- Вынесено из потока: появление сообщения не сдвигает форму -->
     <div class="messages">

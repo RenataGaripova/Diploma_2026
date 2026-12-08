@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SmartStock\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 13:40+0000\n"
+"POT-Creation-Date: 2026-12-08 23:50+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -15,9 +15,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
-"n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || "
-"(n%100>=11 && n%100<=14)? 2 : 3);\n"
+"Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || (n%100>=11 && n%100<=14)? 2 : 3);\n"
 
 #: apps/abstracts/choices.py:13
 msgid "Pending review"
@@ -39,7 +37,7 @@ msgstr "Заказан"
 msgid "Received"
 msgstr "Получен"
 
-#: apps/abstracts/choices.py:18 apps/abstracts/choices.py:104
+#: apps/abstracts/choices.py:18 apps/abstracts/choices.py:109
 msgid "Cancelled"
 msgstr "Отменён"
 
@@ -103,165 +101,179 @@ msgstr "Получение"
 msgid "New reservation request"
 msgstr "Новый запрос на резерв"
 
-#: apps/abstracts/choices.py:62 apps/abstracts/choices.py:141
+#: apps/abstracts/choices.py:62 apps/abstracts/choices.py:149
 msgid "Reservation approved"
 msgstr "Резерв подтверждён"
 
-#: apps/abstracts/choices.py:66 apps/abstracts/choices.py:142
+#: apps/abstracts/choices.py:66 apps/abstracts/choices.py:150
 msgid "Reservation rejected"
 msgstr "Резерв отклонён"
 
-#: apps/abstracts/choices.py:70 apps/abstracts/choices.py:153
+#: apps/abstracts/choices.py:70 apps/abstracts/choices.py:161
 msgid "Reservation released"
 msgstr "Резерв снят"
 
-#: apps/abstracts/choices.py:74 apps/abstracts/choices.py:146
+#: apps/abstracts/choices.py:74 apps/abstracts/choices.py:154
 msgid "Reserved product delivered"
 msgstr "Зарезервированный товар доставлен"
 
-#: apps/abstracts/choices.py:78
+#: apps/abstracts/choices.py:79
+msgid "Reserved product shipped to your warehouse"
+msgstr "Зарезервированный товар отправлен на ваш склад"
+
+#: apps/abstracts/choices.py:83
 msgid "Is the reserved product still needed?"
 msgstr "Зарезервированный товар ещё нужен?"
 
-#: apps/abstracts/choices.py:81
+#: apps/abstracts/choices.py:86
 msgid "New purchase request"
 msgstr "Новый запрос на закуп"
 
-#: apps/abstracts/choices.py:85
+#: apps/abstracts/choices.py:90
 msgid "Purchase request status changed"
 msgstr "Статус запроса на закуп изменён"
 
-#: apps/abstracts/choices.py:92
+#: apps/abstracts/choices.py:97
 msgid "pcs"
 msgstr "шт"
 
-#: apps/abstracts/choices.py:93
+#: apps/abstracts/choices.py:98
 msgid "kg"
 msgstr "кг"
 
-#: apps/abstracts/choices.py:94
+#: apps/abstracts/choices.py:99
 msgid "l"
 msgstr "л"
 
-#: apps/abstracts/choices.py:95
+#: apps/abstracts/choices.py:100
 msgid "m"
 msgstr "м"
 
-#: apps/abstracts/choices.py:96
+#: apps/abstracts/choices.py:101
 msgid "pack"
 msgstr "уп"
 
-#: apps/abstracts/choices.py:102
+#: apps/abstracts/choices.py:107
 msgid "Pending"
 msgstr "Ожидает"
 
-#: apps/abstracts/choices.py:103
+#: apps/abstracts/choices.py:108
 msgid "Accepted"
 msgstr "Принято"
 
-#: apps/abstracts/choices.py:111
+#: apps/abstracts/choices.py:116
 msgid "Company created"
 msgstr "Компания создана"
 
-#: apps/abstracts/choices.py:112
+#: apps/abstracts/choices.py:117
 msgid "Company activated"
 msgstr "Компания активирована"
 
-#: apps/abstracts/choices.py:113
+#: apps/abstracts/choices.py:118
 msgid "Company deactivated"
 msgstr "Компания отключена"
 
-#: apps/abstracts/choices.py:116
+#: apps/abstracts/choices.py:121
 msgid "Warehouse created"
 msgstr "Склад создан"
 
-#: apps/abstracts/choices.py:117
+#: apps/abstracts/choices.py:122
 msgid "Warehouse updated"
 msgstr "Склад изменён"
 
-#: apps/abstracts/choices.py:118
+#: apps/abstracts/choices.py:123
 msgid "Employee created"
 msgstr "Сотрудник создан"
 
-#: apps/abstracts/choices.py:119
+#: apps/abstracts/choices.py:124
 msgid "Employee data changed"
 msgstr "Данные сотрудника изменены"
 
-#: apps/abstracts/choices.py:120
+#: apps/abstracts/choices.py:125
 msgid "Role changed"
 msgstr "Роль изменена"
 
-#: apps/abstracts/choices.py:123
+#: apps/abstracts/choices.py:128
 msgid "Employee warehouse changed"
 msgstr "Склад сотрудника изменён"
 
-#: apps/abstracts/choices.py:125
+#: apps/abstracts/choices.py:130
 msgid "Employee deactivated"
 msgstr "Сотрудник отключён"
 
-#: apps/abstracts/choices.py:126
+#: apps/abstracts/choices.py:131
 msgid "Employee activated"
 msgstr "Сотрудник активирован"
 
-#: apps/abstracts/choices.py:127
+#: apps/abstracts/choices.py:132
 msgid "Password changed"
 msgstr "Пароль изменён"
 
-#: apps/abstracts/choices.py:130
+#: apps/abstracts/choices.py:135
 msgid "Product created"
 msgstr "Товар создан"
 
-#: apps/abstracts/choices.py:131
+#: apps/abstracts/choices.py:136
 msgid "Product updated"
 msgstr "Товар изменён"
 
-#: apps/abstracts/choices.py:134
-#, fuzzy
-#| msgid "Source warehouse"
-msgid "Product received to warehouse"
-msgstr "Склад-источник"
-
 #: apps/abstracts/choices.py:139
+msgid "Product received to warehouse"
+msgstr "Товар оприходован на склад"
+
+#: apps/abstracts/choices.py:140
+msgid "Stock corrected"
+msgstr "Остаток исправлен"
+
+#: apps/abstracts/choices.py:141
+msgid "Stock written off (defect)"
+msgstr "Списание брака"
+
+#: apps/abstracts/choices.py:142
+msgid "Minimum quantity changed"
+msgstr "Изменён порог «мало»"
+
+#: apps/abstracts/choices.py:147
 msgid "Reservation request created"
 msgstr "Создан запрос на резерв"
 
-#: apps/abstracts/choices.py:143
+#: apps/abstracts/choices.py:151
 msgid "Reserved product shipped"
 msgstr "Зарезервированный товар отправлен"
 
-#: apps/abstracts/choices.py:148
+#: apps/abstracts/choices.py:156
 msgid "Reminder sent"
 msgstr "Отправлено напоминание"
 
-#: apps/abstracts/choices.py:151
+#: apps/abstracts/choices.py:159
 msgid "Seller confirmed the product is needed"
 msgstr "Продавец подтвердил, что товар нужен"
 
-#: apps/abstracts/choices.py:156
+#: apps/abstracts/choices.py:164
 msgid "Reservation written off"
 msgstr "Резерв списан"
 
-#: apps/abstracts/choices.py:160
+#: apps/abstracts/choices.py:168
 msgid "Purchase request created"
 msgstr "Создан запрос на закуп"
 
-#: apps/abstracts/choices.py:161
+#: apps/abstracts/choices.py:169
 msgid "Purchase request approved"
 msgstr "Запрос на закуп одобрен"
 
-#: apps/abstracts/choices.py:162
+#: apps/abstracts/choices.py:170
 msgid "Purchase request rejected"
 msgstr "Запрос на закуп отклонён"
 
-#: apps/abstracts/choices.py:163
+#: apps/abstracts/choices.py:171
 msgid "Product ordered"
 msgstr "Товар заказан"
 
-#: apps/abstracts/choices.py:164
+#: apps/abstracts/choices.py:172
 msgid "Purchased product received"
 msgstr "Закупленный товар получен"
 
-#: apps/abstracts/choices.py:165
+#: apps/abstracts/choices.py:173
 msgid "Purchase request cancelled"
 msgstr "Запрос на закуп отменён"
 
@@ -270,7 +282,7 @@ msgid "Belongs to another company"
 msgstr "Принадлежит другой компании"
 
 #: apps/abstracts/models.py:44 apps/history/models.py:147
-#: apps/inventory/models.py:212
+#: apps/inventory/models.py:234
 msgid "Created at"
 msgstr "Дата создания"
 
@@ -282,12 +294,52 @@ msgstr "Дата обновления"
 msgid "Deleted at"
 msgstr "Дата удаления"
 
+#: apps/assistant/chat.py:83
+#, python-format
+msgid "%(count)s products are running low."
+msgstr "Заканчивается товаров: %(count)s."
+
+#: apps/assistant/chat.py:84
+msgid "No products are running low right now."
+msgstr "Сейчас ничего не заканчивается."
+
+#: apps/assistant/chat.py:88
+#, python-format
+msgid "%(count)s reservations need attention."
+msgstr "Резервов, требующих внимания: %(count)s."
+
+#: apps/assistant/chat.py:90
+msgid "No reservations need attention."
+msgstr "Резервов, требующих внимания, нет."
+
+#: apps/assistant/chat.py:93
+#, python-format
+msgid "Stock overview: %(products)s products in %(warehouses)s warehouses."
+msgstr "Обзор остатков: товаров — %(products)s, складов — %(warehouses)s."
+
+#: apps/assistant/chat.py:100
+#, python-format
+msgid "Found in %(count)s places."
+msgstr "Найдено мест хранения: %(count)s."
+
+#: apps/assistant/chat.py:101
+msgid "Nothing found. Try the SKU or another word."
+msgstr "Ничего не нашлось. Попробуйте артикул или другое слово."
+
+#: apps/assistant/chat.py:104
+msgid ""
+"I can show low stock, reservations that need attention, a stock overview, or"
+" where a product is available. Ask, for example: \"what is running low?\""
+msgstr ""
+"Я покажу, что заканчивается, какие резервы требуют внимания, сделаю обзор "
+"остатков или найду, где есть товар. Спросите, например: «что заканчивается?»"
+
 #: apps/companies/apps.py:7 apps/companies/models.py:32
 msgid "Companies"
 msgstr "Компании"
 
 #: apps/companies/models.py:22 apps/companies/models.py:60
-#: apps/products/models.py:34 apps/products/models.py:81
+#: apps/products/models.py:34 apps/products/models.py:86
 msgid "Name"
 msgstr "Название"
 
@@ -297,10 +349,10 @@ msgstr "Компания активна?"
 
 #: apps/companies/models.py:31 apps/companies/models.py:56
 #: apps/history/models.py:82 apps/inventory/models.py:60
-#: apps/inventory/models.py:172 apps/notifications/models.py:32
-#: apps/products/models.py:30 apps/products/models.py:69
-#: apps/purchases/models.py:64 apps/reservations/models.py:104
-#: apps/users/models.py:184 apps/users/models.py:325
+#: apps/inventory/models.py:194 apps/notifications/models.py:32
+#: apps/products/models.py:30 apps/products/models.py:74
+#: apps/purchases/models.py:65 apps/reservations/models.py:112
+#: apps/users/models.py:184 apps/users/models.py:331
 msgid "Company"
 msgstr "Компания"
 
@@ -317,14 +369,48 @@ msgid "Is warehouse active?"
 msgstr "Склад активен?"
 
 #: apps/companies/models.py:78 apps/history/models.py:105
-#: apps/inventory/models.py:72 apps/inventory/models.py:184
-#: apps/users/models.py:192 apps/users/models.py:343
+#: apps/inventory/models.py:72 apps/inventory/models.py:206
+#: apps/users/models.py:192 apps/users/models.py:349
 msgid "Warehouse"
 msgstr "Склад"
 
 #: apps/companies/models.py:79
 msgid "Warehouses"
 msgstr "Склады"
+
+#: apps/companies/serializers.py:40 apps/companies/serializers.py:77
+#: apps/products/serializers.py:122
+msgid "This field is required."
+msgstr "Обязательное поле."
+
+#: apps/companies/services.py:62
+msgid "Move or deactivate the employees of this warehouse first."
+msgstr ""
+"Сначала переведите на другой склад или отключите сотрудников этого склада."
+
+#: apps/companies/services.py:65
+msgid "The warehouse still has goods."
+msgstr "На складе ещё есть товар."
+
+#: apps/companies/services.py:71
+msgid "The warehouse has open reservations."
+msgstr "У склада есть открытые резервы."
+
+#: apps/companies/views.py:45 apps/users/models.py:438 apps/users/views.py:221
+msgid "This phone already has a pending invitation"
+msgstr "На этот номер уже отправлено приглашение"
+
+#: apps/companies/views.py:75
+msgid "Warehouse not found."
+msgstr "Склад не найден."
+
+#: apps/companies/views.py:175
+msgid "Company not found."
+msgstr "Компания не найдена."
+
+#: apps/companies/views.py:292
+msgid "Admin not found."
+msgstr "Администратор не найден."
 
 #: apps/history/apps.py:7 apps/history/models.py:155
 msgid "History"
@@ -343,23 +429,23 @@ msgid "Employee"
 msgstr "Сотрудник"
 
 #: apps/history/models.py:121 apps/inventory/models.py:66
-#: apps/inventory/models.py:178 apps/products/models.py:109
-#: apps/purchases/models.py:72 apps/reservations/models.py:110
+#: apps/inventory/models.py:200 apps/products/models.py:114
+#: apps/purchases/models.py:73 apps/reservations/models.py:118
 msgid "Product"
 msgstr "Товар"
 
-#: apps/history/models.py:129 apps/inventory/models.py:203
-#: apps/notifications/models.py:52 apps/reservations/models.py:216
+#: apps/history/models.py:129 apps/inventory/models.py:225
+#: apps/notifications/models.py:52 apps/reservations/models.py:228
 msgid "Reservation"
 msgstr "Резерв"
 
 #: apps/history/models.py:137 apps/notifications/models.py:60
-#: apps/purchases/models.py:122
+#: apps/purchases/models.py:123
 msgid "Purchase request"
 msgstr "Запрос на закуп"
 
-#: apps/history/models.py:140 apps/inventory/models.py:205
-#: apps/purchases/models.py:98 apps/reservations/models.py:143
+#: apps/history/models.py:140 apps/inventory/models.py:227
+#: apps/purchases/models.py:99 apps/reservations/models.py:151
 msgid "Comment"
 msgstr "Комментарий"
 
@@ -383,8 +469,8 @@ msgstr "Доступно"
 msgid "Inventory"
 msgstr "Складской учёт"
 
-#: apps/inventory/models.py:79 apps/purchases/models.py:90
-#: apps/reservations/models.py:128
+#: apps/inventory/models.py:79 apps/purchases/models.py:91
+#: apps/reservations/models.py:136
 msgid "Quantity"
 msgstr "Количество"
 
@@ -392,54 +478,85 @@ msgstr "Количество"
 msgid "Reserved quantity"
 msgstr "В резерве"
 
-#: apps/inventory/models.py:94
+#: apps/inventory/models.py:95
+msgid "Minimum quantity"
+msgstr "Порог «мало»"
+
+#: apps/inventory/models.py:103
 msgid "Stock balance"
 msgstr "Остаток"
 
-#: apps/inventory/models.py:95
+#: apps/inventory/models.py:104
 msgid "Stock balances"
 msgstr "Остатки"
 
-#: apps/inventory/models.py:136
+#: apps/inventory/models.py:158
 msgid "Not enough stock in the warehouse"
 msgstr "Недостаточно товара на складе"
 
-#: apps/inventory/models.py:141
+#: apps/inventory/models.py:163
 msgid "Reserved quantity can not become negative"
 msgstr "Количество в резерве не может стать отрицательным"
 
-#: apps/inventory/models.py:146
+#: apps/inventory/models.py:168
 msgid "Not enough available stock"
 msgstr "Недостаточно доступного количества"
 
-#: apps/inventory/models.py:189
+#: apps/inventory/models.py:211
 msgid "Operation type"
 msgstr "Тип операции"
 
-#: apps/inventory/models.py:195
+#: apps/inventory/models.py:217
 msgid "Quantity change"
 msgstr "Изменение количества"
 
-#: apps/inventory/models.py:210 apps/products/models.py:103
-#: apps/users/models.py:200 apps/users/models.py:362
+#: apps/inventory/models.py:232 apps/products/models.py:108
+#: apps/users/models.py:200 apps/users/models.py:368
 msgid "Created by"
 msgstr "Кем создан"
 
-#: apps/inventory/models.py:217
+#: apps/inventory/models.py:239
 msgid "Stock movement"
 msgstr "Движение товара"
 
-#: apps/inventory/models.py:218
+#: apps/inventory/models.py:240
 msgid "Stock movements"
 msgstr "Движения товаров"
 
-#: apps/inventory/models.py:260
+#: apps/inventory/models.py:282
 msgid "Stock movements can not be changed"
 msgstr "Движения товаров нельзя изменять"
 
-#: apps/inventory/models.py:278
+#: apps/inventory/models.py:300
 msgid "Stock movements can not be deleted"
 msgstr "Движения товаров нельзя удалять"
+
+#: apps/inventory/serializers.py:82 apps/products/serializers.py:289
+#: apps/reservations/services.py:108
+msgid "Product is deactivated"
+msgstr "Товар отключён"
+
+#: apps/inventory/serializers.py:155
+msgid "Must not be before date_from."
+msgstr "Не может быть раньше начальной даты."
+
+#: apps/inventory/services.py:54
+#, python-format
+msgid ""
+"%(reserved)s %(unit)s of this product are reserved: the quantity can not be "
+"lower. Release the reservations first."
+msgstr ""
+"В резерве %(reserved)s %(unit)s этого товара: остаток не может быть меньше. "
+"Сначала снимите резервы."
+
+#: apps/inventory/services.py:63
+msgid "The quantity did not change."
+msgstr "Количество не изменилось."
+
+#: apps/inventory/services.py:87
+#, python-format
+msgid "Only %(available)s %(unit)s are available for write-off."
+msgstr "Для списания доступно только %(available)s %(unit)s."
 
 #: apps/notifications/apps.py:7 apps/notifications/models.py:69
 msgid "Notifications"
@@ -465,7 +582,11 @@ msgstr "Прочитано?"
 msgid "Notification"
 msgstr "Уведомление"
 
-#: apps/products/apps.py:7 apps/products/models.py:110
+#: apps/notifications/views.py:39
+msgid "Notification not found."
+msgstr "Уведомление не найдено."
+
+#: apps/products/apps.py:7 apps/products/models.py:115
 msgid "Products"
 msgstr "Товары"
 
@@ -473,7 +594,7 @@ msgstr "Товары"
 msgid "Is category active?"
 msgstr "Категория активна?"
 
-#: apps/products/models.py:43 apps/products/models.py:77
+#: apps/products/models.py:43 apps/products/models.py:82
 msgid "Category"
 msgstr "Категория"
 
@@ -481,23 +602,23 @@ msgstr "Категория"
 msgid "Categories"
 msgstr "Категории"
 
-#: apps/products/models.py:86
+#: apps/products/models.py:91
 msgid "SKU"
 msgstr "Артикул"
 
-#: apps/products/models.py:92
+#: apps/products/models.py:97
 msgid "Unit"
 msgstr "Единица измерения"
 
-#: apps/products/models.py:95
+#: apps/products/models.py:100
 msgid "Is product active?"
 msgstr "Товар активен?"
 
-#: apps/products/models.py:118 apps/products/views.py:58
+#: apps/products/models.py:123 apps/products/views.py:58
 msgid "Product with this SKU already exists in the company"
 msgstr "Товар с таким артикулом уже есть в компании"
 
-#: apps/products/models.py:141
+#: apps/products/models.py:151
 msgid "Category belongs to another company"
 msgstr "Категория принадлежит другой компании"
 
@@ -505,138 +626,291 @@ msgstr "Категория принадлежит другой компании"
 msgid ""
 "Required for the platform admin. Other roles see only their own company."
 msgstr ""
+"Обязательно для владельца сервиса. Остальные видят только свою компанию."
 
 #: apps/products/serializers.py:79
-#, fuzzy
-#| msgid "Not enough stock in the warehouse"
 msgid "Only products that are in stock in this warehouse."
-msgstr "Недостаточно товара на складе"
+msgstr "Только товары, которые есть на этом складе."
 
 #: apps/products/serializers.py:86
 msgid ""
 "true: products with reserved stock, false: without. Counted in the chosen "
 "warehouse or in all of them."
 msgstr ""
+"true — товары с резервом, false — без. Считается по выбранному складу или по"
+" всем."
 
 #: apps/products/serializers.py:94
 msgid "Part of the SKU or the name."
-msgstr ""
+msgstr "Часть артикула или названия."
 
 #: apps/products/serializers.py:105
 msgid ""
 "Full name or its part of the employee who requested an active reservation, "
 "e.g. \"Ivanov Ivan\"."
 msgstr ""
+"ФИО или его часть сотрудника, запросившего активный резерв, например «Иванов"
+" Иван»."
 
-#: apps/products/serializers.py:122
-#: venv/lib/python3.12/site-packages/django/forms/fields.py:93
-msgid "This field is required."
-msgstr ""
-
-#: apps/products/serializers.py:129 apps/users/models.py:283
+#: apps/products/serializers.py:129 apps/users/models.py:289
 msgid "Warehouse belongs to another company"
 msgstr "Склад принадлежит другой компании"
 
-#: apps/products/serializers.py:289
-#, fuzzy
-#| msgid "Product created"
-msgid "Product is deactivated"
-msgstr "Товар создан"
-
 #: apps/products/serializers.py:296
 msgid "You can manage products only to your warehouse"
-msgstr ""
+msgstr "Работать с товаром можно только на своём складе"
 
 #: apps/products/views.py:57
-#, fuzzy
-#| msgid "No active account found."
 msgid "Product not found."
-msgstr "Активный аккаунт не найден."
+msgstr "Товар не найден."
 
 #: apps/purchases/apps.py:7
 msgid "Purchases"
 msgstr "Закупки"
 
-#: apps/purchases/models.py:78
+#: apps/purchases/models.py:79
 msgid "Product name"
 msgstr "Название товара"
 
-#: apps/purchases/models.py:85 apps/reservations/models.py:123
+#: apps/purchases/models.py:86 apps/reservations/models.py:131
 msgid "Destination warehouse"
 msgstr "Склад назначения"
 
-#: apps/purchases/models.py:96 apps/reservations/models.py:134
-#: apps/users/models.py:355
+#: apps/purchases/models.py:97 apps/reservations/models.py:142
+#: apps/users/models.py:361
 msgid "Status"
 msgstr "Статус"
 
-#: apps/purchases/models.py:103 apps/reservations/models.py:148
+#: apps/purchases/models.py:104 apps/reservations/models.py:156
 msgid "Requested by"
 msgstr "Кем запрошен"
 
-#: apps/purchases/models.py:112 apps/reservations/models.py:158
+#: apps/purchases/models.py:113 apps/reservations/models.py:166
 msgid "Reviewed by"
 msgstr "Кем рассмотрен"
 
-#: apps/purchases/models.py:115 apps/reservations/models.py:161
+#: apps/purchases/models.py:116 apps/reservations/models.py:169
 msgid "Reviewed at"
 msgstr "Дата рассмотрения"
 
-#: apps/purchases/models.py:117 apps/reservations/models.py:164
+#: apps/purchases/models.py:118 apps/reservations/models.py:172
 msgid "Review comment"
 msgstr "Комментарий к решению"
 
-#: apps/purchases/models.py:123
+#: apps/purchases/models.py:124
 msgid "Purchase requests"
 msgstr "Запросы на закуп"
 
-#: apps/purchases/models.py:139
+#: apps/purchases/models.py:140 apps/purchases/serializers.py:118
 msgid "Choose a product from the catalog or enter its name"
 msgstr "Выберите товар из каталога или введите его название"
 
-#: apps/reservations/apps.py:7 apps/reservations/models.py:217
+#: apps/purchases/services.py:81
+#, python-format
+msgid ""
+"New purchase request #%(id)s: %(product)s, %(quantity)s for %(warehouse)s."
+msgstr ""
+"Новый запрос на закуп №%(id)s: %(product)s, %(quantity)s для склада "
+"%(warehouse)s."
+
+#: apps/purchases/services.py:113
+msgid "This request belongs to another warehouse."
+msgstr "Этот запрос относится к другому складу."
+
+#: apps/purchases/services.py:118
+#, python-format
+msgid "The status can not change from \"%(current)s\" to \"%(new)s\"."
+msgstr "Статус нельзя изменить с «%(current)s» на «%(new)s»."
+
+#: apps/purchases/services.py:136
+#, python-format
+msgid "Purchase request #%(id)s (%(product)s, %(quantity)s): %(status)s."
+msgstr "Запрос на закуп №%(id)s (%(product)s, %(quantity)s): %(status)s."
+
+#: apps/purchases/views.py:60
+msgid "Purchase request not found."
+msgstr "Запрос на закуп не найден."
+
+#: apps/reservations/apps.py:7 apps/reservations/models.py:229
 msgid "Reservations"
 msgstr "Резервы"
 
-#: apps/reservations/models.py:116
+#: apps/reservations/jobs.py:41
+msgid "Not found."
+msgstr "Не найдено."
+
+#: apps/reservations/models.py:124
 msgid "Source warehouse"
 msgstr "Склад-источник"
 
-#: apps/reservations/models.py:140
+#: apps/reservations/models.py:148
 msgid "Delivery status"
 msgstr "Статус доставки"
 
-#: apps/reservations/models.py:173
+#: apps/reservations/models.py:181
 msgid "Shipped by"
 msgstr "Кем отправлен"
 
-#: apps/reservations/models.py:176
+#: apps/reservations/models.py:184
 msgid "Shipped at"
 msgstr "Дата отправки"
 
-#: apps/reservations/models.py:184
+#: apps/reservations/models.py:192
 msgid "Received by"
 msgstr "Кем получен"
 
-#: apps/reservations/models.py:187
+#: apps/reservations/models.py:195
 msgid "Delivered at"
 msgstr "Дата получения"
 
-#: apps/reservations/models.py:197
+#: apps/reservations/models.py:205
 msgid "Closed by"
 msgstr "Кем закрыт"
 
-#: apps/reservations/models.py:200
+#: apps/reservations/models.py:208
 msgid "Closed at"
 msgstr "Дата закрытия"
 
-#: apps/reservations/models.py:205
+#: apps/reservations/models.py:213
 msgid "Next reminder at"
 msgstr "Следующее напоминание"
 
-#: apps/reservations/models.py:208
+#: apps/reservations/models.py:216
 msgid "Last reminder at"
 msgstr "Последнее напоминание"
+
+#: apps/reservations/models.py:220
+msgid "Still needed confirmed at"
+msgstr "Продавец подтвердил нужность"
+
+#: apps/reservations/serializers.py:90
+msgid "Waiting for my review"
+msgstr "Ждут моего решения"
+
+#: apps/reservations/serializers.py:91
+msgid "Reserved goods in my warehouse"
+msgstr "Зарезервированный товар на моём складе"
+
+#: apps/reservations/serializers.py:92
+msgid "Deliveries between cities"
+msgstr "Доставки между городами"
+
+#: apps/reservations/serializers.py:93
+msgid "Need attention"
+msgstr "Требуют внимания"
+
+#: apps/reservations/services.py:55
+msgid ""
+"The request has already been processed by another employee. Refresh the "
+"page."
+msgstr "Запрос уже обработан другим сотрудником. Обновите страницу."
+
+#: apps/reservations/services.py:58
+msgid "This operation belongs to another warehouse."
+msgstr "Это действие выполняет другой склад."
+
+#: apps/reservations/services.py:110
+msgid "Warehouse is deactivated"
+msgstr "Склад отключён"
+
+#: apps/reservations/services.py:135
+#, python-format
+msgid ""
+"New reservation request #%(id)s: %(product)s, %(quantity)s %(unit)s for "
+"%(destination)s."
+msgstr ""
+"Новый запрос на резерв №%(id)s: %(product)s, %(quantity)s %(unit)s для "
+"склада %(destination)s."
+
+#: apps/reservations/services.py:164
+#, python-format
+msgid ""
+"Not enough available stock: %(available)s %(unit)s available, %(requested)s "
+"requested."
+msgstr ""
+"Недостаточно свободного остатка: доступно %(available)s %(unit)s, запрошено "
+"%(requested)s."
+
+#: apps/reservations/services.py:188
+#, python-format
+msgid ""
+"Reservation #%(id)s approved: %(product)s, %(quantity)s %(unit)s in "
+"%(source)s."
+msgstr ""
+"Резерв №%(id)s подтверждён: %(product)s, %(quantity)s %(unit)s на складе "
+"%(source)s."
+
+#: apps/reservations/services.py:219
+#, python-format
+msgid "Reservation #%(id)s rejected: %(product)s. Reason: %(reason)s"
+msgstr "Резерв №%(id)s отклонён: %(product)s. Причина: %(reason)s"
+
+#: apps/reservations/services.py:225
+#, python-format
+msgid "Reservation #%(id)s rejected: %(product)s."
+msgstr "Резерв №%(id)s отклонён: %(product)s."
+
+#: apps/reservations/services.py:270
+#, python-format
+msgid ""
+"Shipped to your warehouse from %(source)s: %(product)s, %(quantity)s "
+"%(unit)s (reservation #%(id)s). Confirm the receipt when it arrives."
+msgstr ""
+"Отправлено на ваш склад со склада %(source)s: %(product)s, %(quantity)s "
+"%(unit)s (резерв №%(id)s). Подтвердите получение, когда товар придёт."
+
+#: apps/reservations/services.py:315
+#, python-format
+msgid ""
+"Reservation #%(id)s delivered to %(destination)s: %(product)s, %(quantity)s "
+"%(unit)s."
+msgstr ""
+"Резерв №%(id)s доставлен на склад %(destination)s: %(product)s, %(quantity)s"
+" %(unit)s."
+
+#: apps/reservations/services.py:333
+msgid "The goods are on the way. Wait until they are received."
+msgstr "Товар в пути. Дождитесь, пока его примут."
+
+#: apps/reservations/services.py:372
+#, python-format
+msgid ""
+"Reservation #%(id)s released: %(product)s, %(quantity)s %(unit)s is "
+"available again."
+msgstr ""
+"Резерв №%(id)s снят: %(product)s, %(quantity)s %(unit)s снова доступно."
+
+#: apps/reservations/services.py:429
+msgid "This is another seller's reservation."
+msgstr "Это резерв другого продавца."
+
+#: apps/reservations/services.py:434
+msgid "There is no question to answer for this reservation."
+msgstr "По этому резерву нет вопроса, на который нужно ответить."
+
+#: apps/reservations/services.py:450
+msgid "The seller answered: not needed"
+msgstr "Продавец ответил: товар не нужен"
+
+#: apps/reservations/services.py:461
+#, python-format
+msgid ""
+"Reservation #%(id)s released by the seller: %(product)s, %(quantity)s "
+"%(unit)s is available again."
+msgstr ""
+"Продавец снял резерв №%(id)s: %(product)s, %(quantity)s %(unit)s снова "
+"доступно."
+
+#: apps/reservations/services.py:515
+#, python-format
+msgid ""
+"Is the reserved product still needed? Reservation #%(id)s: %(product)s, "
+"%(quantity)s %(unit)s."
+msgstr "Товар ещё нужен? Резерв №%(id)s: %(product)s, %(quantity)s %(unit)s."
+
+#: apps/reservations/views.py:81
+msgid "Reservation not found."
+msgstr "Резерв не найден."
 
 #: apps/users/admin.py:64 apps/users/admin.py:90
 msgid "Personal info"
@@ -661,6 +935,14 @@ msgstr "Пользователи"
 #: apps/users/authentication.py:32
 msgid "Your account or company has been deactivated."
 msgstr "Ваш аккаунт или компания деактивированы."
+
+#: apps/users/employees.py:97
+msgid "Employee not found."
+msgstr "Сотрудник не найден."
+
+#: apps/users/employees.py:98
+msgid "You can not change your own role or access."
+msgstr "Нельзя изменить собственную роль или доступ."
 
 #: apps/users/models.py:41
 msgid "Phone number must be in format +7XXXXXXXXXX"
@@ -710,7 +992,7 @@ msgstr "Ответственный за склад"
 msgid "Seller"
 msgstr "Продавец"
 
-#: apps/users/models.py:151 apps/users/models.py:330
+#: apps/users/models.py:151 apps/users/models.py:336
 msgid "Phone"
 msgstr "Телефон"
 
@@ -730,7 +1012,7 @@ msgstr "Фамилия"
 msgid "Job title"
 msgstr "Должность"
 
-#: apps/users/models.py:176 apps/users/models.py:335
+#: apps/users/models.py:176 apps/users/models.py:341
 msgid "Role"
 msgstr "Роль"
 
@@ -750,1497 +1032,82 @@ msgstr "Пользователь"
 msgid "Custom Users"
 msgstr "Пользователи"
 
-#: apps/users/models.py:263
+#: apps/users/models.py:269
 msgid "Platform admin can not belong to a company"
 msgstr "Владелец сервиса не может принадлежать компании"
 
-#: apps/users/models.py:267
+#: apps/users/models.py:273
 msgid "Platform admin can not have a warehouse"
 msgstr "У владельца сервиса не может быть склада"
 
-#: apps/users/models.py:270
+#: apps/users/models.py:276
 msgid "Company is required for this role"
 msgstr "Для этой роли обязательна компания"
 
-#: apps/users/models.py:276 apps/users/models.py:400 apps/users/models.py:485
+#: apps/users/models.py:282 apps/users/models.py:406 apps/users/models.py:491
 msgid "Warehouse is required for this role"
 msgstr "Для этой роли обязателен склад"
 
-#: apps/users/models.py:349
+#: apps/users/models.py:355
 msgid "Token hash"
 msgstr "Хеш токена"
 
-#: apps/users/models.py:357
+#: apps/users/models.py:363
 msgid "Expires at"
 msgstr "Действует до"
 
-#: apps/users/models.py:371
+#: apps/users/models.py:377
 msgid "Accepted by"
 msgstr "Кем принято"
 
-#: apps/users/models.py:374
+#: apps/users/models.py:380
 msgid "Accepted at"
 msgstr "Дата принятия"
 
-#: apps/users/models.py:382
+#: apps/users/models.py:388
 msgid "Invitation"
 msgstr "Приглашение"
 
-#: apps/users/models.py:383
+#: apps/users/models.py:389
 msgid "Invitations"
 msgstr "Приглашения"
 
-#: apps/users/models.py:393 apps/users/models.py:480
+#: apps/users/models.py:399 apps/users/models.py:486
 msgid "Platform admin can not be invited"
 msgstr "Владельца сервиса нельзя пригласить"
 
-#: apps/users/models.py:432 apps/users/views.py:219
-msgid "This phone already has a pending invitation"
-msgstr "На этот номер уже отправлено приглашение"
-
-#: apps/users/models.py:492
+#: apps/users/models.py:498
 msgid "A user with this phone is already registered"
 msgstr "Пользователь с этим номером уже зарегистрирован"
 
-#: apps/users/serializers.py:50
+#: apps/users/serializers.py:51
 msgid "Invalid phone number or password."
 msgstr "Неверный номер телефона или пароль."
 
-#: apps/users/serializers.py:73 apps/users/serializers.py:93
+#: apps/users/serializers.py:74 apps/users/serializers.py:94
 msgid "Token is invalid or expired."
 msgstr "Токен недействителен или истёк."
 
-#: apps/users/serializers.py:86
+#: apps/users/serializers.py:87
 msgid "No active account found."
 msgstr "Активный аккаунт не найден."
 
-#: apps/users/serializers.py:241
+#: apps/users/serializers.py:263
 msgid "Passwords do not match."
 msgstr "Пароли не совпадают."
 
-#: apps/users/views.py:81
+#: apps/users/views.py:82
 msgid "Session has expired, please log in again."
 msgstr "Сессия истекла, войдите заново."
 
-#: apps/users/views.py:216
+#: apps/users/views.py:218
 msgid "The invitation link is invalid or has expired."
 msgstr "Ссылка-приглашение недействительна или истекла."
 
-#: apps/users/views.py:217
+#: apps/users/views.py:219
 msgid "Invitation not found."
 msgstr "Приглашение не найдено."
 
-#: apps/users/views.py:218
+#: apps/users/views.py:220
 msgid "Only a pending invitation can be changed."
 msgstr "Изменить можно только ожидающее приглашение."
-
-#: venv/lib/python3.12/site-packages/django/contrib/messages/apps.py:16
-#, fuzzy
-#| msgid "Message"
-msgid "Messages"
-msgstr "Сообщение"
-
-#: venv/lib/python3.12/site-packages/django/contrib/sitemaps/apps.py:8
-msgid "Site Maps"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/contrib/staticfiles/apps.py:9
-msgid "Static Files"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/contrib/syndication/apps.py:7
-#, fuzzy
-#| msgid "Invitation"
-msgid "Syndication"
-msgstr "Приглашение"
-
-#. Translators: String used to replace omitted page numbers in elided page
-#. range generated by paginators, e.g. [1, 2, '…', 5, 6, 7, '…', 9, 10].
-#: venv/lib/python3.12/site-packages/django/core/paginator.py:33
-msgid "…"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/core/paginator.py:35
-msgid "That page number is not an integer"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/core/paginator.py:36
-msgid "That page number is less than 1"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/core/paginator.py:37
-msgid "That page contains no results"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/core/validators.py:22
-msgid "Enter a valid value."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/core/validators.py:70
-msgid "Enter a valid domain name."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/core/validators.py:153
-#: venv/lib/python3.12/site-packages/django/forms/fields.py:775
-msgid "Enter a valid URL."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/core/validators.py:200
-msgid "Enter a valid integer."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/core/validators.py:211
-msgid "Enter a valid email address."
-msgstr ""
-
-#. Translators: "letters" means latin letters: a-z and A-Z.
-#: venv/lib/python3.12/site-packages/django/core/validators.py:289
-msgid ""
-"Enter a valid “slug” consisting of letters, numbers, underscores or hyphens."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/core/validators.py:297
-msgid ""
-"Enter a valid “slug” consisting of Unicode letters, numbers, underscores, or "
-"hyphens."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/core/validators.py:309
-#: venv/lib/python3.12/site-packages/django/core/validators.py:318
-#: venv/lib/python3.12/site-packages/django/core/validators.py:332
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2299
-#, python-format
-msgid "Enter a valid %(protocol)s address."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/core/validators.py:311
-msgid "IPv4"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/core/validators.py:320
-#: venv/lib/python3.12/site-packages/django/utils/ipv6.py:43
-msgid "IPv6"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/core/validators.py:334
-msgid "IPv4 or IPv6"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/core/validators.py:375
-msgid "Enter only digits separated by commas."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/core/validators.py:381
-#, python-format
-msgid "Ensure this value is %(limit_value)s (it is %(show_value)s)."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/core/validators.py:416
-#, python-format
-msgid "Ensure this value is less than or equal to %(limit_value)s."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/core/validators.py:425
-#, python-format
-msgid "Ensure this value is greater than or equal to %(limit_value)s."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/core/validators.py:434
-#, python-format
-msgid "Ensure this value is a multiple of step size %(limit_value)s."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/core/validators.py:441
-#, python-format
-msgid ""
-"Ensure this value is a multiple of step size %(limit_value)s, starting from "
-"%(offset)s, e.g. %(offset)s, %(valid_value1)s, %(valid_value2)s, and so on."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/core/validators.py:473
-#, python-format
-msgid ""
-"Ensure this value has at least %(limit_value)d character (it has "
-"%(show_value)d)."
-msgid_plural ""
-"Ensure this value has at least %(limit_value)d characters (it has "
-"%(show_value)d)."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
-
-#: venv/lib/python3.12/site-packages/django/core/validators.py:491
-#, python-format
-msgid ""
-"Ensure this value has at most %(limit_value)d character (it has "
-"%(show_value)d)."
-msgid_plural ""
-"Ensure this value has at most %(limit_value)d characters (it has "
-"%(show_value)d)."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
-
-#: venv/lib/python3.12/site-packages/django/core/validators.py:514
-#: venv/lib/python3.12/site-packages/django/forms/fields.py:366
-#: venv/lib/python3.12/site-packages/django/forms/fields.py:405
-msgid "Enter a number."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/core/validators.py:516
-#, python-format
-msgid "Ensure that there are no more than %(max)s digit in total."
-msgid_plural "Ensure that there are no more than %(max)s digits in total."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
-
-#: venv/lib/python3.12/site-packages/django/core/validators.py:521
-#, python-format
-msgid "Ensure that there are no more than %(max)s decimal place."
-msgid_plural "Ensure that there are no more than %(max)s decimal places."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
-
-#: venv/lib/python3.12/site-packages/django/core/validators.py:526
-#, python-format
-msgid ""
-"Ensure that there are no more than %(max)s digit before the decimal point."
-msgid_plural ""
-"Ensure that there are no more than %(max)s digits before the decimal point."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
-
-#: venv/lib/python3.12/site-packages/django/core/validators.py:597
-#, python-format
-msgid ""
-"File extension “%(extension)s” is not allowed. Allowed extensions are: "
-"%(allowed_extensions)s."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/core/validators.py:659
-msgid "Null characters are not allowed."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/base.py:1666
-#: venv/lib/python3.12/site-packages/django/forms/models.py:933
-msgid "and"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/base.py:1668
-#, python-format
-msgid "%(model_name)s with this %(field_labels)s already exists."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/constraints.py:22
-#, python-format
-msgid "Constraint “%(name)s” is violated."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:94
-msgid "- Select an option -"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:143
-#, python-format
-msgid "Value %(value)r is not a valid choice."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:144
-msgid "This field cannot be null."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:145
-msgid "This field cannot be blank."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:146
-#, python-format
-msgid "%(model_name)s with this %(field_label)s already exists."
-msgstr ""
-
-#. Translators: The 'lookup_type' is one of 'date', 'year' or
-#. 'month'. Eg: "Title must be unique for pub_date year"
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:150
-#, python-format
-msgid ""
-"%(field_label)s must be unique for %(date_field_label)s %(lookup_type)s."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:187
-#, python-format
-msgid "Field of type: %(field_type)s"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1203
-#, python-format
-msgid "“%(value)s” value must be either True or False."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1204
-#, python-format
-msgid "“%(value)s” value must be either True, False, or None."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1206
-msgid "Boolean (Either True or False)"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1256
-#, python-format
-msgid "String (up to %(max_length)s)"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1258
-msgid "String (unlimited)"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1367
-msgid "Comma-separated integers"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1468
-#, python-format
-msgid ""
-"“%(value)s” value has an invalid date format. It must be in YYYY-MM-DD "
-"format."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1472
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1607
-#, python-format
-msgid ""
-"“%(value)s” value has the correct format (YYYY-MM-DD) but it is an invalid "
-"date."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1476
-msgid "Date (without time)"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1603
-#, python-format
-msgid ""
-"“%(value)s” value has an invalid format. It must be in YYYY-MM-DD "
-"HH:MM[:ss[.uuuuuu]][TZ] format."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1611
-#, python-format
-msgid ""
-"“%(value)s” value has the correct format (YYYY-MM-DD HH:MM[:ss[.uuuuuu]]"
-"[TZ]) but it is an invalid date/time."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1616
-msgid "Date (with time)"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1743
-#, python-format
-msgid "“%(value)s” value must be a decimal number."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1745
-msgid "Decimal number"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1947
-#, python-format
-msgid ""
-"“%(value)s” value has an invalid format. It must be in [DD] "
-"[[HH:]MM:]ss[.uuuuuu] format."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1951
-#, fuzzy
-#| msgid "Reservation"
-msgid "Duration"
-msgstr "Резерв"
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1999
-#, fuzzy
-#| msgid "Address"
-msgid "Email address"
-msgstr "Адрес"
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2024
-msgid "File path"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2102
-#, python-format
-msgid "“%(value)s” value must be a float."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2104
-msgid "Floating point number"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2144
-#, python-format
-msgid "“%(value)s” value must be an integer."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2146
-msgid "Integer"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2242
-msgid "Big (8 byte) integer"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2259
-msgid "Small integer"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2267
-#, fuzzy
-#| msgid "Address"
-msgid "IPv4 address"
-msgstr "Адрес"
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2298
-#, fuzzy
-#| msgid "Address"
-msgid "IP address"
-msgstr "Адрес"
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2389
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2390
-#, python-format
-msgid "“%(value)s” value must be either None, True or False."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2392
-msgid "Boolean (Either True, False or None)"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2443
-msgid "Positive big integer"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2458
-msgid "Positive integer"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2473
-msgid "Positive small integer"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2489
-#, python-format
-msgid "Slug (up to %(max_length)s)"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2525
-msgid "Text"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2605
-#, python-format
-msgid ""
-"“%(value)s” value has an invalid format. It must be in HH:MM[:ss[.uuuuuu]] "
-"format."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2609
-#, python-format
-msgid ""
-"“%(value)s” value has the correct format (HH:MM[:ss[.uuuuuu]]) but it is an "
-"invalid time."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2613
-msgid "Time"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2721
-msgid "URL"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2745
-msgid "Raw binary data"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2748
-#, python-format
-msgid "“%(value)s” is not a valid binary value."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2821
-#, python-format
-msgid "“%(value)s” is not a valid UUID."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2823
-msgid "Universally unique identifier"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/files.py:247
-msgid "File"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/files.py:423
-msgid "Image"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/json.py:26
-msgid "A JSON object"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/json.py:28
-msgid "Value must be valid JSON."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/related.py:991
-#, python-format
-msgid "%(model)s instance with %(field)s %(value)r is not a valid choice."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/related.py:994
-msgid "Foreign Key (type determined by related field)"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/related.py:1369
-msgid "One-to-one relationship"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/related.py:1426
-#, python-format
-msgid "%(from)s-%(to)s relationship"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/related.py:1428
-#, python-format
-msgid "%(from)s-%(to)s relationships"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/related.py:1476
-msgid "Many-to-many relationship"
-msgstr ""
-
-#. Translators: If found as last label character, these punctuation
-#. characters will prevent the default label_suffix to be appended to
-#. the label
-#: venv/lib/python3.12/site-packages/django/forms/boundfield.py:188
-msgid ":?.!"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/forms/fields.py:315
-msgid "Enter a whole number."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/forms/fields.py:486
-#: venv/lib/python3.12/site-packages/django/forms/fields.py:1246
-msgid "Enter a valid date."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/forms/fields.py:509
-#: venv/lib/python3.12/site-packages/django/forms/fields.py:1247
-msgid "Enter a valid time."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/forms/fields.py:536
-msgid "Enter a valid date/time."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/forms/fields.py:570
-msgid "Enter a valid duration."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/forms/fields.py:571
-#, python-brace-format
-msgid "The number of days must be between {min_days} and {max_days}."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/forms/fields.py:640
-msgid "No file was submitted. Check the encoding type on the form."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/forms/fields.py:641
-msgid "No file was submitted."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/forms/fields.py:642
-msgid "The submitted file is empty."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/forms/fields.py:644
-#, python-format
-msgid "Ensure this filename has at most %(max)d character (it has %(length)d)."
-msgid_plural ""
-"Ensure this filename has at most %(max)d characters (it has %(length)d)."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
-
-#: venv/lib/python3.12/site-packages/django/forms/fields.py:649
-msgid "Please either submit a file or check the clear checkbox, not both."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/forms/fields.py:717
-msgid ""
-"Upload a valid image. The file you uploaded was either not an image or a "
-"corrupted image."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/forms/fields.py:864
-#: venv/lib/python3.12/site-packages/django/forms/fields.py:951
-#: venv/lib/python3.12/site-packages/django/forms/models.py:1625
-#, python-format
-msgid "Select a valid choice. %(value)s is not one of the available choices."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/forms/fields.py:953
-#: venv/lib/python3.12/site-packages/django/forms/fields.py:1073
-#: venv/lib/python3.12/site-packages/django/forms/models.py:1623
-msgid "Enter a list of values."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/forms/fields.py:1074
-msgid "Enter a complete value."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/forms/fields.py:1318
-msgid "Enter a valid UUID."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/forms/fields.py:1348
-msgid "Enter a valid JSON."
-msgstr ""
-
-#. Translators: This is the default suffix added to form field labels
-#: venv/lib/python3.12/site-packages/django/forms/forms.py:97
-msgid ":"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/forms/forms.py:239
-#, python-format
-msgid "(Hidden field %(name)s) %(error)s"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/forms/formsets.py:61
-#, python-format
-msgid ""
-"ManagementForm data is missing or has been tampered with. Missing fields: "
-"%(field_names)s. You may need to file a bug report if the issue persists."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/forms/formsets.py:65
-#, python-format
-msgid "Please submit at most %(num)d form."
-msgid_plural "Please submit at most %(num)d forms."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
-
-#: venv/lib/python3.12/site-packages/django/forms/formsets.py:70
-#, python-format
-msgid "Please submit at least %(num)d form."
-msgid_plural "Please submit at least %(num)d forms."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
-
-#: venv/lib/python3.12/site-packages/django/forms/formsets.py:484
-#: venv/lib/python3.12/site-packages/django/forms/formsets.py:491
-#, fuzzy
-#| msgid "Ordered"
-msgid "Order"
-msgstr "Заказан"
-
-#: venv/lib/python3.12/site-packages/django/forms/formsets.py:499
-#, fuzzy
-#| msgid "Deleted at"
-msgid "Delete"
-msgstr "Дата удаления"
-
-#: venv/lib/python3.12/site-packages/django/forms/models.py:926
-#, python-format
-msgid "Please correct the duplicate data for %(field)s."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/forms/models.py:931
-#, python-format
-msgid "Please correct the duplicate data for %(field)s, which must be unique."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/forms/models.py:938
-#, python-format
-msgid ""
-"Please correct the duplicate data for %(field_name)s which must be unique "
-"for the %(lookup)s in %(date_field)s."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/forms/models.py:947
-msgid "Please correct the duplicate values below."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/forms/models.py:1385
-#, fuzzy
-#| msgid "The event does not match the object it points to"
-msgid "The inline value did not match the parent instance."
-msgstr "Событие не соответствует объекту, на который указывает"
-
-#: venv/lib/python3.12/site-packages/django/forms/models.py:1476
-msgid "Select a valid choice. That choice is not one of the available choices."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/forms/models.py:1627
-#, python-format
-msgid "“%(pk)s” is not a valid value."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/forms/utils.py:229
-#, python-format
-msgid ""
-"%(datetime)s couldn’t be interpreted in time zone %(current_timezone)s; it "
-"may be ambiguous or it may not exist."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/forms/widgets.py:573
-msgid "Clear"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/forms/widgets.py:574
-msgid "Currently"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/forms/widgets.py:575
-msgid "Change"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/forms/widgets.py:914
-msgid "Unknown"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/forms/widgets.py:915
-msgid "Yes"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/forms/widgets.py:916
-msgid "No"
-msgstr ""
-
-#. Translators: %s is the name of a model, e.g. "No City matches the
-#. given query."
-#: venv/lib/python3.12/site-packages/django/shortcuts.py:105
-#: venv/lib/python3.12/site-packages/django/shortcuts.py:125
-#: venv/lib/python3.12/site-packages/django/shortcuts.py:149
-#: venv/lib/python3.12/site-packages/django/shortcuts.py:168
-#, python-format
-msgid "No %s matches the given query."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/tasks/base.py:35
-msgctxt "Task"
-msgid "Ready"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/tasks/base.py:37
-msgctxt "Task"
-msgid "Running"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/tasks/base.py:39
-msgctxt "Task"
-msgid "Failed"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/tasks/base.py:41
-#, fuzzy
-#| msgid "Access"
-msgctxt "Task"
-msgid "Successful"
-msgstr "Доступ"
-
-#. Translators: Please do not add spaces around commas.
-#: venv/lib/python3.12/site-packages/django/template/defaultfilters.py:879
-msgid "yes,no,maybe"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/template/defaultfilters.py:909
-#: venv/lib/python3.12/site-packages/django/template/defaultfilters.py:926
-#, python-format
-msgid "%(size)d byte"
-msgid_plural "%(size)d bytes"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
-
-#: venv/lib/python3.12/site-packages/django/template/defaultfilters.py:928
-#, python-format
-msgid "%s KB"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/template/defaultfilters.py:930
-#, python-format
-msgid "%s MB"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/template/defaultfilters.py:932
-#, python-format
-msgid "%s GB"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/template/defaultfilters.py:934
-#, python-format
-msgid "%s TB"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/template/defaultfilters.py:936
-#, python-format
-msgid "%s PB"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dateformat.py:74
-msgid "p.m."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dateformat.py:75
-msgid "a.m."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dateformat.py:80
-msgid "PM"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dateformat.py:81
-msgid "AM"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dateformat.py:153
-msgid "midnight"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dateformat.py:155
-msgid "noon"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:7
-msgid "Monday"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:8
-msgid "Tuesday"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:9
-msgid "Wednesday"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:10
-msgid "Thursday"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:11
-msgid "Friday"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:12
-msgid "Saturday"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:13
-msgid "Sunday"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:16
-msgid "Mon"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:17
-msgid "Tue"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:18
-msgid "Wed"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:19
-msgid "Thu"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:20
-msgid "Fri"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:21
-#, fuzzy
-#| msgid "Status"
-msgid "Sat"
-msgstr "Статус"
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:22
-msgid "Sun"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:25
-msgid "January"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:26
-msgid "February"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:27
-msgid "March"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:28
-msgid "April"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:29
-msgid "May"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:30
-msgid "June"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:31
-msgid "July"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:32
-msgid "August"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:33
-msgid "September"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:34
-msgid "October"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:35
-msgid "November"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:36
-msgid "December"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:39
-msgid "jan"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:40
-msgid "feb"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:41
-msgid "mar"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:42
-msgid "apr"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:43
-#, fuzzy
-#| msgid "Company"
-msgid "may"
-msgstr "Компания"
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:44
-msgid "jun"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:45
-msgid "jul"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:46
-msgid "aug"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:47
-msgid "sep"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:48
-#, fuzzy
-#| msgid "Product"
-msgid "oct"
-msgstr "Товар"
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:49
-msgid "nov"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:50
-msgid "dec"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:53
-msgctxt "abbrev. month"
-msgid "Jan."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:54
-msgctxt "abbrev. month"
-msgid "Feb."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:55
-msgctxt "abbrev. month"
-msgid "March"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:56
-msgctxt "abbrev. month"
-msgid "April"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:57
-msgctxt "abbrev. month"
-msgid "May"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:58
-msgctxt "abbrev. month"
-msgid "June"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:59
-msgctxt "abbrev. month"
-msgid "July"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:60
-msgctxt "abbrev. month"
-msgid "Aug."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:61
-msgctxt "abbrev. month"
-msgid "Sept."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:62
-msgctxt "abbrev. month"
-msgid "Oct."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:63
-msgctxt "abbrev. month"
-msgid "Nov."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:64
-msgctxt "abbrev. month"
-msgid "Dec."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:67
-msgctxt "alt. month"
-msgid "January"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:68
-msgctxt "alt. month"
-msgid "February"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:69
-msgctxt "alt. month"
-msgid "March"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:70
-msgctxt "alt. month"
-msgid "April"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:71
-msgctxt "alt. month"
-msgid "May"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:72
-msgctxt "alt. month"
-msgid "June"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:73
-msgctxt "alt. month"
-msgid "July"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:74
-msgctxt "alt. month"
-msgid "August"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:75
-msgctxt "alt. month"
-msgid "September"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:76
-msgctxt "alt. month"
-msgid "October"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:77
-msgctxt "alt. month"
-msgid "November"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:78
-msgctxt "alt. month"
-msgid "December"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/ipv6.py:20
-msgid "This is not a valid IPv6 address."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/text.py:76
-#, python-format
-msgctxt "String to return when truncating text"
-msgid "%(truncated_text)s…"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/text.py:282
-#, fuzzy
-#| msgid "Work"
-msgid "or"
-msgstr "Работа"
-
-#. Translators: This string is used as a separator between list elements
-#: venv/lib/python3.12/site-packages/django/utils/text.py:301
-#: venv/lib/python3.12/site-packages/django/utils/timesince.py:135
-msgid ", "
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/timesince.py:8
-#, python-format
-msgid "%(num)d year"
-msgid_plural "%(num)d years"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
-
-#: venv/lib/python3.12/site-packages/django/utils/timesince.py:9
-#, python-format
-msgid "%(num)d month"
-msgid_plural "%(num)d months"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
-
-#: venv/lib/python3.12/site-packages/django/utils/timesince.py:10
-#, python-format
-msgid "%(num)d week"
-msgid_plural "%(num)d weeks"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
-
-#: venv/lib/python3.12/site-packages/django/utils/timesince.py:11
-#, python-format
-msgid "%(num)d day"
-msgid_plural "%(num)d days"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
-
-#: venv/lib/python3.12/site-packages/django/utils/timesince.py:12
-#, python-format
-msgid "%(num)d hour"
-msgid_plural "%(num)d hours"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
-
-#: venv/lib/python3.12/site-packages/django/utils/timesince.py:13
-#, python-format
-msgid "%(num)d minute"
-msgid_plural "%(num)d minutes"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
-
-#: venv/lib/python3.12/site-packages/django/views/csrf.py:30
-msgid "Forbidden"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/views/csrf.py:31
-msgid "CSRF verification failed. Request aborted."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/views/csrf.py:35
-msgid ""
-"You are seeing this message because this HTTPS site requires a “Referer "
-"header” to be sent by your web browser, but none was sent. This header is "
-"required for security reasons, to ensure that your browser is not being "
-"hijacked by third parties."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/views/csrf.py:41
-msgid ""
-"If you have configured your browser to disable “Referer” headers, please re-"
-"enable them, at least for this site, or for HTTPS connections, or for “same-"
-"origin” requests."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/views/csrf.py:46
-msgid ""
-"If you are using the <meta name=\"referrer\" content=\"no-referrer\"> tag or "
-"including the “Referrer-Policy: no-referrer” header, please remove them. The "
-"CSRF protection requires the “Referer” header to do strict referer checking. "
-"If you’re concerned about privacy, use alternatives like <a "
-"rel=\"noreferrer\" …> for links to third-party sites."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/views/csrf.py:55
-msgid ""
-"You are seeing this message because this site requires a CSRF cookie when "
-"submitting forms. This cookie is required for security reasons, to ensure "
-"that your browser is not being hijacked by third parties."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/views/csrf.py:61
-msgid ""
-"If you have configured your browser to disable cookies, please re-enable "
-"them, at least for this site, or for “same-origin” requests."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/views/csrf.py:67
-msgid "More information is available with DEBUG=True."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/views/generic/dates.py:44
-msgid "No year specified"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/views/generic/dates.py:64
-#: venv/lib/python3.12/site-packages/django/views/generic/dates.py:115
-#: venv/lib/python3.12/site-packages/django/views/generic/dates.py:214
-msgid "Date out of range"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/views/generic/dates.py:94
-msgid "No month specified"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/views/generic/dates.py:147
-msgid "No day specified"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/views/generic/dates.py:194
-msgid "No week specified"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/views/generic/dates.py:353
-#: venv/lib/python3.12/site-packages/django/views/generic/dates.py:384
-#, python-format
-msgid "No %(verbose_name_plural)s available"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/views/generic/dates.py:680
-#, python-format
-msgid ""
-"Future %(verbose_name_plural)s not available because "
-"%(class_name)s.allow_future is False."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/views/generic/dates.py:720
-#, python-format
-msgid "Invalid date string “%(datestr)s” given format “%(format)s”"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/views/generic/detail.py:56
-#, python-format
-msgid "No %(verbose_name)s found matching the query"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/views/generic/list.py:70
-msgid "Page is not “last”, nor can it be converted to an int."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/views/generic/list.py:77
-#, python-format
-msgid "Invalid page (%(page_number)s): %(message)s"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/views/generic/list.py:173
-#, python-format
-msgid "Empty list and “%(class_name)s.allow_empty” is False."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/views/static.py:49
-msgid "Directory indexes are not allowed here."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/views/static.py:51
-#, python-format
-msgid "“%(path)s” does not exist"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/views/static.py:68
-#: venv/lib/python3.12/site-packages/django/views/templates/directory_index.html:9
-#: venv/lib/python3.12/site-packages/django/views/templates/directory_index.html:12
-#, python-format
-msgid "Index of %(directory)s"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/views/templates/default_urlconf.html:7
-#: venv/lib/python3.12/site-packages/django/views/templates/default_urlconf.html:197
-msgid "The install worked successfully! Congratulations!"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/views/templates/default_urlconf.html:199
-#, python-format
-msgid ""
-"View <a href=\"https://docs.djangoproject.com/en/%(version)s/releases/\" "
-"target=\"_blank\" rel=\"noopener\">release notes</a> for Django %(version)s"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/views/templates/default_urlconf.html:201
-#, python-format
-msgid ""
-"You are seeing this page because <a href=\"https://docs.djangoproject.com/en/"
-"%(version)s/ref/settings/#debug\" target=\"_blank\" "
-"rel=\"noopener\">DEBUG=True</a> is in your settings file and you have not "
-"configured any URLs."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/views/templates/default_urlconf.html:220
-msgid "Django Documentation"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/views/templates/default_urlconf.html:221
-msgid "Topics, references, &amp; how-to’s"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/views/templates/default_urlconf.html:229
-msgid "Tutorial: A Polling App"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/views/templates/default_urlconf.html:230
-msgid "Get started with Django"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/views/templates/default_urlconf.html:238
-msgid "Django Community"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/views/templates/default_urlconf.html:239
-msgid "Connect, get help, or contribute"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/drf_spectacular/openapi.py:1446
-#: venv/lib/python3.12/site-packages/drf_spectacular/openapi.py:1499
-#: venv/lib/python3.12/site-packages/drf_spectacular/openapi.py:1503
-#: venv/lib/python3.12/site-packages/drf_spectacular/openapi.py:1507
-msgid "No response body"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/drf_spectacular/openapi.py:1471
-#: venv/lib/python3.12/site-packages/drf_spectacular/openapi.py:1525
-msgid "Unspecified response body"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/drf_spectacular/plumbing.py:496
-#, python-format
-msgid "Token-based authentication with required prefix \"%s\""
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/drf_spectacular/views.py:45
-msgid ""
-"\n"
-"    OpenApi3 schema for this API. Format can be selected via content "
-"negotiation.\n"
-"\n"
-"    - YAML: application/vnd.oai.openapi\n"
-"    - JSON: application/vnd.oai.openapi+json\n"
-"    "
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/modeltranslation/tests/models.py:14
-#: venv/lib/python3.12/site-packages/modeltranslation/tests/models.py:94
-#: venv/lib/python3.12/site-packages/modeltranslation/tests/models.py:102
-#: venv/lib/python3.12/site-packages/modeltranslation/tests/models.py:112
-#: venv/lib/python3.12/site-packages/modeltranslation/tests/models.py:122
-#: venv/lib/python3.12/site-packages/modeltranslation/tests/models.py:126
-#: venv/lib/python3.12/site-packages/modeltranslation/tests/models.py:158
-#: venv/lib/python3.12/site-packages/modeltranslation/tests/models.py:177
-#: venv/lib/python3.12/site-packages/modeltranslation/tests/models.py:406
-#: venv/lib/python3.12/site-packages/modeltranslation/tests/models.py:411
-#: venv/lib/python3.12/site-packages/modeltranslation/tests/models.py:421
-#: venv/lib/python3.12/site-packages/modeltranslation/tests/models.py:441
-#: venv/lib/python3.12/site-packages/modeltranslation/tests/models.py:458
-#: venv/lib/python3.12/site-packages/modeltranslation/tests/models.py:477
-#: venv/lib/python3.12/site-packages/modeltranslation/tests/models.py:483
-#: venv/lib/python3.12/site-packages/modeltranslation/tests/models.py:500
-#: venv/lib/python3.12/site-packages/modeltranslation/tests/models.py:512
-#: venv/lib/python3.12/site-packages/modeltranslation/tests/models.py:520
-#, fuzzy
-#| msgid "Job title"
-msgid "title"
-msgstr "Должность"
-
-#: venv/lib/python3.12/site-packages/modeltranslation/tests/models.py:18
-msgid "password"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/modeltranslation/tests/models.py:287
-#: venv/lib/python3.12/site-packages/modeltranslation/tests/models.py:306
-#, fuzzy
-#| msgid "Job title"
-msgid "title a"
-msgstr "Должность"
-
-#: venv/lib/python3.12/site-packages/modeltranslation/tests/models.py:291
-#: venv/lib/python3.12/site-packages/modeltranslation/tests/models.py:317
-#, fuzzy
-#| msgid "Job title"
-msgid "title b"
-msgstr "Должность"
-
-#: venv/lib/python3.12/site-packages/modeltranslation/tests/models.py:295
-#, fuzzy
-#| msgid "Job title"
-msgid "title c"
-msgstr "Должность"
-
-#: venv/lib/python3.12/site-packages/modeltranslation/tests/models.py:299
-#, fuzzy
-#| msgid "Job title"
-msgid "title d"
-msgstr "Должность"
-
-#: venv/lib/python3.12/site-packages/modeltranslation/tests/models.py:422
-msgid "visits"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/modeltranslation/tests/translation.py:74
-msgid "Sorry, translation is not available."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/modeltranslation/widgets.py:32
-msgid "None"
-msgstr ""

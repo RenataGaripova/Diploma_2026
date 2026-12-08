@@ -1,0 +1,59 @@
+.inv {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+  background: linear-gradient(160deg, #1e40af 0%, #2563eb 55%, #60a5fa 100%);
+}
+
+.inv__card {
+  width: min(480px, 100%);
+  display: grid;
+  gap: 14px;
+  padding: 24px;
+  border-radius: 14px;
+  background: var(--c-surface);
+  box-shadow: 0 20px 50px rgba(17, 24, 39, 0.25);
+}
+
+.inv__brand {
+  margin: 0;
+  font-family: 'Montserrat', var(--font-ui);
+  font-weight: 500;
+  color: var(--c-primary);
+  letter-spacing: 0.04em;
+}
+
+.inv__title {
+  margin: 0;
+  font-size: 19px;
+}
+
+.inv__facts {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 12px;
+  border-radius: var(--radius);
+  background: var(--c-primary-soft);
+
+  div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  dt {
+    color: var(--c-muted);
+  }
+
+  dd {
+    margin: 0;
+    font-weight: 600;
+    text-align: right;
+  }
+}
+
+.form {
+  max-width: none;
+}

@@ -1,0 +1,104 @@
+<div class="page">
+  <div class="page__head">
+    <div>
+      <h1 class="page__title">Запросы на закуп</h1>
+      <p class="page__sub">
+        {{ isSeller() ? 'Попросите закупить товар для вашего склада. О смене статуса придёт уведомление'
+          : 'Статус «Получен» не меняет остаток: ответственный оформляет приход отдельно' }}
+      </p>
+    </div>
+    @if (isSeller()) {
+      <div class="page__actions">
+        <button type="button" class="btn btn--primary" (click)="openCreate()">Новый запрос</button>
+      </div>
+    }
+  </div>
+
+  <div class="filters">
+    <label class="label">Статус
+      <select class="select" (change)="status.set($any($event.target).value); reload(1)">
+        <option value="">Любой</option>
+        @for (s of statusList; track s) { <option [value]="s">{{ statuses[s].label }}</option> }
+      </select>
+    </label>
+  </div>
+
+  <section class="panel" [attr.aria-busy]="loading()">
+    @if (error(); as e) {
+      <div class="load-error" role="alert"><span>{{ e }}</span>
+        <button type="button" class="btn btn--outline btn--sm" (click)="reload()">Повторить</button></div>
+    } @else {
+      <div class="rows">
+        @for (p of items(); track p.id) {
+          <article class="row" [style.background]="highlight() === p.id ? 'var(--c-warning-card)' : null">
+            <div class="row__main">
+              <h3 class="row__title">#{{ p.id }} · {{ p.display_name }} · {{ q(p.quantity) }} {{ p.product ? u(p.product.unit) : '' }}</h3>
+              <p class="row__meta">
+                @if (!single()) { Для склада {{ p.destination_warehouse.city }} · }
+                {{ p.requested_by.full_name }} · {{ p.created_at | date: 'd MMM, HH:mm' }}
+                @if (!p.product) { · нет в справочнике }
+              </p>
+              @if (p.comment) { <p class="row__meta">Комментарий: {{ p.comment }}</p> }
+              @if (p.review_comment) { <p class="row__meta">Ответ: {{ p.review_comment }}</p> }
+              <div class="chips"><span class="chip chip--{{ statuses[p.status].tone }}">{{ statuses[p.status].label }}</span></div>
+            </div>
+            <div class="row__side">
+              @for (s of p.next_statuses; track s) {
+                <button type="button" class="btn btn--sm"
+                        [class.btn--success]="s === 'approved' || s === 'received'"
+                        [class.btn--primary]="s === 'ordered'"
+                        [class.btn--outline]="s === 'rejected' || s === 'cancelled'"
+                        [disabled]="busy() === p.id" (click)="ask(p, s)">{{ actionLabel[s] }}</button>
+              }
+            </div>
+          </article>
+        } @empty {
+          <p class="panel__empty">{{ loading() ? 'Загружаем…' : 'Запросов на закуп нет' }}</p>
+        }
+      </div>
+      <app-pager [page]="page()" [count]="count()" (go)="reload($event)" />
+    }
+  </section>
+</div>
+
+<app-dialog title="Запрос на закуп" [open]="creating()" (closed)="creating.set(false)">
+  <form class="form" (submit)="create($event)" novalidate>
+    @if (!byName()) {
+      <label class="label" for="pr-product">Товар из справочника</label>
+      <app-product-picker inputId="pr-product" [invalid]="!!errors()['product']" (picked)="product.set($event)" />
+      <button type="button" class="link-btn" (click)="byName.set(true)">Товара нет в справочнике — ввести название</button>
+    } @else {
+      <label class="label">Название товара
+        <input class="input" maxlength="255" [value]="productName()" (input)="productName.set($any($event.target).value)"
+               [attr.aria-invalid]="!!errors()['product'] || null" />
+      </label>
+      <button type="button" class="link-btn" (click)="byName.set(false)">Выбрать из справочника</button>
+    }
+    @if (errors()['product']; as m) { <p class="field-error">{{ m }}</p> }
+    <label class="label">Количество
+      <input class="input" inputmode="decimal" [value]="amount()" (input)="amount.set($any($event.target).value)"
+             [attr.aria-invalid]="!!errors()['quantity'] || null" />
+      @if (errors()['quantity']; as m) { <span class="field-error">{{ m }}</span> }
+    </label>
+    <label class="label">Комментарий
+      <textarea class="textarea" maxlength="1000" [value]="comment()" (input)="comment.set($any($event.target).value)"></textarea>
+    </label>
+    <div class="form-actions">
+      <button type="submit" class="btn btn--primary" [disabled]="saving()" [attr.aria-busy]="saving()">Отправить</button>
+      <button type="button" class="btn btn--outline" (click)="creating.set(false)">Отмена</button>
+    </div>
+  </form>
+</app-dialog>
+
+<app-dialog [title]="changing()?.status === 'rejected' ? 'Отклонить запрос' : 'Отменить запрос'"
+            [open]="changing() !== null" (closed)="changing.set(null)">
+  <form class="form" (submit)="confirmChange($event)">
+    <label class="label">Причина (увидит продавец)
+      <textarea class="textarea" maxlength="1000" [value]="changeComment()" (input)="changeComment.set($any($event.target).value)"></textarea>
+    </label>
+    <div class="form-actions">
+      <button type="submit" class="btn btn--primary">Подтвердить</button>
+      <button type="button" class="btn btn--outline" (click)="changing.set(null)">Назад</button>
+    </div>
+  </form>
+</app-dialog>

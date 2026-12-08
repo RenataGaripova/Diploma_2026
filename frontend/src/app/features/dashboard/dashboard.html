@@ -8,49 +8,48 @@
     </div>
     <div class="page__actions">
       <a class="btn btn--outline" routerLink="/products/new">Добавить товар</a>
-      <a class="btn btn--primary" routerLink="/receipts/new">Оформить приход</a>
+      <a class="btn btn--primary" routerLink="/receipts">Оформить приход</a>
     </div>
   </div>
 
-  @if (store.loadError(); as err) {
+  @if (loadError(); as err) {
     <div class="load-error" role="alert">
       <span>{{ err }}</span>
-      <button type="button" class="btn btn--outline btn--sm" (click)="store.load()">Повторить</button>
+      <button type="button" class="btn btn--outline btn--sm" (click)="load()">Повторить</button>
     </div>
   } @else {
-    <!-- ---------- Сводка ---------- -->
-    <section class="stats" aria-label="Сводка по складу" [attr.aria-busy]="store.loading()">
-      @if (store.summary(); as s) {
+    <section class="stats" aria-label="Сводка по складу" [attr.aria-busy]="loading()">
+      @if (summary(); as s) {
         <div class="stat">
           <span class="stat__label">Товаров на складе</span>
-          <span class="stat__value">{{ s.positions | number }}</span>
+          <span class="stat__value">{{ s.stock.positions }}</span>
           <span class="stat__hint">позиций</span>
         </div>
         <div class="stat">
           <span class="stat__label">Физический остаток</span>
-          <span class="stat__value">{{ s.quantity | number }}</span>
+          <span class="stat__value">{{ q(s.stock.quantity) }}</span>
           <span class="stat__hint">ед. всего</span>
         </div>
         <div class="stat">
           <span class="stat__label">В резерве</span>
-          <span class="stat__value">{{ s.reservedQuantity | number }}</span>
+          <span class="stat__value">{{ q(s.stock.reserved) }}</span>
           <span class="stat__hint">ед.</span>
         </div>
-        <div class="stat">
+        <a class="stat stat--link" routerLink="/stock" [class.stat--attention]="s.stock.low > 0">
           <span class="stat__label">Доступно</span>
-          <span class="stat__value">{{ s.available | number }}</span>
-          <span class="stat__hint">ед.</span>
-        </div>
+          <span class="stat__value">{{ q(s.stock.available) }}</span>
+          <span class="stat__hint">{{ s.stock.low > 0 ? 'мало: ' + s.stock.low + ' поз.' : 'ед.' }}</span>
+        </a>
         <a class="stat stat--link" routerLink="/reservation-requests"
-           [class.stat--attention]="s.pendingReservations > 0">
+           [class.stat--attention]="s.pending_reservations > 0">
           <span class="stat__label">Новые запросы на резерв</span>
-          <span class="stat__value">{{ s.pendingReservations }}</span>
+          <span class="stat__value">{{ s.pending_reservations }}</span>
           <span class="stat__hint">ждут решения</span>
         </a>
         <a class="stat stat--link" routerLink="/purchase-requests">
           <span class="stat__label">Запросы на закуп</span>
-          <span class="stat__value">{{ s.pendingPurchaseRequests }}</span>
-          <span class="stat__hint">от продавцов</span>
+          <span class="stat__value">{{ s.open_purchases }}</span>
+          <span class="stat__hint">открытые</span>
         </a>
       } @else {
         @for (i of [1, 2, 3, 4, 5, 6]; track i) {
@@ -59,91 +58,36 @@
       }
     </section>
 
-    <div class="panels">
-      <!-- ---------- Запросы на резерв ---------- -->
+    <div class="panels" [class.panels--one]="single()">
       <section class="panel" aria-labelledby="res-title">
         <header class="panel__head">
           <h2 id="res-title" class="panel__title">Ожидающие запросы на резерв</h2>
-          <a class="panel__link" routerLink="/reservation-requests">Все запросы</a>
+          <a class="panel__link" routerLink="/reservation-requests">Все запросы{{ reviewCount() > 3 ? ' (' + reviewCount() + ')' : '' }}</a>
         </header>
-
         @for (r of reservations(); track r.id) {
-          <article class="req">
-            <div class="req__info">
-              <h3 class="req__name">{{ r.product.name }}</h3>
-              <p class="req__meta">
-                Арт. {{ r.product.sku }} · {{ r.quantity | number }} {{ r.product.unit }} · для склада {{ r.destinationWarehouse.city }} · {{ r.requestedByName }}
-              </p>
-              @if (r.enough) {
-                <p class="req__avail req__avail--ok">Доступно {{ r.available | number }} {{ r.product.unit }} — хватает</p>
-              } @else {
-                <p class="req__avail req__avail--short" [id]="'short-' + r.id">
-                  Доступно {{ r.available | number }} {{ r.product.unit }} — не хватает {{ r.shortage | number }}
-                </p>
-              }
-            </div>
-            <div class="req__actions">
-              <button type="button" class="btn btn--outline btn--sm"
-                      [disabled]="store.isBusy('r' + r.id)" (click)="store.reject(r)">Отклонить</button>
-              <button type="button" class="btn btn--success btn--sm"
-                      [disabled]="!r.enough || store.isBusy('r' + r.id)"
-                      [attr.aria-busy]="store.isBusy('r' + r.id)"
-                      [attr.aria-describedby]="r.enough ? null : 'short-' + r.id"
-                      (click)="store.approve(r)">Подтвердить</button>
-            </div>
-          </article>
+          <app-reservation-card [r]="r" (changed)="load()" />
         } @empty {
           <p class="panel__empty">
-            {{ store.loading() ? 'Загружаем запросы…' : 'Новых запросов нет. Когда продавец попросит резерв, он появится здесь' }}
+            {{ loading() ? 'Загружаем запросы…' : 'Новых запросов нет. Когда продавец попросит резерв, он появится здесь' }}
           </p>
         }
       </section>
 
-      <!-- ---------- Перемещения ---------- -->
-      <section class="panel" aria-labelledby="tr-title">
-        <header class="panel__head">
-          <h2 id="tr-title" class="panel__title">Ожидающие перемещения</h2>
-          <a class="panel__link" routerLink="/transfers">Все перемещения</a>
-        </header>
-
-        @for (t of transfers(); track t.reservationId) {
-          <article class="tr">
-            <div class="tr__info">
-              <h3 class="tr__name">{{ t.product.name }} · {{ t.quantity | number }} {{ t.product.unit }}</h3>
-              <p class="tr__route">{{ t.from.city }} → {{ t.to.city }}</p>
-              <div class="tr__progress" role="img"
-                   [attr.aria-label]="'Этап ' + t.step + ' из 3: ' + deliveryLabels[t.deliveryStatus].label">
-                @for (s of steps; track s) {
-                  <span [class.on]="s <= t.step"></span>
-                }
-              </div>
-            </div>
-            <div class="tr__side">
-              <span class="chip chip--{{ deliveryLabels[t.deliveryStatus].tone }}">
-                {{ deliveryLabels[t.deliveryStatus].label }}
-              </span>
-              @if (t.action === 'ship') {
-                <button type="button" class="btn btn--primary btn--sm"
-                        [disabled]="store.isBusy('t' + t.reservationId)"
-                        [attr.aria-busy]="store.isBusy('t' + t.reservationId)"
-                        (click)="store.ship(t)">Отметить как отправленный</button>
-              } @else if (t.action === 'receive') {
-                <button type="button" class="btn btn--success btn--sm"
-                        [disabled]="store.isBusy('t' + t.reservationId)"
-                        [attr.aria-busy]="store.isBusy('t' + t.reservationId)"
-                        (click)="store.receive(t)">Подтвердить получение</button>
-              }
-            </div>
-          </article>
-        } @empty {
-          <p class="panel__empty">
-            {{ store.loading() ? 'Загружаем перемещения…' : 'Перемещений нет' }}
-          </p>
-        }
-      </section>
+      @if (!single()) {
+        <section class="panel" aria-labelledby="tr-title">
+          <header class="panel__head">
+            <h2 id="tr-title" class="panel__title">Ожидающие перемещения</h2>
+            <a class="panel__link" routerLink="/transfers">Все перемещения</a>
+          </header>
+          @for (r of transfers(); track r.id) {
+            <app-reservation-card [r]="r" (changed)="load()" />
+          } @empty {
+            <p class="panel__empty">{{ loading() ? 'Загружаем перемещения…' : 'Перемещений нет' }}</p>
+          }
+        </section>
+      }
     </div>
 
-    <!-- ---------- Журнал ---------- -->
     <section class="panel" aria-labelledby="mv-title">
       <header class="panel__head">
         <h2 id="mv-title" class="panel__title">Последние движения товаров</h2>
@@ -162,21 +106,21 @@
             </tr>
           </thead>
           <tbody>
-            @for (m of store.movements(); track m.id) {
+            @for (m of movements(); track m.id) {
               <tr>
-                <td>{{ m.createdAt | date: 'dd.MM, HH:mm' }}</td>
+                <td>{{ m.created_at | date: 'dd.MM, HH:mm' }}</td>
                 <td>{{ m.product.name }}</td>
                 <td>{{ m.product.sku }}</td>
                 <td><span class="chip chip--{{ movementLabels[m.type].tone }}">{{ movementLabels[m.type].label }}</span></td>
-                <td class="num" [class.pos]="m.quantity > 0" [class.neg]="m.quantity < 0">
-                  {{ m.quantity > 0 ? '+' : '−' }}{{ (m.quantity < 0 ? -m.quantity : m.quantity) | number }}
+                <td class="num" [class.pos]="+m.quantity > 0" [class.neg]="+m.quantity < 0">
+                  {{ +m.quantity > 0 ? '+' : '−' }}{{ q(abs(m.quantity)) }} {{ u(m.product.unit) }}
                 </td>
-                <td>{{ m.createdByName }}</td>
+                <td>{{ m.created_by.full_name }}</td>
               </tr>
             } @empty {
               <tr>
                 <td colspan="6" class="table__empty">
-                  {{ store.loading() ? 'Загружаем журнал…' : 'Движений пока нет. Оформите первый приход' }}
+                  {{ loading() ? 'Загружаем журнал…' : 'Движений пока нет. Оформите первый приход' }}
                 </td>
               </tr>
             }
@@ -184,15 +128,5 @@
         </table>
       </div>
     </section>
-  }
-</div>
-
-<!-- Живой регион существует всегда: так скринридер гарантированно озвучит сообщение -->
-<div class="toast-region" aria-live="polite" aria-atomic="true">
-  @if (store.toast(); as t) {
-    <div class="toast toast--{{ t.kind }}">
-      <span>{{ t.text }}</span>
-      <button type="button" class="toast__close" (click)="store.dismissToast()" aria-label="Закрыть уведомление">×</button>
-    </div>
   }
 </div>

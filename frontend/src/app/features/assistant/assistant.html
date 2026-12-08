@@ -1,0 +1,101 @@
+@if (open()) {
+  <div class="as-scrim" (click)="closed.emit()" aria-hidden="true"></div>
+  <aside class="as" role="dialog" aria-modal="true" aria-labelledby="as-title">
+    <header class="as__head">
+      <h2 id="as-title" class="as__title"><app-icon name="sparkle" /> Помощник</h2>
+      <button type="button" class="as__x" (click)="closed.emit()" aria-label="Закрыть помощника">
+        <app-icon name="close" />
+      </button>
+    </header>
+
+    <div class="as__log" #log aria-live="polite">
+      @for (m of messages(); track $index) {
+        <div class="msg msg--{{ m.from }}">
+          <p class="msg__text">{{ m.text }}</p>
+          @if (m.answer; as a) {
+            @if (low(a).length) {
+              <ul class="items">
+                @for (i of low(a); track i.product.id + '-' + i.warehouse.id) {
+                  <li class="item">
+                    <strong>{{ i.product.name }}</strong>
+                    <span>{{ i.warehouse.city }}: доступно {{ qty(i.available) }} {{ i.product.unit }}</span>
+                    <span class="item__why">
+                      @if (i.reason === 'below_min') {
+                        Ниже минимума ({{ qty(i.min_quantity) }})
+                      } @else {
+                        Хватит примерно на {{ i.days_left }} дн. при текущем расходе
+                      }
+                    </span>
+                  </li>
+                }
+              </ul>
+            }
+            @if (attention(a).length) {
+              <ul class="items">
+                @for (i of attention(a); track i.id) {
+                  <li class="item">
+                    <strong>#{{ i.id }} {{ i.product.name }} · {{ qty(i.quantity) }} {{ i.product.unit }}</strong>
+                    <span>{{ i.source }}{{ i.source !== i.destination ? ' → ' + i.destination : '' }} · {{ i.requested_by }}</span>
+                    <span class="item__why">{{ reasons[i.reason] }}@if (i.since) { · с {{ i.since | date: 'd MMM' }} }</span>
+                    <a class="item__link" routerLink="/reservations" [queryParams]="{ id: i.id }"
+                       (click)="closed.emit()">Открыть</a>
+                  </li>
+                }
+              </ul>
+            }
+            @if (summary(a); as s) {
+              <table class="mini">
+                <thead><tr><th>Склад</th><th>Позиций</th><th>В резерве</th><th>Доступно</th></tr></thead>
+                <tbody>
+                  @for (w of s.warehouses; track w.id) {
+                    <tr><td>{{ w.city }}</td><td>{{ w.positions }}</td><td>{{ qty(w.reserved) }}</td><td>{{ qty(w.available) }}</td></tr>
+                  }
+                </tbody>
+              </table>
+              @if (s.most_reserved.length) {
+                <p class="msg__sub">Больше всего в резерве:</p>
+                <ul class="items">
+                  @for (p of s.most_reserved; track p.id) {
+                    <li class="item"><strong>{{ p.name }}</strong>
+                      <span>{{ qty(p.reserved) }} из {{ qty(p.quantity) }} {{ p.unit }} ({{ (p.share_reserved * 100).toFixed(0) }}%)</span>
+                    </li>
+                  }
+                </ul>
+              }
+            }
+            @if (found(a).length) {
+              <table class="mini">
+                <thead><tr><th>Товар</th><th>Город</th><th>Доступно</th></tr></thead>
+                <tbody>
+                  @for (f of found(a); track $index) {
+                    <tr><td>{{ f.product }}</td><td>{{ f.city }}</td><td>{{ qty(f.available) }} {{ f.unit }}</td></tr>
+                  }
+                </tbody>
+              </table>
+            }
+            @if (a.source === 'gemini') {
+              <p class="msg__src">Текст составил ИИ, цифры — из базы</p>
+            }
+          }
+        </div>
+      }
+      @if (busy()) {
+        <div class="msg msg--bot"><p class="msg__text" role="status">Считаю…</p></div>
+      }
+    </div>
+
+    <div class="as__quick">
+      @for (q of quick; track q.text) {
+        <button type="button" class="btn btn--outline btn--sm" [disabled]="busy()" (click)="ask(q.text)">{{ q.label }}</button>
+      }
+    </div>
+    <form class="as__form" (submit)="submit($event)">
+      <label class="visually-hidden" for="as-input">Вопрос помощнику</label>
+      <input #field id="as-input" class="input" placeholder="Например: есть ли кабель в Астане?"
+             maxlength="1000" autocomplete="off" [value]="draft()" (input)="onInput($event)" />
+      <button type="submit" class="btn btn--primary" [disabled]="busy() || !draft().trim()" aria-label="Отправить">
+        <app-icon name="send" />
+      </button>
+    </form>
+  </aside>
+}

@@ -1,0 +1,169 @@
+<div class="page">
+  <div class="page__head">
+    <div>
+      <h1 class="page__title">Сотрудники</h1>
+      <p class="page__sub">Новые сотрудники регистрируются по ссылке-приглашению (действует 3 дня)</p>
+    </div>
+    <div class="page__actions">
+      <button type="button" class="btn btn--primary" (click)="openInvite()" [disabled]="!warehouses().length && !loading()">
+        <app-icon name="plus" /> Пригласить сотрудника
+      </button>
+    </div>
+  </div>
+  @if (!loading() && !warehouses().length) {
+    <p class="note note--warn">Сначала добавьте склад в разделе «Склады и города» — ответственным и продавцам нужен склад.</p>
+  }
+
+  @if (pending().length) {
+    <section class="panel">
+      <header class="panel__head"><h2 class="panel__title">Ожидают регистрации</h2></header>
+      <div class="rows">
+        @for (i of pending(); track i.id) {
+          <article class="row">
+            <div class="row__main">
+              <h3 class="row__title">{{ phone(i.phone) }} · {{ roles[i.role] }}</h3>
+              <p class="row__meta">{{ i.warehouse ? warehouseName(i.warehouse) + ' · ' : '' }}ссылка действует до {{ i.expires_at | date: 'd MMM, HH:mm' }}</p>
+            </div>
+            <div class="row__side">
+              <button type="button" class="btn btn--outline btn--sm" (click)="resend(i)">Новая ссылка</button>
+              <button type="button" class="btn btn--outline btn--sm" (click)="cancelInvite(i)">Отменить</button>
+            </div>
+          </article>
+        }
+      </div>
+    </section>
+  }
+
+  <div class="filters">
+    <label class="label">Роль
+      <select class="select" (change)="roleFilter.set($any($event.target).value)">
+        <option value="">Все</option>
+        @for (r of companyRoles; track r) { <option [value]="r">{{ roles[r] }}</option> }
+      </select>
+    </label>
+  </div>
+
+  <section class="panel" [attr.aria-busy]="loading()">
+    <div class="table-wrap">
+      <table class="table table--stack">
+        <thead><tr><th>Сотрудник</th><th>Телефон</th><th>Роль</th>@if (!single()) {<th>Склад</th>}<th>Статус</th><th class="actions"></th></tr></thead>
+        <tbody>
+          @for (e of shown(); track e.id) {
+            <tr>
+              <td class="wide"><strong>{{ e.full_name }}</strong>@if (e.job_title) {<br /><span class="muted">{{ e.job_title }}</span>}</td>
+              <td data-label="Телефон">{{ phone(e.phone) }}</td>
+              <td data-label="Роль">{{ roles[e.role] }}</td>
+              @if (!single()) { <td data-label="Склад">{{ e.warehouse ? e.warehouse.city + ' · ' + e.warehouse.name : '—' }}</td> }
+              <td data-label="Статус"><span class="chip chip--{{ e.is_active ? 'green' : 'grey' }}">{{ e.is_active ? 'Активен' : 'Отключён' }}</span></td>
+              <td class="actions">
+                <button type="button" class="btn btn--outline btn--sm" (click)="openEdit(e)">Изменить</button>
+                @if (e.id !== me()) {
+                  <button type="button" class="btn btn--outline btn--sm" (click)="openReset(e)">Пароль</button>
+                  <button type="button" class="btn btn--outline btn--sm" (click)="toggleActive(e)">{{ e.is_active ? 'Отключить' : 'Включить' }}</button>
+                }
+              </td>
+            </tr>
+          } @empty {
+            <tr><td colspan="6" class="table__empty">{{ loading() ? 'Загружаем…' : 'Сотрудников нет' }}</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<app-dialog title="Приглашение сотрудника" [open]="inviting()" (closed)="inviting.set(false)">
+  @if (link(); as url) {
+    <div class="form">
+      <p class="note">Ссылка показывается один раз. Скопируйте её и отправьте сотруднику.</p>
+      <div class="copy-box">
+        <input class="input" readonly [value]="url" aria-label="Ссылка-приглашение" (focus)="$any($event.target).select()" />
+        <button type="button" class="btn btn--primary" (click)="copy(url)"><app-icon name="copy" /> Копировать</button>
+      </div>
+      <div class="form-actions">
+        <a class="btn btn--success" [href]="whatsapp(url)" target="_blank" rel="noopener">Отправить в WhatsApp</a>
+        <button type="button" class="btn btn--outline" (click)="inviting.set(false)">Готово</button>
+      </div>
+    </div>
+  } @else {
+    <form class="form" (submit)="invite($event)" novalidate>
+      <label class="label">Телефон сотрудника <span class="hint">будет его логином</span>
+        <input class="input" type="tel" inputmode="tel" placeholder="+7 701 123 45 67" [value]="inviteForm.phone"
+               (input)="inviteForm.phone = $any($event.target).value" [attr.aria-invalid]="!!inviteErrors()['phone'] || null" />
+        @if (inviteErrors()['phone']; as m) { <span class="field-error">{{ m }}</span> }
+      </label>
+      <label class="label">Роль
+        <select class="select" (change)="inviteForm.role = $any($event.target).value">
+          @for (r of companyRoles; track r) { <option [value]="r" [selected]="inviteForm.role === r">{{ roles[r] }}</option> }
+        </select>
+        @if (inviteErrors()['role']; as m) { <span class="field-error">{{ m }}</span> }
+      </label>
+      @if (needsWarehouse(inviteForm.role)) {
+        <label class="label">Склад
+          <select class="select" (change)="inviteForm.warehouse = $any($event.target).value"
+                  [attr.aria-invalid]="!!inviteErrors()['warehouse'] || null">
+            <option value="">Выберите склад</option>
+            @for (w of warehouses(); track w.id) {
+              <option [value]="w.id" [selected]="inviteForm.warehouse === '' + w.id">{{ w.city }} · {{ w.name }}</option>
+            }
+          </select>
+          @if (inviteErrors()['warehouse']; as m) { <span class="field-error">{{ m }}</span> }
+        </label>
+      }
+      <div class="form-actions">
+        <button type="submit" class="btn btn--primary" [disabled]="saving()" [attr.aria-busy]="saving()">Создать ссылку</button>
+        <button type="button" class="btn btn--outline" (click)="inviting.set(false)">Отмена</button>
+      </div>
+    </form>
+  }
+</app-dialog>
+
+<app-dialog [title]="'Изменить: ' + (editing()?.full_name ?? '')" [open]="editing() !== null" (closed)="editing.set(null)">
+  @if (editing(); as e) {
+    <form class="form" (submit)="saveEdit($event)" novalidate>
+      @if (e.id === me()) {
+        <p class="note">Свою роль и склад изменить нельзя — попросите другого администратора.</p>
+      } @else {
+        <label class="label">Роль
+          <select class="select" (change)="editForm.role = $any($event.target).value">
+            @for (r of companyRoles; track r) { <option [value]="r" [selected]="editForm.role === r">{{ roles[r] }}</option> }
+          </select>
+          @if (editErrors()['role']; as m) { <span class="field-error">{{ m }}</span> }
+        </label>
+        <label class="label">Склад {{ needsWarehouse(editForm.role) ? '' : '(необязательно)' }}
+          <select class="select" (change)="editForm.warehouse = $any($event.target).value">
+            <option value="">—</option>
+            @for (w of warehouses(); track w.id) {
+              <option [value]="w.id" [selected]="editForm.warehouse === '' + w.id">{{ w.city }} · {{ w.name }}</option>
+            }
+          </select>
+          @if (editErrors()['warehouse']; as m) { <span class="field-error">{{ m }}</span> }
+        </label>
+      }
+      <label class="label">Должность
+        <input class="input" maxlength="128" [value]="editForm.job_title" (input)="editForm.job_title = $any($event.target).value" />
+      </label>
+      <div class="form-actions">
+        <button type="submit" class="btn btn--primary">Сохранить</button>
+        <button type="button" class="btn btn--outline" (click)="editing.set(null)">Отмена</button>
+      </div>
+    </form>
+  }
+</app-dialog>
+
+<app-dialog title="Временный пароль" [open]="resetting() !== null" (closed)="resetting.set(null)">
+  @if (resetting(); as e) {
+    <form class="form" (submit)="savePassword($event)" novalidate>
+      <p class="muted">{{ e.full_name }} войдёт с этим паролем. Все его текущие входы завершатся.</p>
+      <label class="label">Новый пароль <span class="hint">не короче 8 символов</span>
+        <input class="input" type="text" autocomplete="off" [value]="newPassword()" (input)="newPassword.set($any($event.target).value)"
+               [attr.aria-invalid]="!!passwordError() || null" />
+        @if (passwordError(); as m) { <span class="field-error">{{ m }}</span> }
+      </label>
+      <div class="form-actions">
+        <button type="submit" class="btn btn--primary">Задать пароль</button>
+        <button type="button" class="btn btn--outline" (click)="resetting.set(null)">Отмена</button>
+      </div>
+    </form>
+  }
+</app-dialog>

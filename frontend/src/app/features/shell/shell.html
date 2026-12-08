@@ -2,15 +2,15 @@
 
 <aside class="sidebar" [class.sidebar--open]="navOpen()" aria-label="Главное меню">
   <div class="brand">
-    <span class="brand__mark" aria-hidden="true">S</span>
-    <span class="brand__name">XNAME</span>
+    <span class="brand__mark" aria-hidden="true">{{ brand()[0] }}</span>
+    <span class="brand__name" [title]="brand()">{{ brand() }}</span>
     <button type="button" class="icon-btn sidebar__close" (click)="navOpen.set(false)" aria-label="Закрыть меню">
       <app-icon name="close" />
     </button>
   </div>
 
   <nav>
-    @for (group of nav; track $index) {
+    @for (group of nav(); track $index) {
       @if (group.title) {
         <p class="nav__title">{{ group.title }}</p>
       }
@@ -21,9 +21,6 @@
                ariaCurrentWhenActive="page">
               <app-icon [name]="item.icon" />
               <span class="nav__label">{{ item.label }}</span>
-              @if (item.badge && item.badge() > 0) {
-                <span class="nav__badge" [attr.aria-label]="item.badge() + ' ждут действия'">{{ item.badge() }}</span>
-              }
             </a>
           </li>
         }
@@ -42,30 +39,71 @@
       <app-icon name="menu" />
     </button>
 
-    <form class="search" role="search" (submit)="search($event, q)">
-      <app-icon name="search" [size]="15" />
-      <input #q type="search" placeholder="Поиск товара по названию или артикулу"
-             aria-label="Поиск товара по названию или артикулу" />
-    </form>
+    @if (canSearch()) {
+      <form class="search" role="search" (submit)="search($event, q)">
+        <app-icon name="search" [size]="15" />
+        <input #q type="search" placeholder="Поиск товара по названию или артикулу"
+               aria-label="Поиск товара по названию или артикулу" />
+      </form>
+    } @else {
+      <div class="search-spacer"></div>
+    }
 
     <div class="topbar__right">
       <div class="org">
-        <span class="org__name">{{ user()?.companyName }}</span>
-        @if (user()?.warehouse; as w) {
+        <span class="org__name">{{ user()?.company_name ?? 'Владелец сервиса' }}</span>
+        @if (user()?.warehouse_detail; as w) {
           <span class="org__wh">Склад «{{ w.name }}», {{ w.city }}</span>
         }
       </div>
 
-      <button type="button" class="bell"
-              [attr.aria-label]="store.unreadNotifications() ? 'Уведомления: ' + store.unreadNotifications() + ' новых' : 'Уведомления'">
-        <app-icon name="bell" [size]="15" />
-        @if (store.unreadNotifications() > 0) {
-          <span class="bell__dot"></span>
-        }
-      </button>
+      @if (isEmployee()) {
+        <button type="button" class="assist-btn" (click)="assistantOpen.set(true)"
+                aria-label="Открыть помощника" title="Помощник">
+          <app-icon name="sparkle" [size]="15" />
+          <span class="assist-btn__text">Помощник</span>
+        </button>
+
+        <div class="bell-wrap">
+          <button type="button" class="bell" (click)="toggleBell()" [attr.aria-expanded]="bellOpen()"
+                  aria-controls="bell-panel"
+                  [attr.aria-label]="notifications.unread() ? 'Уведомления: ' + notifications.unread() + ' новых' : 'Уведомления'">
+            <app-icon name="bell" [size]="15" />
+            @if (notifications.unread() > 0) {
+              <span class="bell__count">{{ notifications.unread() > 99 ? '99+' : notifications.unread() }}</span>
+            }
+          </button>
+          @if (bellOpen()) {
+            <div id="bell-panel" class="bell-panel" role="region" aria-label="Уведомления">
+              <header class="bell-panel__head">
+                <strong>Уведомления</strong>
+                @if (notifications.unread() > 0) {
+                  <button type="button" class="link-btn" (click)="notifications.markAllRead()">Прочитать все</button>
+                }
+              </header>
+              <ul class="bell-panel__list">
+                @for (n of notifications.items(); track n.id) {
+                  <li>
+                    <button type="button" class="note-item" [class.note-item--unread]="!n.is_read"
+                            (click)="openNotification(n)">
+                      <span class="note-item__text">{{ n.message }}</span>
+                      <span class="note-item__time">{{ n.created_at | date: 'd MMM, HH:mm' }}</span>
+                    </button>
+                  </li>
+                } @empty {
+                  <li class="bell-panel__empty">
+                    {{ notifications.loading() ? 'Загружаем…' : 'Новых уведомлений нет' }}
+                  </li>
+                }
+              </ul>
+              <a class="bell-panel__all" routerLink="/notifications">Все уведомления</a>
+            </div>
+          }
+        </div>
+      }
 
       <div class="profile">
-        <button type="button" class="profile__btn" (click)="menuOpen.set(!menuOpen())"
+        <button type="button" class="profile__btn" aria-label="Профиль и выход" (click)="menuOpen.set(!menuOpen()); bellOpen.set(false)"
                 [attr.aria-expanded]="menuOpen()" aria-haspopup="menu" aria-controls="profile-menu">
           <span class="avatar" aria-hidden="true">{{ initials() }}</span>
           <span class="profile__text">
@@ -88,3 +126,8 @@
     <router-outlet />
   </main>
 </div>
+
+@if (isEmployee()) {
+  <app-assistant [open]="assistantOpen()" (closed)="assistantOpen.set(false)" />
+}
+<app-toasts />
