@@ -1,4 +1,6 @@
 # Python modules
+import sys
+
 from decouple import config
 
 # Project modules
@@ -38,3 +40,8 @@ else:
             "NAME": BASE_DIR / "db.sqlite3",  # noqa: F405
         }
     }
+
+# Tests create many users: a fast hasher keeps the suite quick.
+# Never used outside `manage.py test`.
+if len(sys.argv) > 1 and sys.argv[1] == "test":
+    PASSWORD_HASHERS = ["django.contrib.auth.hashers.MD5PasswordHasher"]

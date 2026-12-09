@@ -10,4 +10,4 @@ export SMARTSTOCK_SECRET_KEY="${SMARTSTOCK_SECRET_KEY:-test-only-secret-key-not-
 export SMARTSTOCK_ADMIN_SITE_URL="${SMARTSTOCK_ADMIN_SITE_URL:-admin/}"
 export SMARTSTOCK_DB_NAME=smartstock SMARTSTOCK_DB_USER=smartstock SMARTSTOCK_DB_PASSWORD=
 export SMARTSTOCK_DB_HOST=localhost SMARTSTOCK_DB_PORT="${SMARTSTOCK_DEV_DB_PORT:-54329}"
-"$PY" manage.py test --noinput --parallel 1 "$@"
+"$PY" manage.py test --noinput --parallel "${SMARTSTOCK_TEST_PARALLEL:-4}" "$@"
