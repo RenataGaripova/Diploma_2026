@@ -90,6 +90,11 @@ class ReservationFlowTests(TestCase):
             user=self.seller, type=NotificationType.RESERVATION_APPROVED
         ).exists())
 
+        # receiving before shipping is explained, not "processed by someone"
+        response = self.act(self.astana_manager, rid, "receive")
+        self.assertEqual(response.status_code, 409)
+        self.assertIn("not been shipped", response.data["detail"])
+
         # the Astana manager can not ship goods of Almaty
         response = self.act(self.astana_manager, rid, "ship")
         self.assertEqual(response.status_code, 403)

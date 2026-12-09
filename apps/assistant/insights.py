@@ -257,11 +257,16 @@ def stock_summary(request: DRFRequest) -> dict[str, Any]:
 
 
 def find_product(request: DRFRequest, words: str) -> list[dict[str, Any]]:
-    """Availability of products matching the words, by warehouse."""
+    """
+    Availability of products matching the words, by warehouse. A word may
+    also name the city: "кабел алмат" finds the cable in Almaty.
+    """
     rows = company_stock(request)
     for word in words.split()[:5]:
         rows = rows.filter(
-            Q(product__name__icontains=word) | Q(product__sku__icontains=word)
+            Q(product__name__icontains=word)
+            | Q(product__sku__icontains=word)
+            | Q(warehouse__city__icontains=word)
         )
     return [
         {

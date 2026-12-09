@@ -48,10 +48,16 @@ REST_FRAMEWORK = {
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
     # used only by the public endpoints (apps/users/throttles.py)
     "DEFAULT_THROTTLE_RATES": {
-        "login": "10/min",
+        "login": "30/min",
+        "login_phone": "5/min",
         "invitation": "20/min",
         "assistant": "20/min",
     },
+    # How many proxies in front of Django add to X-Forwarded-For. 0: use
+    # the socket address (local). Behind the hosting's proxy: 1, so the
+    # client address is the one the proxy appended, not a header the
+    # client typed.
+    "NUM_PROXIES": config("SMARTSTOCK_NUM_PROXIES", default=0, cast=int),
 }
 
 # ----------------------------------------------

@@ -33,7 +33,11 @@ from apps.abstracts.helpers import error_response
 from apps.history.models import History
 from apps.users.models import CustomUser, Invitation
 from apps.users.permissions import IsCompanyAdmin
-from apps.users.throttles import InvitationThrottle, LoginThrottle
+from apps.users.throttles import (
+    InvitationThrottle,
+    LoginPhoneThrottle,
+    LoginThrottle,
+)
 from apps.users.serializers import (
     AccessTokenSerializer,
     CookieTokenRefreshSerializer,
@@ -106,7 +110,7 @@ class AuthViewSet(ViewSet):
         detail=False,
         permission_classes=(AllowAny,),
         authentication_classes=(),
-        throttle_classes=(LoginThrottle,),
+        throttle_classes=(LoginThrottle, LoginPhoneThrottle),
     )
     def login(
         self, request: DRFRequest, *args: Any, **kwargs: Any

@@ -56,6 +56,31 @@ ALREADY_PROCESSED = _(
     "Refresh the page."
 )
 NOT_YOUR_WAREHOUSE = _("This operation belongs to another warehouse.")
+NOT_APPROVED = _("The reservation is not approved yet.")
+NOT_SHIPPED = _("The goods have not been shipped yet.")
+ALREADY_SHIPPED = _("The goods have already been shipped.")
+ALREADY_DELIVERED = _("The goods have already been received.")
+NO_DELIVERY = _("This reservation needs no delivery.")
+
+
+def _delivery_error(reservation: Reservation, wanted: str) -> BusinessRuleError:
+    """Why the delivery step can not happen now, in plain words."""
+    if reservation.status != ReservationStatus.APPROVED:
+        message = (
+            NOT_APPROVED if reservation.status == ReservationStatus.PENDING
+            else ALREADY_PROCESSED
+        )
+    elif reservation.delivery_status == DeliveryStatus.NOT_NEEDED:
+        message = NO_DELIVERY
+    elif wanted == DeliveryStatus.DELIVERED and (
+        reservation.delivery_status == DeliveryStatus.PENDING
+    ):
+        message = NOT_SHIPPED
+    elif reservation.delivery_status == DeliveryStatus.DELIVERED:
+        message = ALREADY_DELIVERED
+    else:
+        message = ALREADY_SHIPPED
+    return BusinessRuleError(message, HTTP_409_CONFLICT)
 
 
 def _locked(reservation_id: int, company_id: int) -> Reservation:
@@ -245,7 +270,7 @@ def ship(reservation_id: int, user: CustomUser) -> Reservation:
         if not reservation.can_change_delivery_status_to(
             DeliveryStatus.IN_TRANSIT
         ):
-            raise BusinessRuleError(ALREADY_PROCESSED, HTTP_409_CONFLICT)
+            raise _delivery_error(reservation, DeliveryStatus.IN_TRANSIT)
 
         StockMovement(
             company_id=reservation.company_id,
@@ -285,7 +310,7 @@ def receive(reservation_id: int, user: CustomUser) -> Reservation:
         if not reservation.can_change_delivery_status_to(
             DeliveryStatus.DELIVERED
         ):
-            raise BusinessRuleError(ALREADY_PROCESSED, HTTP_409_CONFLICT)
+            raise _delivery_error(reservation, DeliveryStatus.DELIVERED)
 
         StockMovement(
             company_id=reservation.company_id,

@@ -79,6 +79,13 @@ class AssistantTests(TestCase):
         self.assertEqual(answer["intent"], "find_product")
         self.assertEqual(answer["data"][0]["city"], "Алматы")
         self.assertEqual(answer["data"][0]["available"], "100")
+        for question in ("Есть ли кабели?", "Сколько кабеля в Алматы?"):
+            answer = self.ask(self.seller, question)
+            self.assertEqual(answer["data"][0]["product"], "Кабель ВВГ",
+                             question)
+        self.assertEqual(self.ask(self.seller, "Есть ли кабель в Астане?")["data"], [])
+        answer = self.ask(self.seller, "Есть ли KB-1?")
+        self.assertEqual(answer["data"][0]["sku"], "KB-1")
         answer = self.ask(self.seller, "Дай анализ остатков")
         self.assertEqual(answer["intent"], "stock_summary")
         self.assertEqual(answer["data"]["products"], 2)

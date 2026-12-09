@@ -22,6 +22,8 @@ services:
         sync: false
       - key: SMARTSTOCK_OWNER_PASSWORD
         sync: false
+      - key: SMARTSTOCK_NUM_PROXIES
+        value: "1"
       - key: SMARTSTOCK_DEMO_SEED
         value: "1"
       - key: SMARTSTOCK_DEMO_PASSWORD

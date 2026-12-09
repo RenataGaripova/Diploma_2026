@@ -100,10 +100,30 @@ class AuthTests(TestCase):
     def test_anonymous_is_refused(self):
         self.assertEqual(APIClient().get(ME).status_code, 401)
 
-    def test_login_attempts_are_limited(self):
+    def test_login_attempts_are_limited_per_phone(self):
         client = APIClient()
         codes = [
             self.login(client, "+77011234567", "wrong").status_code
-            for _ in range(12)
+            for _ in range(7)
+        ]
+        self.assertEqual(codes[:5], [400] * 5)
+        self.assertEqual(codes[5:], [429, 429])
+
+    def test_forged_forwarded_for_does_not_lift_the_limit(self):
+        """A fake X-Forwarded-For per request must not reset the counter."""
+        codes = [
+            APIClient().post(
+                LOGIN, {"phone": "+77011234567", "password": "wrong"},
+                format="json", HTTP_X_FORWARDED_FOR=f"10.9.9.{i}",
+            ).status_code
+            for i in range(8)
         ]
         self.assertIn(429, codes)
+        codes = [
+            APIClient().post(
+                LOGIN, {"phone": f"+7701000{i:04d}", "password": "wrong"},
+                format="json", HTTP_X_FORWARDED_FOR=f"10.8.8.{i}",
+            ).status_code
+            for i in range(32)
+        ]
+        self.assertIn(429, codes)  # per-address limit uses the socket address

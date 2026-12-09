@@ -54,10 +54,23 @@ def detect_intent(message: str) -> str:
     return "help"
 
 
+def stem(word: str) -> str:
+    """
+    Rough stem, so that "кабели", "кабеля" and "кабель" all find
+    "Кабель": the search matches a part of the name, so dropping the
+    changing ending is enough. SKUs (with digits) are kept as typed.
+    """
+    if any(char.isdigit() for char in word) or len(word) <= 4:
+        return word
+    return word[:-2] if len(word) > 6 else word[:-1]
+
+
 def product_words(message: str) -> str:
     """The message without question words: what to look for."""
     words = re.findall(r"[\w\-]+", message.lower())
-    return " ".join(w for w in words if w not in STOP_WORDS and len(w) > 1)
+    return " ".join(
+        stem(w) for w in words if w not in STOP_WORDS and len(w) > 1
+    )
 
 
 def run_tool(request: DRFRequest, name: str, args: dict[str, Any]) -> Any:

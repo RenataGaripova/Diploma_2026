@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SmartStock\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 23:50+0000\n"
+"POT-Creation-Date: 2026-12-09 00:11+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -294,39 +294,39 @@ msgstr "Дата обновления"
 msgid "Deleted at"
 msgstr "Дата удаления"
 
-#: apps/assistant/chat.py:83
+#: apps/assistant/chat.py:96
 #, python-format
 msgid "%(count)s products are running low."
 msgstr "Заканчивается товаров: %(count)s."
 
-#: apps/assistant/chat.py:84
+#: apps/assistant/chat.py:97
 msgid "No products are running low right now."
 msgstr "Сейчас ничего не заканчивается."
 
-#: apps/assistant/chat.py:88
+#: apps/assistant/chat.py:101
 #, python-format
 msgid "%(count)s reservations need attention."
 msgstr "Резервов, требующих внимания: %(count)s."
 
-#: apps/assistant/chat.py:90
+#: apps/assistant/chat.py:103
 msgid "No reservations need attention."
 msgstr "Резервов, требующих внимания, нет."
 
-#: apps/assistant/chat.py:93
+#: apps/assistant/chat.py:106
 #, python-format
 msgid "Stock overview: %(products)s products in %(warehouses)s warehouses."
 msgstr "Обзор остатков: товаров — %(products)s, складов — %(warehouses)s."
 
-#: apps/assistant/chat.py:100
+#: apps/assistant/chat.py:113
 #, python-format
 msgid "Found in %(count)s places."
 msgstr "Найдено мест хранения: %(count)s."
 
-#: apps/assistant/chat.py:101
+#: apps/assistant/chat.py:114
 msgid "Nothing found. Try the SKU or another word."
 msgstr "Ничего не нашлось. Попробуйте артикул или другое слово."
 
-#: apps/assistant/chat.py:104
+#: apps/assistant/chat.py:117
 msgid ""
 "I can show low stock, reservations that need attention, a stock overview, or"
 " where a product is available. Ask, for example: \"what is running low?\""
@@ -396,7 +396,7 @@ msgstr "На складе ещё есть товар."
 msgid "The warehouse has open reservations."
 msgstr "У склада есть открытые резервы."
 
-#: apps/companies/views.py:45 apps/users/models.py:438 apps/users/views.py:221
+#: apps/companies/views.py:45 apps/users/models.py:438 apps/users/views.py:225
 msgid "This phone already has a pending invitation"
 msgstr "На этот номер уже отправлено приглашение"
 
@@ -532,7 +532,7 @@ msgid "Stock movements can not be deleted"
 msgstr "Движения товаров нельзя удалять"
 
 #: apps/inventory/serializers.py:82 apps/products/serializers.py:289
-#: apps/reservations/services.py:108
+#: apps/reservations/services.py:133
 msgid "Product is deactivated"
 msgstr "Товар отключён"
 
@@ -809,11 +809,31 @@ msgstr "Запрос уже обработан другим сотруднико
 msgid "This operation belongs to another warehouse."
 msgstr "Это действие выполняет другой склад."
 
-#: apps/reservations/services.py:110
+#: apps/reservations/services.py:59
+msgid "The reservation is not approved yet."
+msgstr "Резерв ещё не подтверждён."
+
+#: apps/reservations/services.py:60
+msgid "The goods have not been shipped yet."
+msgstr "Товар ещё не отправлен."
+
+#: apps/reservations/services.py:61
+msgid "The goods have already been shipped."
+msgstr "Товар уже отправлен."
+
+#: apps/reservations/services.py:62
+msgid "The goods have already been received."
+msgstr "Товар уже получен."
+
+#: apps/reservations/services.py:63
+msgid "This reservation needs no delivery."
+msgstr "Для этого резерва доставка не нужна."
+
+#: apps/reservations/services.py:135
 msgid "Warehouse is deactivated"
 msgstr "Склад отключён"
 
-#: apps/reservations/services.py:135
+#: apps/reservations/services.py:160
 #, python-format
 msgid ""
 "New reservation request #%(id)s: %(product)s, %(quantity)s %(unit)s for "
@@ -822,7 +842,7 @@ msgstr ""
 "Новый запрос на резерв №%(id)s: %(product)s, %(quantity)s %(unit)s для "
 "склада %(destination)s."
 
-#: apps/reservations/services.py:164
+#: apps/reservations/services.py:189
 #, python-format
 msgid ""
 "Not enough available stock: %(available)s %(unit)s available, %(requested)s "
@@ -831,7 +851,7 @@ msgstr ""
 "Недостаточно свободного остатка: доступно %(available)s %(unit)s, запрошено "
 "%(requested)s."
 
-#: apps/reservations/services.py:188
+#: apps/reservations/services.py:213
 #, python-format
 msgid ""
 "Reservation #%(id)s approved: %(product)s, %(quantity)s %(unit)s in "
@@ -840,17 +860,17 @@ msgstr ""
 "Резерв №%(id)s подтверждён: %(product)s, %(quantity)s %(unit)s на складе "
 "%(source)s."
 
-#: apps/reservations/services.py:219
+#: apps/reservations/services.py:244
 #, python-format
 msgid "Reservation #%(id)s rejected: %(product)s. Reason: %(reason)s"
 msgstr "Резерв №%(id)s отклонён: %(product)s. Причина: %(reason)s"
 
-#: apps/reservations/services.py:225
+#: apps/reservations/services.py:250
 #, python-format
 msgid "Reservation #%(id)s rejected: %(product)s."
 msgstr "Резерв №%(id)s отклонён: %(product)s."
 
-#: apps/reservations/services.py:270
+#: apps/reservations/services.py:295
 #, python-format
 msgid ""
 "Shipped to your warehouse from %(source)s: %(product)s, %(quantity)s "
@@ -859,7 +879,7 @@ msgstr ""
 "Отправлено на ваш склад со склада %(source)s: %(product)s, %(quantity)s "
 "%(unit)s (резерв №%(id)s). Подтвердите получение, когда товар придёт."
 
-#: apps/reservations/services.py:315
+#: apps/reservations/services.py:340
 #, python-format
 msgid ""
 "Reservation #%(id)s delivered to %(destination)s: %(product)s, %(quantity)s "
@@ -868,11 +888,11 @@ msgstr ""
 "Резерв №%(id)s доставлен на склад %(destination)s: %(product)s, %(quantity)s"
 " %(unit)s."
 
-#: apps/reservations/services.py:333
+#: apps/reservations/services.py:358
 msgid "The goods are on the way. Wait until they are received."
 msgstr "Товар в пути. Дождитесь, пока его примут."
 
-#: apps/reservations/services.py:372
+#: apps/reservations/services.py:397
 #, python-format
 msgid ""
 "Reservation #%(id)s released: %(product)s, %(quantity)s %(unit)s is "
@@ -880,19 +900,19 @@ msgid ""
 msgstr ""
 "Резерв №%(id)s снят: %(product)s, %(quantity)s %(unit)s снова доступно."
 
-#: apps/reservations/services.py:429
+#: apps/reservations/services.py:454
 msgid "This is another seller's reservation."
 msgstr "Это резерв другого продавца."
 
-#: apps/reservations/services.py:434
+#: apps/reservations/services.py:459
 msgid "There is no question to answer for this reservation."
 msgstr "По этому резерву нет вопроса, на который нужно ответить."
 
-#: apps/reservations/services.py:450
+#: apps/reservations/services.py:475
 msgid "The seller answered: not needed"
 msgstr "Продавец ответил: товар не нужен"
 
-#: apps/reservations/services.py:461
+#: apps/reservations/services.py:486
 #, python-format
 msgid ""
 "Reservation #%(id)s released by the seller: %(product)s, %(quantity)s "
@@ -901,7 +921,7 @@ msgstr ""
 "Продавец снял резерв №%(id)s: %(product)s, %(quantity)s %(unit)s снова "
 "доступно."
 
-#: apps/reservations/services.py:515
+#: apps/reservations/services.py:540
 #, python-format
 msgid ""
 "Is the reserved product still needed? Reservation #%(id)s: %(product)s, "
@@ -1096,18 +1116,18 @@ msgstr "Активный аккаунт не найден."
 msgid "Passwords do not match."
 msgstr "Пароли не совпадают."
 
-#: apps/users/views.py:82
+#: apps/users/views.py:86
 msgid "Session has expired, please log in again."
 msgstr "Сессия истекла, войдите заново."
 
-#: apps/users/views.py:218
+#: apps/users/views.py:222
 msgid "The invitation link is invalid or has expired."
 msgstr "Ссылка-приглашение недействительна или истекла."
 
-#: apps/users/views.py:219
+#: apps/users/views.py:223
 msgid "Invitation not found."
 msgstr "Приглашение не найдено."
 
-#: apps/users/views.py:220
+#: apps/users/views.py:224
 msgid "Only a pending invitation can be changed."
 msgstr "Изменить можно только ожидающее приглашение."
