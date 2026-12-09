@@ -61,6 +61,24 @@ export function toApiError(error: unknown): ApiError {
   return new ApiError(message, error.status, fields);
 }
 
+/** У запросов с responseType 'blob' тело ошибки тоже Blob — читаем его как JSON. */
+export async function blobErrorToJson(error: unknown): Promise<unknown> {
+  if (!(error instanceof HttpErrorResponse) || !(error.error instanceof Blob)) return error;
+  let body: unknown = null;
+  try {
+    body = JSON.parse(await error.error.text());
+  } catch {
+    body = null;
+  }
+  return new HttpErrorResponse({
+    error: body,
+    headers: error.headers,
+    status: error.status,
+    statusText: error.statusText,
+    url: error.url ?? undefined,
+  });
+}
+
 function toParams(params?: Params): HttpParams {
   let result = new HttpParams();
   for (const [key, value] of Object.entries(params ?? {})) {
@@ -86,6 +104,24 @@ export class Api {
 
   async patch<T>(path: string, body: unknown): Promise<T> {
     return this.run(this.http.patch<T>(API + path, body));
+  }
+
+  /** Скачивает файл (с токеном) и отдаёт его браузеру под именем от сервера. */
+  async download(path: string, fallbackName: string): Promise<void> {
+    let response;
+    try {
+      response = await firstValueFrom(this.http.get(API + path, { responseType: 'blob', observe: 'response' }));
+    } catch (error) {
+      throw toApiError(await blobErrorToJson(error));
+    }
+    const header = response.headers.get('Content-Disposition') ?? '';
+    const name = /filename="([^"]+)"/.exec(header)?.[1] ?? fallbackName;
+    const url = URL.createObjectURL(response.body!);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = name;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
   private async run<T>(request: import('rxjs').Observable<T>): Promise<T> {

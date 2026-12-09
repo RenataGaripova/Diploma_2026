@@ -17,6 +17,12 @@
         <a class="btn btn--outline" routerLink="/products/new">Добавить товар</a>
         <a class="btn btn--primary" routerLink="/receipts">Оформить приход</a>
       </div>
+    } @else if (isAdmin()) {
+      <div class="page__actions">
+        <button class="btn btn--outline" type="button" [disabled]="downloading()" (click)="downloadStock()">
+          {{ downloading() ? 'Готовим файл…' : 'Скачать остатки' }}
+        </button>
+      </div>
     }
   </div>
 

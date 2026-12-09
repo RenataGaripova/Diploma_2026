@@ -5,10 +5,12 @@ Django==6.1.2
 djangorestframework==3.18.3
 djangorestframework_simplejwt==5.5.1
 drf-spectacular==0.30.0
+et_xmlfile==2.0.0
 gunicorn==27.0.1
 inflection==0.5.1
 jsonschema-specifications==2025.9.1
 jsonschema==4.26.0
+openpyxl==3.1.5
 psycopg-binary==3.3.6
 psycopg==3.3.6
 PyJWT==2.15.1

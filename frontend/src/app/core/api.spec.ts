@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { toApiError } from './api';
+import { blobErrorToJson, toApiError } from './api';
 import { homeFor } from './auth.guard';
 import { qty, unit } from './labels';
 
@@ -21,6 +21,20 @@ describe('toApiError', () => {
 
   it('explains forbidden actions', () => {
     expect(toApiError(new HttpErrorResponse({ status: 403, error: {} })).message).toContain('прав');
+  });
+});
+
+describe('blobErrorToJson', () => {
+  it('reads the server message from a file download error', async () => {
+    const blob = new Blob([JSON.stringify({ detail: 'У вас недостаточно прав' })], { type: 'application/json' });
+    const e = toApiError(await blobErrorToJson(new HttpErrorResponse({ status: 403, error: blob })));
+    expect(e.message).toBe('У вас недостаточно прав');
+    expect(e.status).toBe(403);
+  });
+
+  it('falls back to a plain message when the body is not JSON', async () => {
+    const e = toApiError(await blobErrorToJson(new HttpErrorResponse({ status: 500, error: new Blob(['oops']) })));
+    expect(e.message).toContain('сервере');
   });
 });
 

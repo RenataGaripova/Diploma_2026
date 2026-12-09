@@ -38,6 +38,8 @@ export class StockPage {
   protected readonly myWarehouse = computed(() => this.auth.currentUser()?.warehouse_detail ?? null);
   protected readonly isManager = computed(() => this.role() === 'warehouse_manager');
   protected readonly isSeller = computed(() => this.role() === 'seller');
+  protected readonly isAdmin = computed(() => this.role() === 'admin');
+  protected readonly downloading = signal(false);
 
   protected readonly rows = signal<StockRow[]>([]);
   protected readonly count = signal(0);
@@ -93,6 +95,18 @@ export class StockPage {
 
   protected isMine(row: StockRow): boolean {
     return this.isManager() && row.warehouse.id === this.myWarehouse()?.id;
+  }
+
+  /** Excel со всеми складами компании; фильтры страницы не влияют. */
+  protected async downloadStock(): Promise<void> {
+    this.downloading.set(true);
+    try {
+      await this.api.download('/stock/export/', 'ostatki.xlsx');
+    } catch (e) {
+      this.toast.error(e instanceof ApiError ? e.message : 'Не удалось скачать остатки');
+    } finally {
+      this.downloading.set(false);
+    }
   }
 
   protected async saveMin(row: StockRow, event: Event): Promise<void> {

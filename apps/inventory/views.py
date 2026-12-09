@@ -3,6 +3,9 @@ from typing import Any, Callable
 
 # Django + DRF modules
 from django.db.models import Q
+from django.http import HttpResponse
+from django.utils.timezone import localdate
+from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import (
     OpenApiParameter,
     OpenApiResponse,
@@ -19,6 +22,7 @@ from apps.abstracts.decorators import validate_serializer_data
 from apps.abstracts.serializers import page_serializer
 from apps.abstracts.views import paginated, run_service
 from apps.inventory import services
+from apps.inventory.export import XLSX_CONTENT_TYPE, stock_workbook
 from apps.inventory.helpers import company_stock, visible_movements
 from apps.inventory.models import Stock, StockMovement
 from apps.inventory.serializers import (
@@ -32,6 +36,7 @@ from apps.inventory.serializers import (
 )
 from apps.users.permissions import (
     IsAdminOrManager,
+    IsCompanyAdmin,
     IsCompanyEmployee,
     IsWarehouseManager,
 )
@@ -60,6 +65,8 @@ class StockViewSet(ViewSet):
         """Everybody in the company reads; only managers change."""
         if self.action in ("adjust", "write_off", "min_level"):
             return [IsWarehouseManager()]
+        if self.action == "export":
+            return [IsCompanyAdmin()]
         return [IsCompanyEmployee()]
 
     @extend_schema(
@@ -97,6 +104,24 @@ class StockViewSet(ViewSet):
             "product__name", "warehouse__city", "warehouse__name"
         )
         return paginated(request, self, rows, StockRowSerializer)
+
+    @extend_schema(
+        summary="Download stock of all warehouses as Excel (admin)",
+        responses={(200, XLSX_CONTENT_TYPE): OpenApiTypes.BINARY},
+    )
+    @action(detail=False, methods=["get"])
+    def export(self, request: DRFRequest, **kwargs) -> HttpResponse:
+        """xlsx file; filters of the page do not apply."""
+        rows = company_stock(request).order_by(
+            "product__name", "warehouse__city", "warehouse__name"
+        )
+        response = HttpResponse(
+            stock_workbook(rows), content_type=XLSX_CONTENT_TYPE
+        )
+        response["Content-Disposition"] = (
+            f'attachment; filename="ostatki-{localdate():%Y-%m-%d}.xlsx"'
+        )
+        return response
 
     @extend_schema(
         summary="Correct the quantity after a count (manager)",

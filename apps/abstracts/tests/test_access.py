@@ -14,12 +14,14 @@ fails the suite instead of being silently untested.
 import json
 import re
 from decimal import Decimal
+from io import BytesIO
 from typing import Any, Callable, Optional
 
 # Django modules
 from django.core.cache import cache
 from django.test import TestCase, tag
 from django.urls import URLPattern, URLResolver, get_resolver
+from openpyxl import load_workbook
 from rest_framework.test import APIClient
 
 # Project modules
@@ -77,6 +79,7 @@ ACCESS: dict[tuple[str, str], Any] = {
     ("post", "notifications/{pk}/read/"): EMPLOYEES,
     ("post", "notifications/read-all/"): EMPLOYEES,
     ("get", "stock/"): EMPLOYEES,
+    ("get", "stock/export/"): (AD,),
     ("post", "stock/adjust/"): (MG,),
     ("post", "stock/write-off/"): (MG,),
     ("post", "stock/min-level/"): (MG,),
@@ -311,8 +314,13 @@ class CompanyIsolationTests(TestCase):
                 response = client_for(user).get("/api/v1/" + route)
                 self.assertEqual(response.status_code, 200,
                                  f"{role} GET {route}")
-                body = json.dumps(response.data, ensure_ascii=False,
-                                  default=str)
+                if hasattr(response, "data"):
+                    body = json.dumps(response.data, ensure_ascii=False,
+                                      default=str)
+                else:  # a file (Excel export): every cell value
+                    sheet = load_workbook(BytesIO(response.content)).active
+                    body = str(list(sheet.iter_rows(values_only=True)))
+                    self.assertIn("Товар", body)
                 self.assertNotIn(MARK, body, f"{role} of B GET {route}")
 
     def test_bodies_with_ids_of_another_company_are_refused(self):
