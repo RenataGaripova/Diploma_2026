@@ -44,14 +44,17 @@ import { AdminDashboard } from '../../core/models';
           <header class="panel__head"><h2 class="panel__title">По складам</h2>
             <a class="panel__link" routerLink="/stock">Все остатки</a></header>
           <div class="table-wrap">
-            <table class="table">
+            <table class="table table--stack">
               <thead><tr><th>Склад</th><th class="num">Позиций</th><th class="num">На складе</th>
                 <th class="num">В резерве</th><th class="num">Доступно</th><th class="num">Мало</th></tr></thead>
               <tbody>
                 @for (w of d.warehouses; track w.id) {
-                  <tr><td>{{ w.city }} · {{ w.name }}</td><td class="num">{{ w.positions }}</td>
-                    <td class="num">{{ q(w.quantity) }}</td><td class="num">{{ q(w.reserved) }}</td>
-                    <td class="num">{{ q(w.available) }}</td><td class="num" [class.neg]="w.low > 0">{{ w.low }}</td></tr>
+                  <tr><td class="wide"><strong>{{ w.city }} · {{ w.name }}</strong></td>
+                    <td class="num" data-label="Позиций">{{ w.positions }}</td>
+                    <td class="num" data-label="На складе">{{ q(w.quantity) }}</td>
+                    <td class="num" data-label="В резерве">{{ q(w.reserved) }}</td>
+                    <td class="num" data-label="Доступно">{{ q(w.available) }}</td>
+                    <td class="num" data-label="Мало" [class.neg]="w.low > 0">{{ w.low }}</td></tr>
                 } @empty {
                   <tr><td colspan="6" class="table__empty">Складов пока нет</td></tr>
                 }
