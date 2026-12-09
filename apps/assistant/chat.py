@@ -54,23 +54,10 @@ def detect_intent(message: str) -> str:
     return "help"
 
 
-def stem(word: str) -> str:
-    """
-    Rough stem, so that "кабели", "кабеля" and "кабель" all find
-    "Кабель": the search matches a part of the name, so dropping the
-    changing ending is enough. SKUs (with digits) are kept as typed.
-    """
-    if any(char.isdigit() for char in word) or len(word) <= 4:
-        return word
-    return word[:-2] if len(word) > 6 else word[:-1]
-
-
 def product_words(message: str) -> str:
     """The message without question words: what to look for."""
     words = re.findall(r"[\w\-]+", message.lower())
-    return " ".join(
-        stem(w) for w in words if w not in STOP_WORDS and len(w) > 1
-    )
+    return " ".join(w for w in words if w not in STOP_WORDS and len(w) > 1)
 
 
 def run_tool(request: DRFRequest, name: str, args: dict[str, Any]) -> Any:
@@ -128,7 +115,13 @@ def answer(request: DRFRequest, message: str) -> dict[str, Any]:
             return result
     intent = detect_intent(message)
     data: Any = None
-    if intent == "find_product":
+    if intent == "help":
+        # no question word, but maybe a product: "автоматы в Астане"
+        words = product_words(message)
+        found = run_tool(request, "find_product", {"query": words}) if words else []
+        if found:
+            intent, data = "find_product", found
+    elif intent == "find_product":
         words = product_words(message)
         data = run_tool(request, intent, {"query": words}) if words else []
     elif intent != "help":

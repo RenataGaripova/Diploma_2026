@@ -22,6 +22,7 @@ from apps.abstracts.choices import (
     ReservationStatus,
     StockMovementType,
 )
+from apps.companies.models import Warehouse
 from apps.inventory.helpers import company_stock
 from apps.inventory.models import StockMovement
 from apps.reservations.helpers import visible_reservations
@@ -256,18 +257,52 @@ def stock_summary(request: DRFRequest) -> dict[str, Any]:
     }
 
 
+def _matches(word: str) -> Q:
+    return (
+        Q(product__name__icontains=word)
+        | Q(product__sku__icontains=word)
+        | Q(warehouse__city__icontains=word)
+    )
+
+
+MIN_PREFIX = 3
+
+
 def find_product(request: DRFRequest, words: str) -> list[dict[str, Any]]:
     """
-    Availability of products matching the words, by warehouse. A word may
-    also name the city: "кабел алмат" finds the cable in Almaty.
+    Availability of products matching the words, by warehouse.
+
+    Russian words change their endings ("щиток", "щитков", "кабеля"), so
+    for every word the longest beginning that matches something in the
+    company's stock is used; a word that matches nothing ("для", "дома") is
+    ignored. A word may also name the city: "кабеля в Алматы".
     """
-    rows = company_stock(request)
-    for word in words.split()[:5]:
-        rows = rows.filter(
-            Q(product__name__icontains=word)
-            | Q(product__sku__icontains=word)
-            | Q(warehouse__city__icontains=word)
-        )
+    stock = company_stock(request)
+    cities = list(
+        Warehouse.objects.filter(
+            company_id=request.user.company_id, is_active=True
+        ).values_list("city", flat=True)
+    )
+    rows = stock
+    used = 0
+    for word in words.split()[:6]:
+        prefixes = [word] if len(word) < MIN_PREFIX else [
+            word[:end] for end in range(len(word), MIN_PREFIX - 1, -1)
+        ]
+        for prefix in prefixes:
+            city = next(
+                (c for c in cities if c.lower().startswith(prefix)), None
+            )
+            if city and len(prefix) >= min(len(word), 4):
+                rows = rows.filter(warehouse__city=city)
+                used += 1
+                break
+            if stock.filter(_matches(prefix)).exists():
+                rows = rows.filter(_matches(prefix))
+                used += 1
+                break
+    if not used:
+        return []
     return [
         {
             "product": row.product.name, "sku": row.product.sku,

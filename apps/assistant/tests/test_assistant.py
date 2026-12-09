@@ -19,6 +19,7 @@ from apps.abstracts.testing import (
     receive,
 )
 from apps.inventory.models import Stock, StockMovement
+from apps.products.models import Product
 from apps.reservations import services
 from apps.reservations.models import Reservation
 
@@ -84,11 +85,18 @@ class AssistantTests(TestCase):
             self.assertEqual(answer["data"][0]["product"], "Кабель ВВГ",
                              question)
         self.assertEqual(self.ask(self.seller, "Есть ли кабель в Астане?")["data"], [])
+        make_product(self.company, sku="SH-1", name="Щиток ЩРН-12")
+        receive(Product.objects.get(sku="SH-1"), self.almaty, 3, self.manager)
+        for question in ("Сколько щитков?", "щитки в Алматы",
+                         "Есть ли кабель для дома?"):
+            answer = self.ask(self.seller, question)
+            self.assertEqual(answer["intent"], "find_product", question)
+            self.assertEqual(len(answer["data"]), 1, question)
         answer = self.ask(self.seller, "Есть ли KB-1?")
         self.assertEqual(answer["data"][0]["sku"], "KB-1")
         answer = self.ask(self.seller, "Дай анализ остатков")
         self.assertEqual(answer["intent"], "stock_summary")
-        self.assertEqual(answer["data"]["products"], 2)
+        self.assertEqual(answer["data"]["products"], 3)
 
     def test_unknown_question_gets_help(self):
         answer = self.ask(self.seller, "Какая сегодня погода?")
